@@ -524,7 +524,8 @@ div.callout-caution.callout-style-default {
 }
 
 .badge-ip,
-.badge-todo {
+.badge-todo,
+.badge-done {
   font-family: "JetBrains Mono", monospace !important;
   font-size: 0.72rem;
   font-weight: 700;
@@ -569,6 +570,12 @@ div.callout-caution.callout-style-default {
   background: #ebe5dc;
   color: #85786e;
   border: 1px solid #d8cfc3;
+}
+
+.badge-done {
+  background: #e6f2e8;
+  color: #1e4d2b;
+  border: 1px solid #b8d8be;
 }
 
 /* =========================================================
@@ -977,6 +984,12 @@ html.dark-theme {
     background: #161b22 !important;
     color: #8b949e !important;
     border-color: #30363d !important;
+  }
+
+  .badge-done {
+    background: rgba(94, 179, 122, 0.14) !important;
+    color: #8be0a4 !important;
+    border-color: rgba(94, 179, 122, 0.35) !important;
   }
 
   /* =======================================================

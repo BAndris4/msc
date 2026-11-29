@@ -1,5 +1,5 @@
 ---
-pagetitle: "Matplotlib alapok"
+title: "Matplotlib alapok"
 
 format:
   html:
@@ -23,13 +23,365 @@ format:
 
 [Vissza](../../index.qmd){.back-link}
 
-# Matplotlib alapok {.unnumbered .unlisted}
-
 ---
 
-::: {.callout-note title="Hamarosan"}
-Ez a tananyag jelenleg kidolgozás alatt áll.
+::: {.callout-note title="Bevezetés"}
+A **Matplotlib** (`import matplotlib.pyplot as plt`) a Python alapvető grafikonrajzoló könyvtára. Lentebb minden alapfüggvénynél először a függvény leírása és paraméterei, utána az **1 soros alap meghívás**, végül egy teljes, **futtatható kódpélda** szerepel az elkészült ábrával együtt.
 :::
+
+# Vászon kezelése
+
+### `plt.figure()` – Új rajzvászon létrehozása
+Minden új grafikon előtt új vásznat nyit, hogy ne rajzoljunk rá az előző ábrára.
+
+- **`figsize=(szélesség, magasság)`**: a kép mérete hüvelykben (pl. `(6, 2.5)`).
+
+```python
+plt.figure(figsize=(6, 2.5))
+```
+
+```{python}
+#| echo: true
+#| eval: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(6, 2.2))
+plt.plot([0, 1, 2], [0, 1, 4])
+plt.show()
+```
+
+### `plt.show()` és `plt.close()` – Megjelenítés és lezárás
+- **`plt.show()`**: lezárja a rajzolást és megjeleníti a kész ábrát.
+- **`plt.close()`**: törli az ábrát a memóriából, ha már nincs rá szükség.
+
+```python
+plt.show()
+plt.close(fig)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+fig = plt.figure(figsize=(6, 2.2))
+x = np.linspace(-2, 2, 100)
+plt.plot(x, x**2)
+plt.show()
+plt.close(fig)
+```
+
+# 2D diagramtípusok
+
+### `plt.plot()` – Vonal- és pontvonal diagram
+Függvénygörbék, egyenesek vagy egyedi pontok összekötésére szolgál.
+
+- **`color` / `c`**: vonal színe (pl. `"red"` vagy `"#1f77b4"`).
+- **`linewidth` / `lw`**: vonalvastagság (pl. `2.5`).
+- **`linestyle` / `ls`**: vonalstílus (`"-"` folytonos, `"--"` szaggatott, `":"` pontozott).
+- **`marker` és `markersize`**: pontjelölő forma (`"o"`, `"x"`, `"*"`) és mérete.
+- **Rövidített formátumstring**: pl. `"bo"` (kék kör), `"rx"` (piros kereszt), `"r*"` (piros csillag).
+- **`alpha`**: átlátszóság `0` és `1` között.
+- **`label`**: név a jelmagyarázathoz.
+
+```python
+plt.plot(x, y, color="blue", lw=2, ls="--", label="Görbe")
+```
+
+```{python}
+#| echo: true
+#| eval: true
+x = np.linspace(-3, 3, 100)
+plt.figure(figsize=(6, 2.8))
+plt.plot(x, np.sin(x), color="blue", lw=2, ls="--", label="sin(x)")
+plt.plot([-2, 0, 2], [0.1, 0.5, 0.9], "rx", markersize=9, label="Minta pontok")
+plt.legend()
+plt.show()
+```
+
+### `plt.scatter()` – Pontdiagram (szórásdiagram)
+Különálló adatpontok ábrázolása osztályozásnál vagy regressziós adathalmazoknál.
+
+- **`color` / `c`**: pontok színe.
+- **`marker`**: pont alakja (`"o"`, `"x"`, `"*"`).
+- **`s`**: a pontok mérete (pl. `65` vagy `200`).
+- **`edgecolor`**: a pont körvonalának színe (pl. `"black"`).
+- **`zorder`**: rétegsorrend (a nagyobb érték kerül felülre).
+- **`label`**: címke a jelmagyarázathoz.
+
+```python
+plt.scatter(x, y, color="green", marker="o", s=65, zorder=5)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+plt.figure(figsize=(6, 2.8))
+plt.scatter([1, 2, 3], [2, 3, 2.5], color="green", s=50, label="Pozitív osztály")
+plt.scatter([4, 5, 6], [1, 1.5, 0.8], color="#d62728", marker="x", s=70, zorder=5, label="Negatív osztály")
+plt.scatter([3.5], [2.0], color="#ff9800", marker="*", edgecolor="black", s=200, zorder=6, label="Minimum")
+plt.legend()
+plt.show()
+```
+
+### `plt.contour()` – Szintvonalak (kontúrok)
+2D rács (`np.meshgrid`) felett rajzolja ki egy $f(x, y)$ függvény azonos magasságú szintvonalait.
+
+- **`U, V, Z`**: koordinátamátrixok és a rácson kiszámított értékek.
+- **`levels`**: egész szám esetén ennyi szintvonalat rajzol (pl. `15`); lista esetén a megadott értékeknél húz vonalat (pl. `levels=[0]` pontosan a $Z = 0$ döntési határ).
+- **`cmap` / `colors` / `linewidths`**: színskála vagy fix szín és vonalvastagság.
+
+```python
+plt.contour(U, V, Z, levels=15, cmap="viridis")
+```
+
+```{python}
+#| echo: true
+#| eval: true
+u = np.linspace(-2, 2, 100)
+U, V = np.meshgrid(u, u)
+Z = U**2 + V**2
+
+plt.figure(figsize=(4.8, 4.0))
+plt.contour(U, V, Z, levels=15, cmap="viridis")
+plt.contour(U, V, U**2 + V**2 - 1.0, levels=[0], colors="red", linewidths=2.5)
+plt.axis("equal")
+plt.show()
+```
+
+# Koordináták és rácshálók előkészítése
+
+### `np.linspace()` – Egyenletes tengely-felosztás
+Görbék rajzolásához az $x$ tengelyen egyenletesen elosztott pontokat generál `start` és `stop` között (`db` darab pont).
+
+- **`start, stop`**: a tartomány két vége (mindkettő benne van).
+- **`num`**: hány pontra ossza fel (minél több, annál simább a görbe).
+
+```python
+x = np.linspace(-6, 6, 200)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+z = np.linspace(-6, 6, 200)
+g = 1 / (1 + np.exp(-z))
+
+plt.figure(figsize=(6, 2.5))
+plt.plot(z, g, color="#1f77b4", lw=2)
+plt.title("Sima görbe 200 linspace pontból")
+plt.show()
+```
+
+### `np.arange()` és `np.logspace()` – Lépésközös és logaritmikus tengelyek
+- **`np.arange(start, stop, lépés)`**: egész számokból álló tengelyhez (pl. iterációszámokhoz).
+- **`np.logspace(a, b, db)`**: logaritmikus skálájú értékekhez (pl. kontúrszintekhez $10^{-2}$-től $10^3$-ig).
+
+```python
+iteraciok = np.arange(1, 25)
+szintek = np.logspace(-2, 3, 20)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+iteraciok = np.arange(1, 21)
+hiba = np.exp(-0.25 * iteraciok)
+
+plt.figure(figsize=(6, 2.5))
+plt.plot(iteraciok, hiba, marker="o", markersize=4)
+plt.xlabel("Iteráció (np.arange)")
+plt.ylabel("Hiba")
+plt.show()
+```
+
+### `np.meshgrid()` – 2D rácsháló kontúr- és 3D ábrákhoz
+Két 1D vektorból két 2D koordinátamátrixot (`X, Y`) készít, így minden rácspontban egyszerre ki tudjuk értékelni a $Z = f(X, Y)$ függvényt.
+
+```python
+X, Y = np.meshgrid(x, y)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+u = np.linspace(-2, 2, 15)
+v = np.linspace(-2, 2, 15)
+U, V = np.meshgrid(u, v)
+
+plt.figure(figsize=(4.2, 3.6))
+plt.scatter(U, V, s=15, color="#1f77b4")
+plt.axis("equal")
+plt.title("A meshgrid által létrehozott 2D rácspontok")
+plt.show()
+```
+
+# Feliratozás, tengelyek és megjelenés
+
+### `plt.title()`, `plt.xlabel()`, `plt.ylabel()` – Cím és tengelyfeliratok
+Megadja a grafikon főcímét és a tengelyek nevét (`fontsize` betűmérettel; LaTeX képletnél `\leq` és `\geq` használandó).
+
+```python
+plt.title("Cím")
+plt.xlabel("x tengely")
+plt.ylabel("y tengely")
+```
+
+```{python}
+#| echo: true
+#| eval: true
+x = np.linspace(-3, 3, 100)
+plt.figure(figsize=(6, 2.6))
+plt.plot(x, x**2)
+plt.title(r"Költségfüggvény: $J(\theta) = \theta^2$", fontsize=11)
+plt.xlabel(r"Paraméter ($\theta$)")
+plt.ylabel(r"Költség ($J$)")
+plt.show()
+```
+
+### `plt.xlim()` és `plt.ylim()` – Tengelyhatárok beállítása
+Kézzel rögzíti a tengelyeken látható legkisebb és legnagyobb értéket.
+
+```python
+plt.xlim(-5, 5)
+plt.ylim(-0.05, 1.05)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+plt.figure(figsize=(6, 2.6))
+plt.plot(z, g, lw=2)
+plt.xlim(-5, 5)
+plt.ylim(-0.05, 1.05)
+plt.show()
+```
+
+### `plt.yscale("log")` – Logaritmikus tengelyskála
+Logaritmikus skálára állítja a függőleges tengelyt (konvergencia-görbékhez, ahol a hiba nagyságrendeket esik).
+
+```python
+plt.yscale("log")
+```
+
+```{python}
+#| echo: true
+#| eval: true
+iteraciok = np.arange(1, 25)
+hiba = 100 * np.exp(-0.35 * iteraciok)
+
+plt.figure(figsize=(6, 2.6))
+plt.plot(iteraciok, hiba, lw=2, color="#1f77b4")
+plt.yscale("log")
+plt.xlabel("Iteráció")
+plt.ylabel("Költség J (log skála)")
+plt.grid(True, linestyle=":", alpha=0.6)
+plt.show()
+```
+
+### `plt.axis("equal")` – Azonos tengelyarány
+Biztosítja, hogy 1 egység vízszintesen és függőlegesen azonos méretű legyen (így a kör kör marad).
+
+```python
+plt.axis("equal")
+```
+
+```{python}
+#| echo: true
+#| eval: true
+t = np.linspace(0, 2 * np.pi, 100)
+plt.figure(figsize=(4.5, 3.0))
+plt.plot(np.cos(t), np.sin(t))
+plt.axis("equal")
+plt.title("Kör azonos tengelyaránnyal")
+plt.show()
+```
+
+### `plt.grid()` – Négyzetháló (rács)
+Bekapcsolja a rácshálót (`linestyle` = stílus, `alpha` = áttetszőség).
+
+```python
+plt.grid(True, linestyle=":", alpha=0.6)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+plt.figure(figsize=(6, 2.5))
+plt.plot(x, x**2, lw=2)
+plt.grid(True, linestyle=":", alpha=0.6)
+plt.show()
+```
+
+### `plt.legend()` – Jelmagyarázat megjelenítése
+Megjeleníti a `label="..."` feliratokat (`loc` = helye, `fontsize` = betűméret, `frameon` = keret).
+
+```python
+plt.legend(loc="upper right", frameon=True)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+plt.figure(figsize=(6, 2.5))
+plt.plot(x, x**2, label="x^2")
+plt.plot(x, 2 * x + 1, label="2x + 1")
+plt.legend(loc="upper center", fontsize=9, frameon=True)
+plt.show()
+```
+
+### `plt.tight_layout()` – Margók automatikus igazítása
+Rendezi a belső margókat, hogy a feliratok ne lógjanak le a képről (mindig `plt.show()` elé tesszük).
+
+```python
+plt.tight_layout()
+```
+
+```{python}
+#| echo: true
+#| eval: true
+plt.figure(figsize=(6, 2.5))
+plt.plot(x, np.sin(x))
+plt.xlabel("Hosszú vízszintes tengelyfelirat")
+plt.ylabel("Függőleges tengelyfelirat")
+plt.tight_layout()
+plt.show()
+```
+
+# 3D felületek
+
+### `fig.add_subplot(111, projection="3d")` és `ax.plot_surface()` – 3D felület rajzolása
+Kétváltozós függvények ($f(x, y)$) térbeli ábrázolása `np.meshgrid` rácson.
+
+- **`projection="3d"`**: 3D tengely létrehozása.
+- **`ax.plot_surface(X, Y, Z, cmap=..., alpha=...)`**: 3D felület rajzolása.
+- **`ax.set_zlabel()` és `ax.set_zlim()`**: a $z$ tengely felirata és határai.
+- **`ax.view_init(elev=..., azim=...)`**: kamera nézőpontja (`elev` = magassági szög, `azim` = elforgatási szög).
+
+```python
+ax = fig.add_subplot(111, projection="3d")
+ax.plot_surface(X, Y, Z, cmap="viridis", alpha=0.8)
+ax.view_init(elev=26, azim=40)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+x = np.linspace(-2, 2, 40)
+X, Y = np.meshgrid(x, x)
+Z = X**2 + Y**2
+
+fig = plt.figure(figsize=(5.8, 4.0))
+ax = fig.add_subplot(111, projection="3d")
+ax.plot_surface(X, Y, Z, cmap="viridis", alpha=0.8)
+ax.view_init(elev=26, azim=40)
+ax.set_title(r"$f(x, y) = x^2 + y^2$")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_zlabel("z")
+ax.set_zlim(0, 8)
+plt.tight_layout()
+plt.show()
+```
 
 ```{=html}
 <script>
@@ -44,7 +396,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2");
+  const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2, main.content h3");
   let currentH1List = null;
 
   headings.forEach((heading, idx) => {
@@ -63,7 +415,7 @@ document.addEventListener("DOMContentLoaded", function () {
       currentH1List = document.createElement("ul");
       li.appendChild(currentH1List);
       list.appendChild(li);
-    } else if (heading.tagName === "H2") {
+    } else {
       li.className = "toc-h2";
       li.appendChild(a);
       if (currentH1List) {

@@ -1,5 +1,5 @@
 ---
-pagetitle: "NumPy alapok"
+title: "NumPy alapok"
 
 format:
   html:
@@ -23,13 +23,580 @@ format:
 
 [Vissza](../../index.qmd){.back-link}
 
-# NumPy alapok {.unnumbered .unlisted}
-
 ---
 
-::: {.callout-note title="Hamarosan"}
-Ez a tananyag jelenleg kidolgozás alatt áll.
+::: {.callout-note title="Bevezetés"}
+A **NumPy** (`import numpy as np`) a Python vektor- és mátrixszámítási alapcsomagja. Lentebb minden, az *Optimalizálás* és *Gépi tanulás* jegyzetekben használt függvényhez először egy 1 soros **alap meghívás**, utána pedig egy teljes, **futtatható kódpélda** szerepel a kimenettel együtt.
 :::
+
+# Tömbök létrehozása
+
+### `np.array()` – Tömb létrehozása listából
+Python listából vagy beágyazott listákból vektort/mátrixot készít.
+
+```python
+np.array([1, 2, 3])
+```
+
+```{python}
+#| echo: true
+#| eval: true
+import numpy as np
+
+w_current = np.array([-1.2, -0.3])
+M = np.array([[1, 2], [3, 4]])
+print("w_current:", w_current)
+print("M:\n", M)
+```
+
+### `np.asarray()` – Tömbbé alakítás és típuskonverzió
+Meglévő adatot NumPy tömbbé alakít (ha már az, nem másolja le feleslegesen).
+
+```python
+np.asarray([1, 2, 3], dtype=float)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+theta = [0, 1, 2]
+theta = np.asarray(theta, dtype=float).reshape(-1)
+print("theta:", theta, "| dtype:", theta.dtype)
+```
+
+### `np.zeros()` – Csupa nulla tömb
+Megadott méretű, `0.0`-kkal feltöltött tömböt hoz létre.
+
+```python
+np.zeros((2, 3))
+```
+
+```{python}
+#| echo: true
+#| eval: true
+theta = np.zeros(2)
+J_history = np.zeros(4)
+print("theta:", theta, "| J_history:", J_history)
+```
+
+### `np.zeros_like()` – Másik tömbbel azonos méretű nullatömb
+Létrehoz egy ugyanakkora tömböt, mint a paraméterként kapott tömb, csupa `0`-val.
+
+```python
+np.zeros_like(tomb)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+W0 = np.array([[1.0, 2.0], [3.0, 4.0]])
+Loss = np.zeros_like(W0)
+print("Loss:\n", Loss)
+```
+
+### `np.ones()` – Csupa egyes tömb
+Megadott méretű, `1.0`-kkel feltöltött tömböt ad vissza.
+
+```python
+np.ones((3, 1))
+```
+
+```{python}
+#| echo: true
+#| eval: true
+m = 3
+bias = np.ones((m, 1))
+print("bias:\n", bias)
+```
+
+### `np.ones_like()` – Másik tömbbel azonos méretű egyestömb
+Egy meglévő tömbbel egyező alakú, csupa `1`-esekből álló tömböt készít.
+
+```python
+np.ones_like(tomb)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+x_data = np.array([1.0, 2.0, 3.0])
+X_mat = np.column_stack([np.ones_like(x_data), x_data])
+print("X_mat:\n", X_mat)
+```
+
+### `np.full_like()` – Másik tömbbel azonos méretű konstans tömb
+Egy meglévő tömbbel azonos méretű tömböt tölt fel egy megadott értékkel.
+
+```python
+np.full_like(tomb, 5.0)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+x_line = np.array([-1.0, 0.0, 1.0])
+y_const = np.full_like(x_line, 2.5)
+print("y_const:", y_const)
+```
+
+### `np.eye()` – Egységmátrix
+$n \times n$-es egységmátrixot hoz létre (főátlójában `1`-esek, máshol `0`).
+
+```python
+np.eye(5)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+A = np.eye(5)
+print("A:\n", A)
+```
+
+### `np.linspace()` – Egyenletes felosztás
+Megadott intervallumon (`start`, `stop`) pontosan `db` darab egyenletesen elosztott számot ad vissza.
+
+```python
+np.linspace(0, 10, 5)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+z = np.linspace(-2, 2, 5)
+print("z:", z)
+```
+
+### `np.arange()` – Lépésközös sorozat
+Számsorozatot generál `start`-tól `stop` előttig adott `lépés`-sel.
+
+```python
+np.arange(0, 10, 2)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+epochs = np.arange(1, 6)
+print("epochs:", epochs)
+```
+
+### `np.logspace()` – Logaritmikus felosztás
+$10^a$ és $10^b$ között generál logaritmikus skálán egyenletes értékeket.
+
+```python
+np.logspace(-2, 3, 20)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+kontur_szintek = np.logspace(-2, 3, 6)
+print("kontur_szintek:", np.round(kontur_szintek, 3))
+```
+
+### `np.meshgrid()` – 2D rácsháló generálása
+Két 1D vektorból két 2D koordinátamátrixot készít 3D felületek és kontúrok kiértékeléséhez.
+
+```python
+X, Y = np.meshgrid(x, y)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+X, Y = np.meshgrid(np.array([1, 2]), np.array([10, 20]))
+Z = X**2 + Y**2
+print("X:\n", X)
+print("Z:\n", Z)
+```
+
+# Alak, típus, másolás és skalár kinyerése
+
+### `.shape` és `.size` – Méret lekérdezése
+`.shape` a dimenziókat adja vissza `(sor, oszlop)` alakban, `.size` az elemek teljes számát.
+
+```python
+M.shape
+M.size
+```
+
+```{python}
+#| echo: true
+#| eval: true
+M = np.array([[1, 2, 3], [4, 5, 6]])
+print("shape:", M.shape, "| oszlopok <= 3:", M.shape[1] <= 3, "| size:", M.size)
+```
+
+### `.reshape()` – Tömb átalakítása
+Megváltoztatja a tömb dimenzióit (`-1` esetén automatikusan számolja az adott méretet).
+
+```python
+tomb.reshape(-1, 1)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+col = np.array([1, 2, 3]).reshape(-1, 1)
+print("col:\n", col, "| shape:", col.shape)
+```
+
+### `.astype()` – Típuskonverzió
+Átalakítja a tömb elemeinek adattípusát.
+
+```python
+tomb.astype(int)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+prob = np.array([0.2, 0.8, 0.5])
+label = (prob >= 0.5).astype(int)
+print("label:", label)
+```
+
+### `.copy()` – Valódi másolat készítése
+Külön memóriaterületre másolja a tömböt, hogy az eredeti módosítása ne írja felül a mentett értéket.
+
+```python
+b = a.copy()
+```
+
+```{python}
+#| echo: true
+#| eval: true
+a = np.array([1.0, 2.0])
+traj_w = [a.copy()]
+a[0] = 99.0
+traj_w.append(a.copy())
+print("traj_w:", traj_w)
+```
+
+### `.item()` – Skalár kinyerése egyelemű tömbből
+Egy `(1,)` vagy `(1, 1)` alakú tömbből tiszta Python számot csinál (NumPy 2.x-ben kötelező tömbelembe íráskor).
+
+```python
+egy_elemu_tomb.item()
+```
+
+```{python}
+#| echo: true
+#| eval: true
+z = np.zeros((1, 1))
+z[0, 0] = (np.array([[1.0, 2.0]]) @ np.array([0.5, 1.5])).item()
+print("z[0, 0]:", z[0, 0])
+```
+
+# Adatbetöltés, szeletelés és összefűzés
+
+### `np.loadtxt()` – Szöveges adatok beolvasása
+Szövegfájlból vagy CSV-ből közvetlenül 2D NumPy tömböt olvas be.
+
+```python
+np.loadtxt("adatok.csv", delimiter=",")
+```
+
+```{python}
+#| echo: true
+#| eval: true
+import io
+
+minta_csv = io.StringIO("6.11,17.59\n5.52,9.13\n8.51,13.66")
+data = np.loadtxt(minta_csv, delimiter=",")
+print("data:\n", data)
+```
+
+### Szeletelés és boolean maszkolás (`[:, a:b]`, `y == 1`)
+Sorok, oszlopok kivágása vagy feltételes szűrése.
+
+```python
+X[:, 1:3]
+X[y == 1]
+```
+
+```{python}
+#| echo: true
+#| eval: true
+X_aug = np.array([[1, 30, 80], [1, 15, 40], [1, 45, 85]])
+y = np.array([1, 0, 1])
+
+X_csak_jellemzok = X_aug[:, 1:3]
+pos = (y == 1)
+print("X[:, 1:3]:\n", X_csak_jellemzok)
+print("Pozitívak (X[pos]):\n", X_csak_jellemzok[pos])
+```
+
+### `np.c_[]` és `np.r_[]` – Gyors oszlop- és sorösszefűzés
+`np.c_` oszlopokat rak egymás mellé, `np.r_` elemeket/vektorokat fűz egymás után.
+
+```python
+np.c_[np.ones((m, 1)), X]
+np.r_[0, theta[1:]]
+```
+
+```{python}
+#| echo: true
+#| eval: true
+A = np.c_[np.ones(3), np.array([10, 20, 30])]
+theta = np.array([5.0, 0.2, -0.1])
+theta_reg = np.r_[0, theta[1:]]
+print("A:\n", A)
+print("theta_reg:", theta_reg)
+```
+
+### `np.column_stack()` – 1D vektorok összerakása oszlopokként
+1D tömbökből 2D mátrixot épít oszloponként.
+
+```python
+np.column_stack([a, b])
+```
+
+```{python}
+#| echo: true
+#| eval: true
+x_data = np.array([-2.0, 0.0, 2.0])
+X_mat = np.column_stack([np.ones_like(x_data), x_data])
+print("X_mat:\n", X_mat)
+```
+
+### `np.hstack()` és `np.concatenate()` – Tömbök összefűzése
+`hstack` vízszintesen (oszlopként) fűz össze, `concatenate` tetszőleges tengely (`axis=0` vagy `1`) mentén.
+
+```python
+np.hstack((a, b))
+np.concatenate((a, b), axis=1)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+a = np.ones((2, 1))
+b = np.array([[10], [20]])
+C = np.hstack((a, b))
+D = np.concatenate((a, b), axis=1)
+print("D:\n", D)
+```
+
+### `np.append()` – Elem hozzáfüzése tömb végéhez
+Új elemet fűz egy meglévő tömbhöz (új tömböt ad vissza).
+
+```python
+np.append(tomb, 3)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+loss_history = np.array([])
+loss_history = np.append(loss_history, 0.69)
+loss_history = np.append(loss_history, 0.41)
+print("loss_history:", loss_history)
+```
+
+# Matematikai függvények és lineáris algebra
+
+### `np.sin()`, `np.cos()`, `np.pi` – Trigonometria és $\pi$
+Elemenkénti szinusz, koszinusz és a $\pi$ konstans.
+
+```python
+np.sin(2 * x) + np.cos(x)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+f = lambda x: np.sin(2 * x) + np.cos(x)
+print("sin(pi/2):", np.sin(np.pi / 2), "| f(0):", f(0))
+```
+
+### `np.exp()` – Exponenciális függvény ($e^z$)
+Elemenként kiszámítja az $e^z$ értéket.
+
+```python
+np.exp(-z)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+z = np.array([0.0, 2.0, -2.0])
+g = 1 / (1 + np.exp(-z))
+print("sigmoid(z):", np.round(g, 4))
+```
+
+### `np.log()` – Természetes logaritmus ($\ln$)
+Elemenként kiszámítja a természetes alapú logaritmust.
+
+```python
+np.log(h)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+print("-ln(0.95):", round(float(-np.log(0.95)), 4), "| -ln(0.05):", round(float(-np.log(0.05)), 4))
+```
+
+### `np.sqrt()` és `np.square()` – Gyökvonás és négyzetre emelés
+Elemenkénti négyzetgyök és négyzet.
+
+```python
+np.sqrt(x)
+np.square(x)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+G = np.array([4.0, 9.0])
+skala = 1.0 / (np.sqrt(G) + 1e-8)
+print("square(-3):", np.square(-3), "| skala:", np.round(skala, 4))
+```
+
+### `.T`, `@` és `.dot()` – Transzponálás és mátrixszorzás
+`.T` felcseréli a sorokat és oszlopokat; `@` (vagy `.dot()`) mátrix- és skalárszorzást végez.
+
+```python
+A.T
+A @ B
+```
+
+```{python}
+#| echo: true
+#| eval: true
+A = np.array([[1, 2], [3, 4]])
+B = np.array([10, 20])
+print("A.T:\n", A.T)
+print("A @ B:", A @ B, "| A.dot(B):", A.dot(B))
+```
+
+### `np.linalg.norm()` – Vektor normája (hossza)
+Kiszámítja a vektor Euklideszi hosszát: $\|v\|_2 = \sqrt{\sum v_i^2}$.
+
+```python
+np.linalg.norm(grad)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+grad = np.array([0.0003, 0.0004])
+print("norm(grad):", np.linalg.norm(grad), "| < 1e-3:", np.linalg.norm(grad) < 1e-3)
+```
+
+### `np.linalg.inv()` és `np.linalg.pinv()` – Inverz és pszeudoinverz
+`inv` négyzetes mátrix inverzét adja, `pinv` nem invertálható mátrix esetén is biztonságosan működik.
+
+```python
+np.linalg.inv(X.T @ X)
+np.linalg.pinv(X.T @ X)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+X_m = np.array([[1.0, 1.0], [1.0, 2.0], [1.0, 3.0]])
+y_m = np.array([2.1, 3.9, 6.2])
+theta_ne = np.linalg.pinv(X_m.T @ X_m) @ X_m.T @ y_m
+print("theta_ne:", np.round(theta_ne, 3))
+```
+
+### `np.polyfit()` – Polinom illesztése adatokra
+Legkisebb négyzetek módszerével megkeresi a legjobb $d$-edfokú polinom együtthatóit.
+
+```python
+np.polyfit(x, y, 1)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+x_hrs = np.array([1.0, 2.0, 5.0, 6.0])
+y_pass = np.array([0, 0, 1, 1])
+m_lin, b_lin = np.polyfit(x_hrs, y_pass, 1)
+print(f"meredekség: {m_lin:.3f}, eltolás: {b_lin:.3f}")
+```
+
+# Statisztika, ellenőrzés és véletlenszámok
+
+### `np.sum()` – Összegzés
+Összeadja a tömb összes elemét (vagy egy adott tengely mentén).
+
+```python
+np.sum(x)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+y1 = np.array([1, 0, 1, 1, 0])
+print("pozitívak száma:", np.sum(y1 == 1))
+```
+
+### `np.mean()` – Átlag
+Kiszámítja az elemek átlagát (`axis=0` esetén oszloponként).
+
+```python
+np.mean(X, axis=0)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+X_raw = np.array([[2104.0, 3.0], [1600.0, 3.0], [2400.0, 3.0]])
+mu = np.mean(X_raw, axis=0)
+print("mu:", np.round(mu, 1))
+```
+
+### `np.std()` – Szórás
+Kiszámítja az elemek szórását (`axis=0` esetén oszloponként).
+
+```python
+np.std(X, axis=0)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+sigma = np.std(X_raw, axis=0)
+print("sigma:", np.round(sigma, 2))
+```
+
+### `np.isnan()` és `np.any()` – Érvénytelen értékek ellenőrzése
+`isnan` elemről elemre nézi, hogy `NaN`-e; `any` igazat ad, ha legalább egy elem igaz.
+
+```python
+np.any(np.isnan(grad))
+```
+
+```{python}
+#| echo: true
+#| eval: true
+grad_hibas = np.array([1.0, np.nan])
+print("Van NaN:", np.any(np.isnan(grad_hibas)))
+```
+
+### `np.random.seed()`, `np.random.normal()` és `np.random.shuffle()` – Véletlenszámok
+`seed` rögzíti a generátort, `normal` Gauss-eloszlású zajt ad, `shuffle` helyben összekeveri a sorokat.
+
+```python
+np.random.seed(42)
+np.random.normal(0, 0.5, size=5)
+np.random.shuffle(tomb)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+np.random.seed(42)
+zaj = np.random.normal(0, 0.5, size=4)
+idx = np.arange(4)
+np.random.shuffle(idx)
+print("zaj:", np.round(zaj, 3))
+print("kevert indexek:", idx)
+```
 
 ```{=html}
 <script>
@@ -44,7 +611,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2");
+  const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2, main.content h3");
   let currentH1List = null;
 
   headings.forEach((heading, idx) => {
@@ -63,7 +630,7 @@ document.addEventListener("DOMContentLoaded", function () {
       currentH1List = document.createElement("ul");
       li.appendChild(currentH1List);
       list.appendChild(li);
-    } else if (heading.tagName === "H2") {
+    } else {
       li.className = "toc-h2";
       li.appendChild(a);
       if (currentH1List) {

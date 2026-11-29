@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-289332b5c8fbfb358c57f358551ffb85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e9872e54ac233b9c4ebd5e79447e187a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-19c913a434b820eafc0b4bc3a98872e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -73,7 +73,47 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+  (function () {
+    const saved = localStorage.getItem("msc_theme");
+    if (
+      saved === "dark" ||
+      (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.documentElement.classList.add("dark-theme");
+    }
+  })();
+</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -86,9 +126,25 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Görög betűk kiejtése</h1>
+</div>
 
 
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
 
 
 <aside id="quarto-margin-sidebar">
@@ -101,20 +157,156 @@ Tartalomjegyzék
 </nav>
 </aside>
 <p><a href="../../index.html" class="back-link">Vissza</a></p>
-<section id="görög-betűk-kiejtése" class="level1 unnumbered unlisted">
-<h1 class="unnumbered unlisted">Görög betűk kiejtése</h1>
 <hr>
+<section id="a-teljes-görög-ábécé" class="level1">
+<h1>A teljes görög ábécé</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 23%">
+<col style="width: 13%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Kisbetű</th>
+<th style="text-align: center;">Nagybetű</th>
+<th>Kiejtés</th>
+<th style="text-align: center;">Kisbetű</th>
+<th style="text-align: center;">Nagybetű</th>
+<th>Kiejtés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{A}\)</span></td>
+<td>Alfa</td>
+<td style="text-align: center;"><span class="math inline">\(\nu\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{N}\)</span></td>
+<td>Nű</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\beta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{B}\)</span></td>
+<td>Béta</td>
+<td style="text-align: center;"><span class="math inline">\(\xi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Xi\)</span></td>
+<td>Kszi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\gamma\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Gamma\)</span></td>
+<td>Gamma</td>
+<td style="text-align: center;"><span class="math inline">\(o\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{O}\)</span></td>
+<td>Omikron</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\delta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Delta\)</span></td>
+<td>Delta</td>
+<td style="text-align: center;"><span class="math inline">\(\pi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Pi\)</span></td>
+<td>Pi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\epsilon / \varepsilon\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{E}\)</span></td>
+<td>Epszilon</td>
+<td style="text-align: center;"><span class="math inline">\(\rho / \varrho\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{P}\)</span></td>
+<td>Rhó</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\zeta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{Z}\)</span></td>
+<td>Zéta</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma / \varsigma\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Sigma\)</span></td>
+<td>Szigma</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\eta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{H}\)</span></td>
+<td>Éta</td>
+<td style="text-align: center;"><span class="math inline">\(\tau\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{T}\)</span></td>
+<td>Tau</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\vartheta / \theta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Theta\)</span></td>
+<td>Théta</td>
+<td style="text-align: center;"><span class="math inline">\(\upsilon\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Upsilon\)</span></td>
+<td>Üpszilon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\iota\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{I}\)</span></td>
+<td>Iota</td>
+<td style="text-align: center;"><span class="math inline">\(\phi / \varphi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Phi\)</span></td>
+<td>Fí</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\kappa\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{K}\)</span></td>
+<td>Kappa</td>
+<td style="text-align: center;"><span class="math inline">\(\chi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{X}\)</span></td>
+<td>Khí</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Lambda\)</span></td>
+<td>Lambda</td>
+<td style="text-align: center;"><span class="math inline">\(\psi\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Psi\)</span></td>
+<td>Pszí</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\text{M}\)</span></td>
+<td>Mű</td>
+<td style="text-align: center;"><span class="math inline">\(\omega\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Omega\)</span></td>
+<td>Omega</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-jegyzetekben-leggyakrabban-használt-jelek" class="level1">
+<h1>A jegyzetekben leggyakrabban használt jelek</h1>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Hamarosan
+<span class="screen-reader-only">Note</span>Hol találkozunk velük az Optimalizálás és Gépi tanulás jegyzetekben?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Ez a tananyag jelenleg kidolgozás alatt áll.</p>
+<ul>
+<li><strong><span class="math inline">\(\alpha\)</span> (Alfa)</strong>: tanulási ráta / lépéshossz (<em>learning rate</em>) a gradiens módszerben.</li>
+<li><strong><span class="math inline">\(\beta\)</span> (Béta)</strong>: súlyozási tényező (pl. <em>Momentum</em>, <em>RMSProp</em>, <em>Adam</em>).</li>
+<li><strong><span class="math inline">\(\delta\)</span> (Delta)</strong>: kis változás / eltérés.</li>
+<li><strong><span class="math inline">\(\varepsilon\)</span> (Epszilon)</strong>: nagyon kicsi pozitív konstans (pl. nullával való osztás elkerülésére az <em>AdaGrad</em> / <em>Adam</em> algoritmusban, vagy megállási küszöb).</li>
+<li><strong><span class="math inline">\(\theta\)</span> (Théta)</strong>: a gépi tanulási modell paramétervektora (<span class="math inline">\(\theta_0, \theta_1, \dots\)</span>).</li>
+<li><strong><span class="math inline">\(\lambda\)</span> (Lambda)</strong>: regularizációs paraméter (túlillesztés ellen) vagy sajátérték.</li>
+<li><strong><span class="math inline">\(\mu\)</span> (Mű)</strong> és <strong><span class="math inline">\(\sigma\)</span> (Szigma)</strong>: átlag és szórás (pl. jellemzők normalizálásánál).</li>
+<li><strong><span class="math inline">\(\Sigma\)</span> (Nagy szigma)</strong>: összegzés jele (<span class="math inline">\(\sum_{i=1}^{m}\)</span>).</li>
+<li><strong><span class="math inline">\(\pi\)</span> (Pi)</strong>: <span class="math inline">\(3.14159\dots\)</span> matematikai állandó.</li>
+</ul>
+<p><strong>Gyakori operátorok (nem görög betűk, de hasonló jelölések):</strong></p>
+<ul>
+<li><strong><span class="math inline">\(\nabla\)</span> (Nabla)</strong>: gradiens operátor (<span class="math inline">\(\nabla f\)</span>, <span class="math inline">\(\nabla J(\theta)\)</span>), a parciális deriváltak vektora.</li>
+<li><strong><span class="math inline">\(\partial\)</span> (Parciális derivált)</strong>: pl. <span class="math inline">\(\frac{\partial J}{\partial \theta_j}\)</span>.</li>
+</ul>
 </div>
 </div>
 <script>
@@ -165,6 +357,28 @@ document.addEventListener("DOMContentLoaded", function () {
 </section>
 
 </main> <!-- /main -->
+<button id="theme-toggle" class="theme-toggle-btn" aria-label="Téma váltása" title="Téma váltása">
+  <!-- Hold ikon (világos módban látható -> sötétre váltás) -->
+  <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"></path>
+  </svg>
+  <!-- Nap ikon (sötét módban látható -> világosra váltás) -->
+  <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"></path>
+  </svg>
+</button>
+
+<script>
+  (function () {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      const isDark = document.documentElement.classList.toggle("dark-theme");
+      localStorage.setItem("msc_theme", isDark ? "dark" : "light");
+    });
+  })();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

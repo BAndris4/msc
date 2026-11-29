@@ -79,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-289332b5c8fbfb358c57f358551ffb85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f97e55dcc697553583f4aea14fdf52d0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-19c913a434b820eafc0b4bc3a98872e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -330,7 +330,7 @@ Tartalomjegyzék
 <p>Ha véletlenszerűen a <span class="math inline">\(\theta_0 = 2\)</span> és <span class="math inline">\(\theta_1 = 2\)</span> paramétereket választjuk, a hipotézisfüggvényünk:</p>
 <p><span class="math display">\[h_\theta(x) = 2 + 2x\]</span></p>
 <p>Ekkor <span class="math inline">\(x = 1\)</span> bemenetre a modell által becsült érték <span class="math inline">\(h_\theta(1) = 4\)</span>, ami <span class="math inline">\(3\)</span>-mal tér el a valós <span class="math inline">\(y = 7\)</span> értéktől.</p>
-<div id="3bf2c4f3" class="cell" data-cache="true" data-message="false" data-execution_count="1">
+<div id="969c906d" class="cell" data-cache="true" data-message="false" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -381,7 +381,7 @@ Tartalomjegyzék
 <div class="callout-body-container callout-body">
 <p><strong>1. Adathalmazok letöltése és előkészítése</strong></p>
 <p>Első lépésként létrehozunk egy helyi <code>Files</code> könyvtárat, majd letöltjük a gyakorláshoz szükséges két adathalmazt (<code>ex1data1.txt</code> az egyváltozós, <code>ex1data2.txt</code> a többváltozós lineáris regresszióhoz), amennyiben azok még nem találhatók meg a gépen.</p>
-<div id="b4f327b5" class="cell" data-message="false" data-execution_count="2">
+<div id="78b983ac" class="cell" data-message="false" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os.path <span class="im">as</span> op</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> urlretrieve</span>
@@ -407,9 +407,9 @@ Tartalomjegyzék
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Célkönyvtár és az adathalmazok elérési útjainak definiálása</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>FILES <span class="op">=</span> <span class="st">"Files"</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>EX1DATA1_URL <span class="op">=</span> <span class="st">"[https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt](https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt)"</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>EX1DATA1_URL <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt"</span></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>EX1DATA1 <span class="op">=</span> FILES <span class="op">+</span> <span class="st">"/ex1data1.txt"</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>EX1DATA2_URL <span class="op">=</span> <span class="st">"[https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt](https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt)"</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>EX1DATA2_URL <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt"</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>EX1DATA2 <span class="op">=</span> FILES <span class="op">+</span> <span class="st">"/ex1data2.txt"</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Könyvtár létrehozása és a fájlok letöltése</span></span>
@@ -418,8 +418,8 @@ Tartalomjegyzék
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>download_file(EX1DATA2_URL, EX1DATA2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Already exist:       Files
-Already downloaded:  [https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt](https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt) --&gt; Files/ex1data1.txt
-Already downloaded:  [https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt](https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt) --&gt; Files/ex1data2.txt</code></pre>
+Already downloaded:  https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt --&gt; Files/ex1data1.txt
+Already downloaded:  https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt --&gt; Files/ex1data2.txt</code></pre>
 </div>
 </div>
 <p><strong>2. Az <code>ex1data1.txt</code> felépítése</strong></p>
@@ -431,7 +431,7 @@ Already downloaded:  [https://raw.githubusercontent.com/KeremDUZENLI/python-jupy
 5.8598 6.8233</code></pre>
 <p><strong>3. Adatok betöltése és vizualizációja</strong></p>
 <p>Betöltjük az <code>ex1data1.txt</code> fájlt egy NumPy tömbbe, szétválasztjuk a bemeneti változót (<span class="math inline">\(X\)</span>) és a kimeneti célértéket (<span class="math inline">\(y\)</span>), majd pontdiagramon ábrázoljuk az adatpontok eloszlását.</p>
-<div id="3a963ff1" class="cell" data-message="false" data-execution_count="3">
+<div id="fd4f8e40" class="cell" data-message="false" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -465,7 +465,7 @@ Already downloaded:  [https://raw.githubusercontent.com/KeremDUZENLI/python-jupy
 <p><strong>4. A költségfüggvény (<span class="math inline">\(J(\theta)\)</span>) implementálása és tesztelése</strong></p>
 <p>Vektorizált formában implementáljuk a négyzetes hibafüggvényt: <span class="math inline">\(J(\theta) = \frac{1}{2m} \sum_{i=1}^{m} (h_\theta(x^{(i)}) - y^{(i)})^2\)</span>, ahol a becsléseket a mátrix-vektor szorzás (<code>X.dot(theta)</code>) számítja ki egyszerre az összes tanítópéldára.</p>
 <p>A mátrixszorzáshoz az <span class="math inline">\(X\)</span> bemeneti vektor elé beszúrunk egy csupa egyesekből álló oszlopot (<code>np.ones((m, 1))</code>) a <span class="math inline">\(\theta_0\)</span> eltolási tag (<em>bias/intercept</em>) kezeléséhez, majd ellenőrizzük a függvény működését <span class="math inline">\(\theta = [0, 0]^T\)</span> és <span class="math inline">\(\theta = [-1, 2]^T\)</span> kezdőértékekkel.</p>
-<div id="638dc360" class="cell" data-message="false" data-execution_count="4">
+<div id="80c6f649" class="cell" data-message="false" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> computeCost(X, y, theta):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> y.size                                         <span class="co"># Tanítópéldák száma</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> X.dot(theta)                         <span class="co"># Hipotézis értékek: h_theta(x) = X * theta</span></span>
@@ -581,7 +581,7 @@ A kapott <span class="math inline">\(2 \times 1\)</span>-es vektort megszorozzuk
 <div class="callout-body-container callout-body">
 <p><strong>1. A gradiens ereszkedés implementálása és futtatása</strong></p>
 <p>A vektorizált frissítési szabályt alkalmazva megkeressük az optimális <span class="math inline">\(\theta\)</span> paramétereket <span class="math inline">\(\alpha = 0.01\)</span> tanulási rátával és <span class="math inline">\(1500\)</span> iterációval, miközben a <code>J_history</code> tömbben naplózzuk a költségfüggvény alakulását.</p>
-<div id="75436c89" class="cell" data-message="false" data-execution_count="5">
+<div id="8c135ad4" class="cell" data-message="false" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gradientDescent(X, y, theta, alpha, num_iters):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Gradiens ereszkedés végrehajtása a theta paraméterek megtanulásához.</span></span>
@@ -612,7 +612,7 @@ A kapott <span class="math inline">\(2 \times 1\)</span>-es vektort megszorozzuk
 </div>
 <p><strong>2. Az illesztett regressziós egyenes megjelenítése</strong></p>
 <p>A megtanult <span class="math inline">\(\theta_0 \approx -3.63\)</span> és <span class="math inline">\(\theta_1 \approx 1.17\)</span> paraméterekkel kirajzoljuk az adatokra illesztett regressziós egyenest (<span class="math inline">\(h_\theta(x) = X\theta\)</span>).</p>
-<div id="c66ca5fd" class="cell" data-message="false" data-execution_count="6">
+<div id="5a68fec7" class="cell" data-message="false" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>plt.scatter(X[:, <span class="dv">1</span>], y, color<span class="op">=</span><span class="st">'red'</span>, marker<span class="op">=</span><span class="st">'x'</span>, label<span class="op">=</span><span class="st">'Training Data'</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.plot(X[:, <span class="dv">1</span>], X.dot(theta), label<span class="op">=</span><span class="st">'Linear Regression'</span>)</span>
@@ -628,6 +628,1009 @@ A kapott <span class="math inline">\(2 \times 1\)</span>-es vektort megszorozzuk
 <p><img src="gepi-tanulas_files/figure-html/cell-7-output-1.png" width="585" height="431" class="figure-img"></p>
 </figure>
 </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Költségfüggvény vizualizálása
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="1129e4ff" class="cell" data-message="false" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rácspontok generálása a két paraméterhez (theta_0 és theta_1)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>theta0_vals <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">100</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>theta1_vals <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">100</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Mátrix inicializálása a költségfüggvény értékeinek tárolására</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>J_vals <span class="op">=</span> np.zeros((<span class="bu">len</span>(theta0_vals), <span class="bu">len</span>(theta1_vals)))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Költségfüggvény kiszámítása minden (theta_0, theta_1) paraméterkombinációra</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, t0 <span class="kw">in</span> <span class="bu">enumerate</span>(theta0_vals):</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j, t1 <span class="kw">in</span> <span class="bu">enumerate</span>(theta1_vals):</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        J_vals[i, j] <span class="op">=</span> computeCost(X_b, y, np.array([t0, t1]))</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 2D koordinátaháló létrehozása a 3D felületi ábrázoláshoz</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>T0, T1 <span class="op">=</span> np.meshgrid(theta0_vals, theta1_vals)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Új ábra inicializálása és 3D tengelyrendszer hozzáadása</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure()</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> fig.add_subplot(<span class="dv">111</span>, projection<span class="op">=</span><span class="st">'3d'</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 3D felület kirajzolása (a J_vals transzponálása szükséges a meshgrid tengelyei miatt)</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>ax.plot_surface(T0, T1, J_vals.T, cmap<span class="op">=</span><span class="st">'viridis'</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Cím beállítása és az ábra megjelenítése</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Surface plot of Cost Function"</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-8-output-1.png" width="410" height="417" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="4aff7410" class="cell" data-message="false" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Szintvonalas ábra kirajzolása logaritmikus léptékű szintközökkel a jobb láthatóság érdekében</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>plt.contour(T0, T1, J_vals.T, np.logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">20</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># A gradiens ereszkedéssel megtalált optimális theta paraméterpár megjelölése piros 'x'-szel</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>plt.plot(theta[<span class="dv">0</span>], theta[<span class="dv">1</span>], <span class="st">'rx'</span>, markersize<span class="op">=</span><span class="dv">10</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Cím, tengelyfeliratok beállítása és az ábra megjelenítése</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Contour plot of Cost Function"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"theta0"</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"theta1"</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-9-output-1.png" width="603" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="többváltozós-lineáris-regresszió" class="level1">
+<h1>Többváltozós lineáris regresszió</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Jellemzők skálázása és normalizálása (Feature Normalization)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A gradiens ereszkedés működése jelentősen felgyorsítható, ha minden bemeneti változó (<span class="math inline">\(x_j\)</span>) közel azonos értéktartományba esik. Ha a változók nagyságrendje nagyon eltérő, a <span class="math inline">\(\theta\)</span> paraméterek a kis tartományú irányokban gyorsan, a nagy tartományúakban pedig lassan csökkennek, ami miatt az algoritmus hatékonytalanul oszcillálva (cikkcakkban) közelíti meg az optimumot.</p>
+<p><strong>Cél:</strong> minden bemeneti jellemzőt közel azonos intervallumba hozni (ezek nem szigorú határok, csupán irányelvek a konvergencia gyorsításához):</p>
+<p><span class="math display">\[-1 \le x_j^{(i)} \le 1 \qquad \text{vagy} \qquad -0.5 \le x_j^{(i)} \le 0.5\]</span></p>
+<p>Két fő technikát alkalmazunk együttesen:</p>
+<ul>
+<li><strong>Jellemzők skálázása (<em>Feature scaling</em>)</strong>: a bemeneti értékeket elosztjuk az adott jellemző terjedelmével (<span class="math inline">\(\max - \min\)</span>) vagy szórásával (<span class="math inline">\(s_j\)</span>).</li>
+<li><strong>Átlag-normalizálás (<em>Mean normalization</em>)</strong>: a bemeneti értékekből kivonjuk a jellemző átlagát (<span class="math inline">\(\mu_j\)</span>), így az új átlag pontosan <span class="math inline">\(0\)</span> lesz.</li>
+</ul>
+<p><strong>Általános képlet:</strong></p>
+<p><span class="math display">\[x_j^{(i)} := \frac{x_j^{(i)} - \mu_j}{s_j}\]</span></p>
+<ul>
+<li><span class="math inline">\(\mu_j\)</span>: a <span class="math inline">\(j\)</span>-edik jellemző értékeinek átlaga a tanító adathalmazon.</li>
+<li><span class="math inline">\(s_j\)</span>: a <span class="math inline">\(j\)</span>-edik jellemző terjedelme (<span class="math inline">\(\max - \min\)</span>) vagy szórása (<em>standard deviation</em>).</li>
+<li>Az <span class="math inline">\(x_0^{(i)} = 1\)</span> eltolási (<em>bias/intercept</em>) tagra <strong>nem</strong> alkalmazzuk a normalizálást.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Tegyük fel, hogy az <span class="math inline">\(x_1\)</span> jellemző a lakások alapterülete, amelynek értékei <span class="math inline">\(100\)</span> és <span class="math inline">\(2000\)</span> között mozognak, az átlaguk pedig <span class="math inline">\(\mu_1 = 1000\)</span>.</p>
+<p>A terjedelemmel (<span class="math inline">\(s_1 = 2000 - 100 = 1900\)</span>) történő normalizálás után az új értékek:</p>
+<p><span class="math display">\[x_1^{(i)} := \frac{x_1^{(i)} - 1000}{1900}\]</span></p>
+<p>Így a lakásméretek a <span class="math inline">\([-0.47, 0.53]\)</span> intervallumba kerülnek, <span class="math inline">\(0\)</span> körüli átlaggal.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Kód: Adatok betöltése és normalizálása
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Betöltjük a többváltozós adathalmazt (<code>ex1data2.txt</code>), amely két bemeneti jellemzőt (lakás alapterülete és hálószobák száma) és egy célértéket (eladási ár) tartalmaz. A <code>feature_normalize</code> függvénnyel minden oszlopot <span class="math inline">\(0\)</span> átlagúra és <span class="math inline">\(1\)</span>-es szórásúra alakítunk (<em>Z-score</em> standardizálás), majd hozzáadjuk az <span class="math inline">\(x_0 = 1\)</span> oszlopot.</p>
+<div id="0afbd238" class="cell" data-message="false" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> feature_normalize(X):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">    A bemeneti jellemzők normalizálása: 0 átlag (mu) és 1 szórás (sigma) beállítása oszloponként.</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> np.mean(X, axis<span class="op">=</span><span class="dv">0</span>)          <span class="co"># Oszloponkénti átlag kiszámítása</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> np.std(X, axis<span class="op">=</span><span class="dv">0</span>)        <span class="co"># Oszloponkénti szórás kiszámítása</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    X_norm <span class="op">=</span> (X <span class="op">-</span> mu) <span class="op">/</span> sigma        <span class="co"># Standardizálás elvégzése</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> X_norm, mu, sigma</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Többváltozós adathalmaz betöltése (vesszővel elválasztott értékek)</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> np.loadtxt(EX1DATA2, delimiter<span class="op">=</span><span class="st">','</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> data[:, <span class="dv">0</span>:<span class="dv">2</span>]  <span class="co"># Első két oszlop: bemeneti jellemzők (alapterület, szobák száma)</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> data[:, <span class="dv">2</span>]    <span class="co"># Harmadik oszlop: kimeneti változó (ár)</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> y.size        <span class="co"># Tanítópéldák száma</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Az első 10 tanítópélda kiíratása ellenőrzésképpen</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"First 10 examples from the dataset:"</span>)</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"x = </span><span class="sc">{</span>X[i]<span class="sc">}</span><span class="ss">, y = </span><span class="sc">{</span>y[i]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Jellemzők normalizálása</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>X_norm, mu, sigma <span class="op">=</span> feature_normalize(X)</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Csupa 1-es oszlop (intercept/bias tag) hozzáfűzése a normalizált mátrix elejéhez</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>X_b <span class="op">=</span> np.c_[np.ones(m), X_norm]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>First 10 examples from the dataset:
+x = [2104.    3.], y = 399900.0
+x = [1600.    3.], y = 329900.0
+x = [2400.    3.], y = 369000.0
+x = [1416.    2.], y = 232000.0
+x = [3000.    4.], y = 539900.0
+x = [1985.    4.], y = 299900.0
+x = [1534.    3.], y = 314900.0
+x = [1427.    3.], y = 198999.0
+x = [1380.    3.], y = 212000.0
+x = [1494.    3.], y = 242500.0</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="többváltozós-gradiens-ereszkedés" class="level2">
+<h2 data-anchor-id="többváltozós-gradiens-ereszkedés">Többváltozós gradiens ereszkedés</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A többváltozós gradiens ereszkedés algoritmusa és vektorizált alakja
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Több bemeneti jellemző (<span class="math inline">\(j = 0, 1, \dots, n\)</span>) esetén a gradiens ereszkedés frissítési szabálya ugyanazt a logikát követi, mint az egyváltozós esetben, csupán az összes <span class="math inline">\(\theta_j\)</span> paraméterre szimultán hajtjuk végre:</p>
+<p><strong>Skaláris alak (szimultán frissítéssel, konvergenciáig):</strong></p>
+<p><span class="math display">\[\theta_j := \theta_j - \alpha \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_j^{(i)} \qquad (j = 0, 1, \dots, n)\]</span></p>
+<ul>
+<li>Ahol <span class="math inline">\(x_0^{(i)} = 1\)</span> minden <span class="math inline">\(i = 1, \dots, m\)</span> tanítópéldára, és <span class="math inline">\(h_\theta(x^{(i)}) = \theta^T x^{(i)}\)</span>.</li>
+</ul>
+<p><strong>Mátrixos (vektorizált) alak:</strong></p>
+<p><span class="math display">\[\nabla J(\theta) = \begin{bmatrix} \frac{\partial J(\theta)}{\partial \theta_0} \\ \frac{\partial J(\theta)}{\partial \theta_1} \\ \vdots \\ \frac{\partial J(\theta)}{\partial \theta_n} \end{bmatrix} = \frac{1}{m} X^T (X\theta - y) \qquad \Longrightarrow \qquad \theta := \theta - \frac{\alpha}{m} X^T (X\theta - y)\]</span></p>
+<ul>
+<li>Ahol <span class="math inline">\(X \in \mathbb{R}^{m \times (n+1)}\)</span> a tanítópéldákat soronként tartalmazó bemeneti mátrix (az első oszlopában csupa <span class="math inline">\(1\)</span>-essel), <span class="math inline">\(\theta \in \mathbb{R}^{(n+1) \times 1}\)</span> a paramétervektor, <span class="math inline">\(y \in \mathbb{R}^{m \times 1}\)</span> pedig a valós célértékek vektora.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Gyakorlati tippek a gradiens ereszkedés hangolásához
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>A konvergencia ellenőrzése</strong>: ábrázoljuk a költségfüggvény (<span class="math inline">\(J(\theta)\)</span>) értékét az iterációk számának függvényében. Megfelelően működő algoritmus esetén <span class="math inline">\(J(\theta)\)</span> minden iterációban csökken, majd ellaposodik (konvergál). Ha <span class="math inline">\(J(\theta)\)</span> növekedni kezd vagy oszcillál, a tanulási ráta (<span class="math inline">\(\alpha\)</span>) túl nagy, ezért csökkenteni kell.</li>
+<li><strong>Automatikus konvergenciateszt</strong>: konvergenciát hirdethetünk, ha <span class="math inline">\(J(\theta)\)</span> egy iteráció alatt kevesebbel csökken egy előre rögzített kis <span class="math inline">\(\varepsilon\)</span> küszöbértéknél (pl. <span class="math inline">\(\varepsilon = 10^{-3}\)</span>), bár ennek pontos megválasztása a gyakorlatban nehézkes lehet.</li>
+<li><strong>A tanulási ráta (<span class="math inline">\(\alpha\)</span>) megválasztása</strong>: ha <span class="math inline">\(\alpha\)</span> túl kicsi, a konvergencia nagyon lassú lesz; ha túl nagy, <span class="math inline">\(J(\theta)\)</span> nem csökken minden lépésben, sőt divergálhat is. Érdemes több értéket is kipróbálni logaritmikus skálán (pl. <span class="math inline">\(\dots, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1, \dots\)</span>)</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Kód: Többváltozós gradiens ereszkedés és predikció
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1. A többváltozós gradiens ereszkedés implementálása, futtatása és konvergenciája</strong></p>
+<p>A vektorizált frissítési szabályt alkalmazva betanítjuk a modellt a normalizált adatokon (<span class="math inline">\(\alpha = 0.1\)</span>, <span class="math inline">\(400\)</span> iteráció), majd kirajzoljuk a költségfüggvény alakulását (<code>J_history</code>), hogy ellenőrizzük a konvergenciát</p>
+<div id="d3ad52b5" class="cell" data-message="false" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gradient_descent_multi(X, y, theta, alpha, num_iters):</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Gradiens ereszkedés végrehajtása többváltozós lineáris regresszióra.</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> y.size                                             <span class="co"># Tanítópéldák száma</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> np.asarray(theta, dtype<span class="op">=</span><span class="bu">float</span>).reshape(<span class="op">-</span><span class="dv">1</span>)     <span class="co"># Paramétervektor formázása</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    J_history <span class="op">=</span> np.zeros(num_iters)                        <span class="co"># Költségfüggvény értékeinek naplózása</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(num_iters):</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Paraméterek szimultán frissítése a negatív gradiens irányába</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>        theta <span class="op">=</span> theta <span class="op">-</span> (alpha <span class="op">/</span> m) <span class="op">*</span> (X.T.dot(X.dot(theta) <span class="op">-</span> y))</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Aktuális költség elmentése</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>        J_history[i] <span class="op">=</span> computeCost(X, y, theta)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> theta, J_history</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Hiperparaméterek és kezdeti [0, 0, 0] paramétervektor beállítása</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>alpha <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>num_iters <span class="op">=</span> <span class="dv">400</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.zeros(<span class="dv">3</span>)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Optimalizálás futtatása a normalizált, bias taggal kiegészített X_b mátrixon</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>theta, J_history <span class="op">=</span> gradient_descent_multi(X_b, y, theta, alpha, num_iters)</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Konvergencia (költségfüggvény alakulásának) megjelenítése</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>plt.plot(J_history)</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Number of iterations"</span>)</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Cost J"</span>)</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">':'</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Theta computed from gradient descent:"</span>, theta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-11-output-1.png" width="577" height="445" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Theta computed from gradient descent: [340412.65957447 109447.79558639  -6578.3539709 ]</code></pre>
+</div>
+</div>
+<p><strong>2. Árbecslés (predikció) a betanított modellel</strong></p>
+<p>Megbecsüljük egy <span class="math inline">\(1650\text{ négyzetláb}\)</span> alapterületű, <span class="math inline">\(3\)</span> hálószobás lakás várható árát. Mivel a modellt normalizált jellemzőkön tanítottuk be, az új bemeneti vektort is a tanító adathalmaz átlagával (<code>mu</code>) és szórásával (<code>sigma</code>) kell normalizálnunk, mielőtt hozzáfűznénk az <span class="math inline">\(x_0 = 1\)</span> eltolási tagot</p>
+<div id="9831951a" class="cell" data-message="false" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Példa bemenet: 1650 sq-ft alapterület, 3 hálószoba</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>x_example <span class="op">=</span> np.array([<span class="dv">1650</span>, <span class="dv">3</span>])</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># A példa jellemzőinek normalizálása a tanító adatok mu és sigma értékeivel</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>x_example_norm <span class="op">=</span> (x_example <span class="op">-</span> mu) <span class="op">/</span> sigma</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Eltolási tag (1) hozzáfűzése és az ár kiszámítása</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>x_example_b <span class="op">=</span> np.r_[<span class="dv">1</span>, x_example_norm]</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> x_example_b.dot(theta)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Predicted price using gradient descent: $</span><span class="sc">{</span>price<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Predicted price using gradient descent: $293081.46</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="logisztikus-regresszió" class="level1">
+<h1>Logisztikus regresszió</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Bináris klasszifikáció és a hipotézisfüggvény
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A logisztikus regressziót <strong>osztályozási (klasszifikációs)</strong> feladatokra használjuk (elnevezése történelmi okokra vezethető vissza), ahol a célérték nem folytonos, hanem diszkrét kategóriákat vesz fel. <strong>Bináris klasszifikáció</strong> esetén két osztályt különböztetünk meg:</p>
+<p><span class="math display">\[y \in \{0, 1\}\]</span></p>
+<ul>
+<li><span class="math inline">\(0\)</span>: negatív osztály (pl. nem vették fel, hibás alkatrész).</li>
+<li><span class="math inline">\(1\)</span>: pozitív osztály (pl. felvették, megfelelő alkatrész).</li>
+</ul>
+<p>A lineáris regresszió itt nem működik jól, mert tetszőlegesen nagy vagy negatív értékeket is felvehet, holott nekünk valószínűségre van szükségünk a <span class="math inline">\([0, 1]\)</span> intervallumon: <span class="math inline">\(0 \le h_\theta(x) \le 1\)</span>. Ehhez a lineáris kombinációt a <strong>szigmoid (vagy logisztikus) függvénybe</strong> helyettesítjük:</p>
+<p><span class="math display">\[h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}, \qquad \text{ahol} \qquad g(z) = \frac{1}{1 + e^{-z}}\]</span></p>
+<ul>
+<li><strong>Valószínűségi értelmezés</strong>: <span class="math inline">\(h_\theta(x) = P(y = 1 \mid x; \theta)\)</span>: vagyis a modell azt adja meg, hogy adott <span class="math inline">\(x\)</span> bemenet és <span class="math inline">\(\theta\)</span> paraméterek mellett mi a valószínűsége a <span class="math inline">\(y = 1\)</span> kimenetnek.</li>
+<li>Mivel a két osztály valószínűségének összege <span class="math inline">\(1\)</span>, ezért <span class="math inline">\(P(y = 0 \mid x; \theta) = 1 - h_\theta(x)\)</span>
+<ul>
+<li>Pl. ha <span class="math inline">\(h_\theta(x) = 0.7\)</span>, akkor <span class="math inline">\(70\%\)</span> az esélye az <span class="math inline">\(1\)</span>-es és <span class="math inline">\(30\%\)</span> a <span class="math inline">\(0\)</span>-s osztálynak.</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa: Miért a szigmoid, és miért nem egyenes?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Tegyük fel, hogy azt vizsgáljuk, hány óra tanulás (<span class="math inline">\(x\)</span>) után megy át valaki egy vizsgán (<span class="math inline">\(y = 1\)</span>: átment, <span class="math inline">\(y = 0\)</span>: megbukott):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Tanulási idő (<span class="math inline">\(x\)</span>, óra)</th>
+<th style="text-align: center;">Eredmény (<span class="math inline">\(y\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1, 2, 3</td>
+<td style="text-align: center;">0 (megbukott)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5, 6, 7, 12</td>
+<td style="text-align: center;">1 (átment)</td>
+</tr>
+</tbody>
+</table>
+<p>Ha sima egyenest (lineáris regressziót) illesztünk rá, az a <span class="math inline">\(12\)</span> órás kiugró adat miatt elcsúszik, ráadásul <span class="math inline">\(0\)</span>-nál kisebb és <span class="math inline">\(1\)</span>-nél nagyobb értelmetlen „valószínűségeket” is jósol. A szigmoid görbe ezzel szemben szépen kisimul <span class="math inline">\(0\)</span> és <span class="math inline">\(1\)</span> között, és a <span class="math inline">\(0.5\)</span>-ös küszöbnél élesen elválasztja a két csoportot.</p>
+<div id="34396434" class="cell" data-cache="true" data-message="false" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-13-output-1.png" width="1048" height="394" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Döntési határ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A folytonos <span class="math inline">\([0, 1]\)</span> közötti valószínűségi kimenetből diszkrét <span class="math inline">\(0\)</span> vagy <span class="math inline">\(1\)</span> döntést a <span class="math inline">\(0.5\)</span>-ös küszöbérték segítségével képezünk:</p>
+<p><span class="math display">\[\hat{y} = 1 \quad \text{ha } h_\theta(x) \ge 0.5 \qquad \Longleftrightarrow \qquad \theta^T x \ge 0\]</span></p>
+<p><span class="math display">\[\hat{y} = 0 \quad \text{ha } h_\theta(x) &lt; 0.5 \qquad \Longleftrightarrow \qquad \theta^T x &lt; 0\]</span></p>
+<p>A szigmoid függvény tulajdonságai miatt ugyanis:</p>
+<ul>
+<li>Ha <span class="math inline">\(z = 0\)</span>, akkor <span class="math inline">\(g(0) = \frac{1}{1 + e^0} = 0.5\)</span>.</li>
+<li>Ha <span class="math inline">\(z \to +\infty\)</span>, akkor <span class="math inline">\(g(z) \to 1\)</span>; ha pedig <span class="math inline">\(z \to -\infty\)</span>, akkor <span class="math inline">\(g(z) \to 0\)</span>.</li>
+</ul>
+<p>A <strong>döntési határ</strong> az a hiperfelület (2D-ben egyenes vagy görbe), amelyet a <span class="math inline">\(\theta^T x = 0\)</span> egyenlet definiál, és amely elválasztja egymástól az <span class="math inline">\(y = 0\)</span> és az <span class="math inline">\(y = 1\)</span> tartományokat. Fontos, hogy a döntési határ a modell paramétereinek (<span class="math inline">\(\theta\)</span>) a tulajdonsága, nem pedig az adathalmazé. Magasabb fokszámú polinomiális jellemzők (<span class="math inline">\(x_1^2, x_2^2, x_1 x_2, \dots\)</span>) bevezetésével a döntési határ nemlineáris (pl. kör vagy ellipszis alakú) is lehet.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa: Lineáris döntési határ és vizuális értelmezése
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Tegyük fel, hogy két bemeneti jellemzőnk van (<span class="math inline">\(x_1, x_2\)</span>), és a megtanult paramétervektor <span class="math inline">\(\theta = [5, -1, 0]^T\)</span>. Ekkor a modell akkor jósol <span class="math inline">\(y = 1\)</span>-et, ha:</p>
+<p><span class="math display">\[\theta^T x = 5 + (-1)x_1 + 0x_2 \ge 0 \qquad \Longleftrightarrow \qquad x_1 \le 5\]</span></p>
+<p>A döntési határt az <span class="math inline">\(x_1 = 5\)</span> egyenletű függőleges egyenes adja meg: tőle balra (<span class="math inline">\(x_1 \le 5\)</span>) minden pontot <span class="math inline">\(y = 1\)</span>-nek, tőle jobbra (<span class="math inline">\(x_1 &gt; 5\)</span>) pedig <span class="math inline">\(y = 0\)</span>-nak sorol be a modell.</p>
+<div id="54c57e84" class="cell" data-cache="true" data-message="false" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-14-output-1.png" width="1048" height="422" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="költségfüggvény-és-optimalizálás" class="level2">
+<h2 data-anchor-id="költségfüggvény-és-optimalizálás">Költségfüggvény és optimalizálás</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Logisztikus regresszió költségfüggvénye
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A lineáris regressziónál használt négyzetes hibafüggvényt itt <strong>nem</strong> alkalmazhatjuk, mert a nemlineáris szigmoid függvény behelyettesítése miatt <span class="math inline">\(J(\theta)\)</span> nem konvex („hullámos”) lenne, így a gradiens ereszkedés elakadna a lokális minimumokban.</p>
+<p>Ehelyett a <strong>logaritmikus költségfüggvényt</strong> használjuk, amely garantálja, hogy <span class="math inline">\(J(\theta)\)</span> konvex legyen:</p>
+<p><span class="math display">\[J(\theta) = \frac{1}{m} \sum_{i=1}^{m} \text{Cost}\left(h_\theta(x^{(i)}), y^{(i)}\right)\]</span></p>
+<p><span class="math display">\[\text{Cost}\left(h_\theta(x), y\right) = \begin{cases} -\log\left(h_\theta(x)\right) &amp; \text{ha } y = 1 \\ -\log\left(1 - h_\theta(x)\right) &amp; \text{ha } y = 0 \end{cases}\]</span></p>
+<p><strong>Intuitív működés:</strong></p>
+<ul>
+<li>Ha a valós címke <span class="math inline">\(y = 1\)</span> és a modell is <span class="math inline">\(h_\theta(x) \to 1\)</span>-et jósol, a büntetés <span class="math inline">\(-\log(1) = 0\)</span>. Ha viszont <span class="math inline">\(h_\theta(x) \to 0\)</span>-t jósol (teljesen téved), a költség <span class="math inline">\(-\log(0) \to +\infty\)</span>.</li>
+<li>Ha a valós címke <span class="math inline">\(y = 0\)</span> és a modell <span class="math inline">\(h_\theta(x) \to 0\)</span>-t jósol, a költség <span class="math inline">\(-\log(1 - 0) = 0\)</span>. Ha viszont <span class="math inline">\(h_\theta(x) \to 1\)</span>-et jósol, a költség <span class="math inline">\(-\log(0) \to +\infty\)</span>.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa: Hogyan büntet a Log-Loss költségfüggvény?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Nézzük meg konkrét számokkal, mennyire „bünteti” a költségfüggvény a modellt attól függően, mennyire biztos a jóslatában:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Valós címke (<span class="math inline">\(y\)</span>)</th>
+<th style="text-align: center;">Modell jóslata (<span class="math inline">\(h_\theta(x)\)</span>)</th>
+<th style="text-align: center;">Költség (<span class="math inline">\(\text{Cost}\)</span>)</th>
+<th style="text-align: left;">Jelentés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.95\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-\ln(0.95) \approx 0.05\)</span></td>
+<td style="text-align: left;">Szinte <span class="math inline">\(0\)</span> hiba (jó tipp)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-\ln(0.50) \approx 0.69\)</span></td>
+<td style="text-align: left;">Bizonytalan tipp</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.05\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-\ln(0.05) \approx 3.00\)</span></td>
+<td style="text-align: left;">Magabiztosan téved <span class="math inline">\(\rightarrow\)</span> óriási büntetés</td>
+</tr>
+</tbody>
+</table>
+<div id="d7a0dbf9" class="cell" data-cache="true" data-message="false" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-15-output-1.png" width="1047" height="393" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A költségfüggvény összevont és vektorizált alakja
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mivel <span class="math inline">\(y \in \{0, 1\}\)</span>, a fenti két esetet egyetlen kompakt képletbe vonhatjuk össze:</p>
+<p><span class="math display">\[J(\theta) = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \log\left(h_\theta(x^{(i)})\right) + \left(1 - y^{(i)}\right) \log\left(1 - h_\theta(x^{(i)})\right) \right]\]</span></p>
+<p><strong>Vektorizált alak (<span class="math inline">\(h = g(X\theta)\)</span>):</strong></p>
+<p><span class="math display">\[J(\theta) = -\frac{1}{m} \left( y^T \log(h) + (1 - y)^T \log(1 - h) \right)\]</span></p>
+<ul>
+<li>Ezt a formulát <strong>bináris kereszt-entrópiának (<em>Binary Cross-Entropy</em>, BCE)</strong> vagy <strong>Log-Loss</strong>-nak nevezzük: az információelméletből ismert kereszt-entrópia kétosztályos esete, amely a valódi (<span class="math inline">\(y\)</span>) és a modell által jósolt (<span class="math inline">\(h_\theta(x)\)</span>) valószínűségi eloszlás közötti eltérést méri.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Gradiens és haladó optimalizáló algoritmusok
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A költségfüggvény parciális deriváltjait kiszámítva a gradiens vektor ugyanazt a formát ölti, mint a lineáris regressziónál (csak itt <span class="math inline">\(h_\theta(x) = g(\theta^T x)\)</span> a szigmoid kimenet):</p>
+<p><span class="math display">\[\frac{\partial J(\theta)}{\partial \theta_j} = \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_j^{(i)} \qquad \Longleftrightarrow \qquad \nabla J(\theta) = \frac{1}{m} X^T \left(g(X\theta) - y\right)\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Kód
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1. Adatok betöltése és megjelenítése</strong></p>
+<p>Az <code>ex2data1.txt</code> adathalmaz <span class="math inline">\(100\)</span> felvételiző két vizsgaeredményét (<span class="math inline">\(X_1\)</span>) és a felvételi döntést (<span class="math inline">\(y_1 \in \{0, 1\}\)</span>) tartalmazza.</p>
+<div id="04556fae" class="cell" data-message="false" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os.path <span class="im">as</span> op</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> urlretrieve</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> concatenate, ones, array, shape, zeros, mean</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Adathalmazok letöltése, ha még nem léteznek</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>FILES <span class="op">=</span> <span class="st">"Files"</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>EX2DATA1_URL <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex2data1.txt"</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>EX2DATA1 <span class="op">=</span> FILES <span class="op">+</span> <span class="st">"/ex2data1.txt"</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>EX2DATA2_URL <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex2data2.txt"</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>EX2DATA2 <span class="op">=</span> FILES <span class="op">+</span> <span class="st">"/ex2data2.txt"</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> op.exists(FILES):</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>    os.mkdir(FILES)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> op.exists(EX2DATA1):</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>    urlretrieve(EX2DATA1_URL, EX2DATA1)</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> op.exists(EX2DATA2):</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>    urlretrieve(EX2DATA2_URL, EX2DATA2)</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Adatok beolvasása</span></span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>data1 <span class="op">=</span> np.loadtxt(EX2DATA1, delimiter<span class="op">=</span><span class="st">","</span>)</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>X1 <span class="op">=</span> data1[:, <span class="dv">0</span>:<span class="dv">2</span>]</span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> data1[:, <span class="dv">2</span>]</span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Osztályok darabszámának kiíratása</span></span>
+<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of examples for each class:"</span>)</span>
+<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Class 1 (Admitted): </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(y1 <span class="op">==</span> <span class="dv">1</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Class 0 (Not admitted): </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(y1 <span class="op">==</span> <span class="dv">0</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Pozitív (y=1) és negatív (y=0) osztályok ábrázolása</span></span>
+<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plotData(X, y):</span>
+<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a>    pos <span class="op">=</span> (y <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a>    neg <span class="op">=</span> (y <span class="op">==</span> <span class="dv">0</span>)</span>
+<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a>    plt.figure()</span>
+<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a>    plt.plot(X[pos, <span class="dv">0</span>], X[pos, <span class="dv">1</span>], <span class="st">"bo"</span>, markersize<span class="op">=</span><span class="dv">6</span>, label<span class="op">=</span><span class="st">"Admitted"</span>)</span>
+<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a>    plt.plot(X[neg, <span class="dv">0</span>], X[neg, <span class="dv">1</span>], <span class="st">"r*"</span>, markersize<span class="op">=</span><span class="dv">7</span>, label<span class="op">=</span><span class="st">"Not admitted"</span>)</span>
+<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a>plotData(X1, y1)</span>
+<span id="cb18-45"><a href="#cb18-45" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Exam 1 score"</span>)</span>
+<span id="cb18-46"><a href="#cb18-46" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Exam 2 score"</span>)</span>
+<span id="cb18-47"><a href="#cb18-47" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">':'</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Number of examples for each class:
+Class 1 (Admitted): 60
+Class 0 (Not admitted): 40</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-16-output-2.png" width="594" height="430" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>2. A szigmoid függvény implementálása és vizualizálása</strong></p>
+<div id="aa4da883" class="cell" data-message="false" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sigmoid(z):</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Szigmoid aktivációs függvény kiszámítása skalárra, vektorra vagy mátrixra.</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>z))</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> g</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Tesztelés néhány bemeneti értéken</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">2</span>, <span class="op">-</span><span class="dv">2</span>])</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sigmoid([0, 2, -2]):"</span>, sigmoid(z))</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Szigmoid görbe kirajzolása a [-10, 10] intervallumon</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>z_values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">500</span>)</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>sigmoid_values <span class="op">=</span> sigmoid(z_values)</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>plt.plot(z_values, sigmoid_values)</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"z"</span>)</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"sigmoid(z)"</span>)</span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Szigmoid függvény"</span>)</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">':'</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sigmoid([0, 2, -2]): [0.5        0.88079708 0.11920292]</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-17-output-2.png" width="590" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>3. Költségfüggvény, gradiens, optimalizálás és döntési határ</strong></p>
+<p>A <code>costFunction</code> egyszerre adja vissza a költséget (<code>J</code>) és a gradiens vektort (<code>grad</code>), így közvetlenül átadható a <code>scipy.optimize.minimize</code> optimalizálónak (<code>jac=True</code>).</p>
+<div id="d0d8770e" class="cell" data-message="false" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> costFunction(theta, X, y):</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Logisztikus regresszió költségfüggvényének és gradiensének kiszámítása.</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> y.size</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> sigmoid(X <span class="op">@</span> theta)                                              <span class="co"># Hipotézis: h_theta(x) = g(X * theta)</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    J <span class="op">=</span> (<span class="op">-</span><span class="dv">1</span> <span class="op">/</span> m) <span class="op">*</span> (y.T <span class="op">@</span> np.log(h) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> y).T <span class="op">@</span> np.log(<span class="dv">1</span> <span class="op">-</span> h))        <span class="co"># Kereszt-entrópia költség</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    grad <span class="op">=</span> (<span class="dv">1</span> <span class="op">/</span> m) <span class="op">*</span> (X.T <span class="op">@</span> (h <span class="op">-</span> y))                                    <span class="co"># Gradiens vektor</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> J, grad</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Intercept (bias) oszlop hozzáfűzése és paraméterek inicializálása</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>m, n <span class="op">=</span> shape(X1)</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>X1_aug <span class="op">=</span> concatenate((ones((m, <span class="dv">1</span>)), X1), axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>theta_init <span class="op">=</span> zeros(n <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Kezdeti költség és gradiens ellenőrzése</span></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>J, grad <span class="op">=</span> costFunction(theta_init, X1_aug, y1)</span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cost at initial theta:"</span>, J)</span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Gradient at initial theta:"</span>, grad)</span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Paraméterek optimalizálása TNC (Truncated Newton) módszerrel:</span></span>
+<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a><span class="co">#   fun     -&gt; a minimalizálandó célfüggvény (costFunction)</span></span>
+<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a><span class="co">#   x0      -&gt; kezdő paramétervektor (innen indul a keresés)</span></span>
+<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a><span class="co">#   args    -&gt; a célfüggvénynek átadott extra adatok (theta utáni paraméterek: X1_aug, y1)</span></span>
+<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a><span class="co">#   jac     -&gt; True, mert a costFunction a költség (J) mellett a gradienst (Jakobiánust, grad) is visszaadja</span></span>
+<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a><span class="co">#   method  -&gt; "TNC": Truncated Newton algoritmus (gradiens-alapú kvázi-Newton módszer, automatikus lépéshosszal)</span></span>
+<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a><span class="co">#   options -&gt; futtatási beállítások (maxiter: maximális iterációszám)</span></span>
+<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>options <span class="op">=</span> {<span class="st">"maxiter"</span>: <span class="dv">400</span>}</span>
+<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> minimize(</span>
+<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>    fun<span class="op">=</span>costFunction,</span>
+<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a>    x0<span class="op">=</span>theta_init,</span>
+<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>    args<span class="op">=</span>(X1_aug, y1),</span>
+<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>    jac<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>    method<span class="op">=</span><span class="st">"TNC"</span>,</span>
+<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>    options<span class="op">=</span>options,</span>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>theta_opt <span class="op">=</span> result.x    <span class="co"># A megtalált optimális paramétervektor (theta)</span></span>
+<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>cost_opt <span class="op">=</span> result.fun   <span class="co"># A minimumhelyen elért költség értéke (J)</span></span>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Optimized theta:"</span>, theta_opt)</span>
+<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Optimized cost:"</span>, cost_opt)</span>
+<span id="cb22-45"><a href="#cb22-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Döntési határ kirajzolása (theta_0 + theta_1*x_1 + theta_2*x_2 = 0)</span></span>
+<span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plotDecisionBoundary(theta, X, y):</span>
+<span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># A 0. oszlop a csupa 1-es bias tag (theta_0-hoz), ezért a két valódi jellemző az 1. és 2. oszlop (1:3)</span></span>
+<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>    plotData(X[:, <span class="dv">1</span>:<span class="dv">3</span>], y)</span>
+<span id="cb22-51"><a href="#cb22-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-52"><a href="#cb22-52" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Ha legfeljebb 3 oszlop van (1 bias + 2 jellemző), akkor egyenes a döntési határ</span></span>
+<span id="cb22-53"><a href="#cb22-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> X.shape[<span class="dv">1</span>] <span class="op">&lt;=</span> <span class="dv">3</span>:</span>
+<span id="cb22-54"><a href="#cb22-54" aria-hidden="true" tabindex="-1"></a>        plot_x <span class="op">=</span> np.array([<span class="bu">min</span>(X[:, <span class="dv">1</span>]) <span class="op">-</span> <span class="dv">2</span>, <span class="bu">max</span>(X[:, <span class="dv">1</span>]) <span class="op">+</span> <span class="dv">2</span>])</span>
+<span id="cb22-55"><a href="#cb22-55" aria-hidden="true" tabindex="-1"></a>        plot_y <span class="op">=</span> (<span class="op">-</span><span class="dv">1</span> <span class="op">/</span> theta[<span class="dv">2</span>]) <span class="op">*</span> (theta[<span class="dv">1</span>] <span class="op">*</span> plot_x <span class="op">+</span> theta[<span class="dv">0</span>])</span>
+<span id="cb22-56"><a href="#cb22-56" aria-hidden="true" tabindex="-1"></a>        plt.plot(plot_x, plot_y, label<span class="op">=</span><span class="st">"Decision Boundary"</span>)</span>
+<span id="cb22-57"><a href="#cb22-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-58"><a href="#cb22-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-59"><a href="#cb22-59" aria-hidden="true" tabindex="-1"></a>plotDecisionBoundary(theta_opt, X1_aug, y1)</span>
+<span id="cb22-60"><a href="#cb22-60" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Exam 1 score"</span>)</span>
+<span id="cb22-61"><a href="#cb22-61" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Exam 2 score"</span>)</span>
+<span id="cb22-62"><a href="#cb22-62" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb22-63"><a href="#cb22-63" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">':'</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb22-64"><a href="#cb22-64" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Cost at initial theta: 0.6931471805599453
+Gradient at initial theta: [ -0.1        -12.00921659 -11.26284221]
+Optimized theta: [-25.16131874   0.20623159   0.20147149]
+Optimized cost: 0.2034977015894741</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-18-output-2.png" width="594" height="430" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>4. Predikció és tanítóhalmaz pontosságának kiértékelése</strong></p>
+<div id="0e5599e3" class="cell" data-message="false" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict(theta, X):</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Bináris osztálycímkék (0 vagy 1) előrejelzése 0.5-ös valószínűségi küszöbbel.</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    prob <span class="op">=</span> sigmoid(X <span class="op">@</span> theta)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> (prob <span class="op">&gt;=</span> <span class="fl">0.5</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> label</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Példa előrejelzés: 45 és 85 pontos vizsgaeredményekkel rendelkező hallgató</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>prob <span class="op">=</span> sigmoid(array([<span class="dv">1</span>, <span class="dv">45</span>, <span class="dv">85</span>]) <span class="op">@</span> theta_opt)</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Admission probability for (45, 85): </span><span class="sc">{</span>prob<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Pontosság kiszámítása a tanító adathalmazon</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>p_train <span class="op">=</span> predict(theta_opt, X1_aug)</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>accuracy <span class="op">=</span> mean(p_train <span class="op">==</span> y1) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Training accuracy: </span><span class="sc">{</span>accuracy<span class="sc">:.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Admission probability for (45, 85): 0.776
+Training accuracy: 89.0%</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="regularizált-logisztikus-regresszió" class="level2">
+<h2 data-anchor-id="regularizált-logisztikus-regresszió">Regularizált logisztikus regresszió</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Alulillesztés, túlillesztés és a regularizáció elve
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Amikor nemlineáris döntési határra van szükségünk, az eredeti jellemzőkből polinomiális jellemzőket (pl. <span class="math inline">\(x_1^2, x_2^2, x_1 x_2, \dots, x_2^6\)</span>) képezünk. A túl sok jellemző és magas fokszám azonban két szélsőséges hibához vezethet:</p>
+<ul>
+<li><strong>Alulillesztés (<em>Underfitting / High Bias</em>)</strong>: a modell túl egyszerű, nem képes követni az adatok valós trendjét, ezért már a tanító adathalmazon is nagy a hibája.</li>
+<li><strong>Túlillesztés (<em>Overfitting / High Variance</em>)</strong>: a túl bonyolult modell „megtanulja” a tanító adatok zaját is, feleslegesen kacskaringós döntési határt rajzol, így a tanító adatokon kiváló, de új, ismeretlen adatokon gyengén teljesít.</li>
+</ul>
+<p><strong>A regularizáció megoldása:</strong> megtartjuk az összes jellemzőt, de a költségfüggvényhez hozzáadunk egy büntetőtagot, amely kismértékben tartja a <span class="math inline">\(\theta_j\)</span> paraméterek nagyságát (simítja a döntési határt):</p>
+<p><span class="math display">\[J(\theta) = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \log\left(h_\theta(x^{(i)})\right) + \left(1 - y^{(i)}\right) \log\left(1 - h_\theta(x^{(i)})\right) \right] + \frac{\lambda}{2m} \sum_{j=1}^{n} \theta_j^2\]</span></p>
+<ul>
+<li><strong><span class="math inline">\(\lambda\)</span> (regularizációs paraméter)</strong>: szabályozza a kompromisszumot az adatokra való minél pontosabb illeszkedés és a paraméterek kicsinysége között.
+<ul>
+<li>Ha <span class="math inline">\(\lambda\)</span> túl nagy, az összes <span class="math inline">\(\theta_j \approx 0\)</span> lesz, ami <strong>alulillesztéshez</strong> vezet.</li>
+<li>Ha <span class="math inline">\(\lambda = 0\)</span>, nincs regularizáció, ami sok jellemző esetén <strong>túlillesztést</strong> okoz.</li>
+</ul></li>
+<li><strong>Fontos szabály</strong>: a <span class="math inline">\(\theta_0\)</span> eltolási (<em>bias</em>) tagot <strong>soha nem regularizáljuk</strong>, ezért az összegzés <span class="math inline">\(j = 1\)</span>-től <span class="math inline">\(n\)</span>-ig tart.</li>
+</ul>
+<p><strong>Regularizált gradiens frissítési szabályok:</strong></p>
+<p><span class="math display">\[\frac{\partial J(\theta)}{\partial \theta_0} = \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_0^{(i)} \qquad (j = 0)\]</span></p>
+<p><span class="math display">\[\frac{\partial J(\theta)}{\partial \theta_j} = \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_j^{(i)} + \frac{\lambda}{m} \theta_j \qquad (j = 1, 2, \dots, n)\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa: A <span class="math inline">\(\lambda\)</span> hatása – alulillesztés, jó illeszkedés és túlillesztés
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Képzeljük el, hogy a jó (<span class="math inline">\(y=1\)</span>) és hibás (<span class="math inline">\(y=0\)</span>) chipek egy kör alakú tartományban különülnek el. Attól függően, mekkora <span class="math inline">\(\lambda\)</span> büntetést állítunk be a polinomiális modellben:</p>
+<ul>
+<li><strong>Túl nagy <span class="math inline">\(\lambda\)</span> (pl. <span class="math inline">\(\lambda = 100\)</span>)</strong>: a súlyok lenullázódnak, a modell túl egyszerű marad <span class="math inline">\(\rightarrow\)</span> <strong>alulillesztés</strong>.</li>
+<li><strong>Megfelelő <span class="math inline">\(\lambda\)</span> (pl. <span class="math inline">\(\lambda = 1\)</span>)</strong>: a döntési határ simán követi az adatok valódi körvonalát <span class="math inline">\(\rightarrow\)</span> <strong>jó általánosítás</strong>.</li>
+<li><strong><span class="math inline">\(\lambda = 0\)</span></strong>: semmi nem fogja vissza a súlyokat, a görbe minden egyes zajos pontot megpróbál körbejárni <span class="math inline">\(\rightarrow\)</span> <strong>túlillesztés</strong>.</li>
+</ul>
+<div id="57a95c7d" class="cell" data-cache="true" data-message="false" data-execution_count="19">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-20-output-1.png" width="1114" height="374" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Kód: Regularizált logisztikus regresszió (nemlineáris döntési határ)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Mi változik a sima logisztikus regresszióhoz képest?</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rész</th>
+<th style="text-align: left;">Sima logisztikus regresszió</th>
+<th style="text-align: left;">Regularizált logisztikus regresszió</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Jellemzők (<code>X</code>)</strong></td>
+<td style="text-align: left;">Csak <code>1</code>-es bias + 2 jellemző (<code>X1_aug</code>, 3 oszlop)</td>
+<td style="text-align: left;"><code>mapFeature(...)</code> 6.-odfokú polinomokkal (28 oszlop, bias-szal együtt)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Költség (<code>J</code>)</strong></td>
+<td style="text-align: left;">Alap kereszt-entrópia</td>
+<td style="text-align: left;"><span class="math inline">\(+ \frac{\lambda}{2m} \sum_{j=1}^n \theta_j^2\)</span> (<span class="math inline">\(\theta_0\)</span> kihagyva!)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gradiens (<code>grad</code>)</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{m} X^T (h - y)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+ \frac{\lambda}{m} \theta_j\)</span> (<span class="math inline">\(\theta_0\)</span>-nál <span class="math inline">\(+ 0\)</span>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>minimize</code> hívás</strong></td>
+<td style="text-align: left;"><code>args=(X1_aug, y1)</code>, <code>maxiter=400</code></td>
+<td style="text-align: left;"><code>args=(X2_poly, y2, _lambda)</code>, <code>maxiter=1800</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Döntési határ</strong></td>
+<td style="text-align: left;">Egyenes</td>
+<td style="text-align: left;">Görbe / zárt kontúr <span class="math inline">\(50 \times 50\)</span>-es rácson</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1. Polinomiális jellemzők generálása és regularizált költségfüggvény (<code>ex2data2.txt</code>)</strong></p>
+<p>Az <code>ex2data2.txt</code> adathalmaz mikrochipek két teszteredményét (<span class="math inline">\(X_2\)</span>) és a minőségellenőrzés eredményét (<span class="math inline">\(y_2 \in \{0, 1\}\)</span>) tartalmazza, amelyek egyenes vonallal nem választhatók szét. A <code>mapFeature</code> függvény <span class="math inline">\(6\)</span>-odfokú polinomiális kombinációkat képez (összesen <span class="math inline">\(28\)</span> jellemzőt az eltolási taggal együtt).</p>
+<div id="cf8bbef6" class="cell" data-message="false" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> costFunctionReg(theta, X, y, _lambda):</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Regularizált logisztikus regresszió költségfüggvénye és gradiense.</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co">    A theta[0] bias tagot kihagyjuk a regularizációból.</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> y.size</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> sigmoid(X <span class="op">@</span> theta)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># KÜLÖNBSÉG a simához képest: theta[0] lenullázása, mert a bias tagot nem regularizáljuk</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    theta_reg <span class="op">=</span> np.r_[<span class="dv">0</span>, theta[<span class="dv">1</span>:]]</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># KÜLÖNBSÉG: a sima Log-Loss-hoz hozzáadjuk a (+ lambda / 2m * sum(theta_reg^2)) büntetőtagot</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>    J <span class="op">=</span> (<span class="op">-</span><span class="dv">1</span> <span class="op">/</span> m) <span class="op">*</span> (y.T <span class="op">@</span> np.log(h) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> y).T <span class="op">@</span> np.log(<span class="dv">1</span> <span class="op">-</span> h)) <span class="op">+</span> (_lambda <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> m)) <span class="op">*</span> np.<span class="bu">sum</span>(theta_reg <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># KÜLÖNBSÉG: a sima gradienshez hozzáadjuk a (+ lambda / m * theta_reg) tagot</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>    grad <span class="op">=</span> (<span class="dv">1</span> <span class="op">/</span> m) <span class="op">*</span> (X.T <span class="op">@</span> (h <span class="op">-</span> y)) <span class="op">+</span> (_lambda <span class="op">/</span> m) <span class="op">*</span> theta_reg</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> J, grad</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mapFeature(X1, X2, degree<span class="op">=</span><span class="dv">6</span>):</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a><span class="co">    Polinomiális jellemzők létrehozása adott fokszámig: 1, X1, X2, X1^2, X1*X2, X2^2, ...</span></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> np.ones((X1.shape[<span class="dv">0</span>], <span class="dv">1</span>))</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, degree <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>            out <span class="op">=</span> np.hstack((out, (X1 <span class="op">**</span> (i <span class="op">-</span> j) <span class="op">*</span> X2 <span class="op">**</span> j).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)))</span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Második adathalmaz betöltése és polinomiális jellemzők létrehozása</span></span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>data2 <span class="op">=</span> np.loadtxt(EX2DATA2, delimiter<span class="op">=</span><span class="st">","</span>)</span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a>X2 <span class="op">=</span> data2[:, <span class="dv">0</span>:<span class="dv">2</span>]</span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> data2[:, <span class="dv">2</span>]</span>
+<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1"></a><span class="co"># KÜLÖNBSÉG: itt nem elég az 1-es oszlop hozzáfűzése, a mapFeature 28 polinomiális jellemzőt csinál</span></span>
+<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a>X2_poly <span class="op">=</span> mapFeature(X2[:, <span class="dv">0</span>], X2[:, <span class="dv">1</span>])</span>
+<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Kezdeti költség és gradiens ellenőrzése lambda = 1 mellett</span></span>
+<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>theta_init2 <span class="op">=</span> zeros(X2_poly.shape[<span class="dv">1</span>])</span>
+<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a>_lambda <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a>J_reg, grad_reg <span class="op">=</span> costFunctionReg(theta_init2, X2_poly, y2, _lambda)</span>
+<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Initial cost (reg):"</span>, J_reg)</span>
+<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Initial gradient (first 5 values):"</span>, grad_reg[:<span class="dv">5</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Initial cost (reg): 0.6931471805599454
+Initial gradient (first 5 values): [8.47457627e-03 1.87880932e-02 7.77711864e-05 5.03446395e-02
+ 1.15013308e-02]</code></pre>
+</div>
+</div>
+<p><strong>2. Optimalizálás és a nemlineáris döntési határ kirajzolása</strong></p>
+<p>Magasabb dimenzióban a döntési határt egy kétdimenziós rácshálón kiértékelt kontúrvonallal jelenítjük meg.</p>
+<div id="7dac8471" class="cell" data-message="false" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plotDecisionBoundary(theta, X, y):</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># A 0. oszlop a csupa 1-es bias tag (theta_0-hoz), ezért a két valódi jellemző az 1. és 2. oszlop (1:3)</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    plotData(X[:, <span class="dv">1</span>:<span class="dv">3</span>], y)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># &lt;= 3 oszlop (1 bias + 2 jellemző) -&gt; lineáris; &gt; 3 oszlop (pl. mapFeature után 28) -&gt; nemlineáris</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> X.shape[<span class="dv">1</span>] <span class="op">&lt;=</span> <span class="dv">3</span>:</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Lineáris döntési határ</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>        plot_x <span class="op">=</span> np.array([<span class="bu">min</span>(X[:, <span class="dv">1</span>]) <span class="op">-</span> <span class="dv">2</span>, <span class="bu">max</span>(X[:, <span class="dv">1</span>]) <span class="op">+</span> <span class="dv">2</span>])</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>        plot_y <span class="op">=</span> (<span class="op">-</span><span class="dv">1</span> <span class="op">/</span> theta[<span class="dv">2</span>]) <span class="op">*</span> (theta[<span class="dv">1</span>] <span class="op">*</span> plot_x <span class="op">+</span> theta[<span class="dv">0</span>])</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>        plt.plot(plot_x, plot_y, label<span class="op">=</span><span class="st">"Decision Boundary"</span>)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Nemlineáris döntési határ (polinomiális jellemzők)</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>        u <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">50</span>)</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">50</span>)</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>        z <span class="op">=</span> np.zeros((<span class="bu">len</span>(u), <span class="bu">len</span>(v)))</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(u)):</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(v)):</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>                z[i, j] <span class="op">=</span> (mapFeature(np.array([u[i]]), np.array([v[j]])) <span class="op">@</span> theta).item()</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>        z <span class="op">=</span> z.T</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>        plt.contour(u, v, z, levels<span class="op">=</span>[<span class="dv">0</span>], colors<span class="op">=</span><span class="st">'c'</span>, linewidths<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Optimalizálás futtatása TNC (Truncated Newton) módszerrel:</span></span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a><span class="co">#   fun=costFunctionReg -&gt; regularizált költség + gradiens függvény</span></span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a><span class="co">#   x0=theta_init2      -&gt; kezdő súlyvektor</span></span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a><span class="co">#   args=(...)          -&gt; extra argumentumok (X2_poly, y2, _lambda)</span></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a><span class="co">#   jac=True            -&gt; a függvény (J, grad) párost ad vissza</span></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a><span class="co">#   method="TNC"        -&gt; Truncated Newton optimalizáló</span></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>options <span class="op">=</span> {<span class="st">"maxiter"</span>: <span class="dv">1800</span>}</span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>result_reg <span class="op">=</span> minimize(</span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>    fun<span class="op">=</span>costFunctionReg,</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a>    x0<span class="op">=</span>theta_init2,</span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>    args<span class="op">=</span>(X2_poly, y2, _lambda),</span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a>    jac<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>    method<span class="op">=</span><span class="st">"TNC"</span>,</span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a>    options<span class="op">=</span>options,</span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a>theta_reg <span class="op">=</span> result_reg.x  <span class="co"># Optimalizált paramétervektor</span></span>
+<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Nemlineáris döntési határ megjelenítése</span></span>
+<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a>plotDecisionBoundary(theta_reg, X2_poly, y2)</span>
+<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="ss">f"Decision Boundary (lambda = </span><span class="sc">{</span>_lambda<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Microchip Test 1"</span>)</span>
+<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Microchip Test 2"</span>)</span>
+<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">':'</span>, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a><span class="co"># Tanítóhalmaz pontosságának kiértékelése</span></span>
+<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a>p_train2 <span class="op">=</span> predict(theta_reg, X2_poly)</span>
+<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1"></a>accuracy2 <span class="op">=</span> mean(p_train2 <span class="op">==</span> y2) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb28-52"><a href="#cb28-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Training accuracy (reg): </span><span class="sc">{</span>accuracy2<span class="sc">:.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="gepi-tanulas_files/figure-html/cell-22-output-1.png" width="612" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Training accuracy (reg): 83.05%</code></pre>
 </div>
 </div>
 </div>

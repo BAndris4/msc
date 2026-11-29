@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -44,7 +79,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-289332b5c8fbfb358c57f358551ffb85.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e9872e54ac233b9c4ebd5e79447e187a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-19c913a434b820eafc0b4bc3a98872e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -73,7 +108,47 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+  (function () {
+    const saved = localStorage.getItem("msc_theme");
+    if (
+      saved === "dark" ||
+      (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.documentElement.classList.add("dark-theme");
+    }
+  })();
+</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -86,9 +161,25 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">NumPy alapok</h1>
+</div>
 
 
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
 
 
 <aside id="quarto-margin-sidebar">
@@ -101,8 +192,6 @@ Tartalomjegyzék
 </nav>
 </aside>
 <p><a href="../../index.html" class="back-link">Vissza</a></p>
-<section id="numpy-alapok" class="level1 unnumbered unlisted">
-<h1 class="unnumbered unlisted">NumPy alapok</h1>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -110,11 +199,557 @@ Tartalomjegyzék
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Hamarosan
+<span class="screen-reader-only">Note</span>Bevezetés
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Ez a tananyag jelenleg kidolgozás alatt áll.</p>
+<p>A <strong>NumPy</strong> (<code>import numpy as np</code>) a Python vektor- és mátrixszámítási alapcsomagja. Lentebb minden, az <em>Optimalizálás</em> és <em>Gépi tanulás</em> jegyzetekben használt függvényhez először egy 1 soros <strong>alap meghívás</strong>, utána pedig egy teljes, <strong>futtatható kódpélda</strong> szerepel a kimenettel együtt.</p>
+</div>
+</div>
+<section id="tömbök-létrehozása" class="level1">
+<h1>Tömbök létrehozása</h1>
+<section id="np.array-tömb-létrehozása-listából" class="level3">
+<h3 data-anchor-id="np.array-tömb-létrehozása-listából"><code>np.array()</code> – Tömb létrehozása listából</h3>
+<p>Python listából vagy beágyazott listákból vektort/mátrixot készít.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f8d8da49" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>w_current <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">1.2</span>, <span class="op">-</span><span class="fl">0.3</span>])</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>]])</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"w_current:"</span>, w_current)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"M:</span><span class="ch">\n</span><span class="st">"</span>, M)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>w_current: [-1.2 -0.3]
+M:
+ [[1 2]
+ [3 4]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.asarray-tömbbé-alakítás-és-típuskonverzió" class="level3">
+<h3 data-anchor-id="np.asarray-tömbbé-alakítás-és-típuskonverzió"><code>np.asarray()</code> – Tömbbé alakítás és típuskonverzió</h3>
+<p>Meglévő adatot NumPy tömbbé alakít (ha már az, nem másolja le feleslegesen).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>np.asarray([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cb901180" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.asarray(theta, dtype<span class="op">=</span><span class="bu">float</span>).reshape(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"theta:"</span>, theta, <span class="st">"| dtype:"</span>, theta.dtype)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>theta: [0. 1. 2.] | dtype: float64</code></pre>
+</div>
+</div>
+</section>
+<section id="np.zeros-csupa-nulla-tömb" class="level3">
+<h3 data-anchor-id="np.zeros-csupa-nulla-tömb"><code>np.zeros()</code> – Csupa nulla tömb</h3>
+<p>Megadott méretű, <code>0.0</code>-kkal feltöltött tömböt hoz létre.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>np.zeros((<span class="dv">2</span>, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="29bdc42b" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.zeros(<span class="dv">2</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>J_history <span class="op">=</span> np.zeros(<span class="dv">4</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"theta:"</span>, theta, <span class="st">"| J_history:"</span>, J_history)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>theta: [0. 0.] | J_history: [0. 0. 0. 0.]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.zeros_like-másik-tömbbel-azonos-méretű-nullatömb" class="level3">
+<h3 data-anchor-id="np.zeros_like-másik-tömbbel-azonos-méretű-nullatömb"><code>np.zeros_like()</code> – Másik tömbbel azonos méretű nullatömb</h3>
+<p>Létrehoz egy ugyanakkora tömböt, mint a paraméterként kapott tömb, csupa <code>0</code>-val.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>np.zeros_like(tomb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="74dd6d99" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>W0 <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="fl">2.0</span>], [<span class="fl">3.0</span>, <span class="fl">4.0</span>]])</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>Loss <span class="op">=</span> np.zeros_like(W0)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Loss:</span><span class="ch">\n</span><span class="st">"</span>, Loss)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Loss:
+ [[0. 0.]
+ [0. 0.]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.ones-csupa-egyes-tömb" class="level3">
+<h3 data-anchor-id="np.ones-csupa-egyes-tömb"><code>np.ones()</code> – Csupa egyes tömb</h3>
+<p>Megadott méretű, <code>1.0</code>-kkel feltöltött tömböt ad vissza.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>np.ones((<span class="dv">3</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a79d58c2" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> np.ones((m, <span class="dv">1</span>))</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"bias:</span><span class="ch">\n</span><span class="st">"</span>, bias)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>bias:
+ [[1.]
+ [1.]
+ [1.]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.ones_like-másik-tömbbel-azonos-méretű-egyestömb" class="level3">
+<h3 data-anchor-id="np.ones_like-másik-tömbbel-azonos-méretű-egyestömb"><code>np.ones_like()</code> – Másik tömbbel azonos méretű egyestömb</h3>
+<p>Egy meglévő tömbbel egyező alakú, csupa <code>1</code>-esekből álló tömböt készít.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>np.ones_like(tomb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6720900c" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>x_data <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>X_mat <span class="op">=</span> np.column_stack([np.ones_like(x_data), x_data])</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X_mat:</span><span class="ch">\n</span><span class="st">"</span>, X_mat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>X_mat:
+ [[1. 1.]
+ [1. 2.]
+ [1. 3.]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.full_like-másik-tömbbel-azonos-méretű-konstans-tömb" class="level3">
+<h3 data-anchor-id="np.full_like-másik-tömbbel-azonos-méretű-konstans-tömb"><code>np.full_like()</code> – Másik tömbbel azonos méretű konstans tömb</h3>
+<p>Egy meglévő tömbbel azonos méretű tömböt tölt fel egy megadott értékkel.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>np.full_like(tomb, <span class="fl">5.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="61c83916" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>x_line <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="fl">1.0</span>])</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>y_const <span class="op">=</span> np.full_like(x_line, <span class="fl">2.5</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"y_const:"</span>, y_const)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>y_const: [2.5 2.5 2.5]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.eye-egységmátrix" class="level3">
+<h3 data-anchor-id="np.eye-egységmátrix"><code>np.eye()</code> – Egységmátrix</h3>
+<p><span class="math inline">\(n \times n\)</span>-es egységmátrixot hoz létre (főátlójában <code>1</code>-esek, máshol <code>0</code>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>np.eye(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="faf994a3" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.eye(<span class="dv">5</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"A:</span><span class="ch">\n</span><span class="st">"</span>, A)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>A:
+ [[1. 0. 0. 0. 0.]
+ [0. 1. 0. 0. 0.]
+ [0. 0. 1. 0. 0.]
+ [0. 0. 0. 1. 0.]
+ [0. 0. 0. 0. 1.]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.linspace-egyenletes-felosztás" class="level3">
+<h3 data-anchor-id="np.linspace-egyenletes-felosztás"><code>np.linspace()</code> – Egyenletes felosztás</h3>
+<p>Megadott intervallumon (<code>start</code>, <code>stop</code>) pontosan <code>db</code> darab egyenletesen elosztott számot ad vissza.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a350e48b" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">5</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"z:"</span>, z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>z: [-2. -1.  0.  1.  2.]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.arange-lépésközös-sorozat" class="level3">
+<h3 data-anchor-id="np.arange-lépésközös-sorozat"><code>np.arange()</code> – Lépésközös sorozat</h3>
+<p>Számsorozatot generál <code>start</code>-tól <code>stop</code> előttig adott <code>lépés</code>-sel.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>np.arange(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="1c497241" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">6</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"epochs:"</span>, epochs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>epochs: [1 2 3 4 5]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.logspace-logaritmikus-felosztás" class="level3">
+<h3 data-anchor-id="np.logspace-logaritmikus-felosztás"><code>np.logspace()</code> – Logaritmikus felosztás</h3>
+<p><span class="math inline">\(10^a\)</span> és <span class="math inline">\(10^b\)</span> között generál logaritmikus skálán egyenletes értékeket.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>np.logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="949140b4" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>kontur_szintek <span class="op">=</span> np.logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">6</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"kontur_szintek:"</span>, np.<span class="bu">round</span>(kontur_szintek, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>kontur_szintek: [1.e-02 1.e-01 1.e+00 1.e+01 1.e+02 1.e+03]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.meshgrid-2d-rácsháló-generálása" class="level3">
+<h3 data-anchor-id="np.meshgrid-2d-rácsháló-generálása"><code>np.meshgrid()</code> – 2D rácsháló generálása</h3>
+<p>Két 1D vektorból két 2D koordinátamátrixot készít 3D felületek és kontúrok kiértékeléséhez.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="14e385fe" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(np.array([<span class="dv">1</span>, <span class="dv">2</span>]), np.array([<span class="dv">10</span>, <span class="dv">20</span>]))</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X:</span><span class="ch">\n</span><span class="st">"</span>, X)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Z:</span><span class="ch">\n</span><span class="st">"</span>, Z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>X:
+ [[1 2]
+ [1 2]]
+Z:
+ [[101 104]
+ [401 404]]</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="alak-típus-másolás-és-skalár-kinyerése" class="level1">
+<h1>Alak, típus, másolás és skalár kinyerése</h1>
+<section id="shape-és-.size-méret-lekérdezése" class="level3">
+<h3 data-anchor-id="shape-és-.size-méret-lekérdezése"><code>.shape</code> és <code>.size</code> – Méret lekérdezése</h3>
+<p><code>.shape</code> a dimenziókat adja vissza <code>(sor, oszlop)</code> alakban, <code>.size</code> az elemek teljes számát.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>M.shape</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>M.size</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="1290d092" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]])</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"shape:"</span>, M.shape, <span class="st">"| oszlopok &lt;= 3:"</span>, M.shape[<span class="dv">1</span>] <span class="op">&lt;=</span> <span class="dv">3</span>, <span class="st">"| size:"</span>, M.size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>shape: (2, 3) | oszlopok &lt;= 3: True | size: 6</code></pre>
+</div>
+</div>
+</section>
+<section id="reshape-tömb-átalakítása" class="level3">
+<h3 data-anchor-id="reshape-tömb-átalakítása"><code>.reshape()</code> – Tömb átalakítása</h3>
+<p>Megváltoztatja a tömb dimenzióit (<code>-1</code> esetén automatikusan számolja az adott méretet).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>tomb.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="4033a04d" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>col <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"col:</span><span class="ch">\n</span><span class="st">"</span>, col, <span class="st">"| shape:"</span>, col.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>col:
+ [[1]
+ [2]
+ [3]] | shape: (3, 1)</code></pre>
+</div>
+</div>
+</section>
+<section id="astype-típuskonverzió" class="level3">
+<h3 data-anchor-id="astype-típuskonverzió"><code>.astype()</code> – Típuskonverzió</h3>
+<p>Átalakítja a tömb elemeinek adattípusát.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>tomb.astype(<span class="bu">int</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b1e53031" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>prob <span class="op">=</span> np.array([<span class="fl">0.2</span>, <span class="fl">0.8</span>, <span class="fl">0.5</span>])</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> (prob <span class="op">&gt;=</span> <span class="fl">0.5</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"label:"</span>, label)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>label: [0 1 1]</code></pre>
+</div>
+</div>
+</section>
+<section id="copy-valódi-másolat-készítése" class="level3">
+<h3 data-anchor-id="copy-valódi-másolat-készítése"><code>.copy()</code> – Valódi másolat készítése</h3>
+<p>Külön memóriaterületre másolja a tömböt, hogy az eredeti módosítása ne írja felül a mentett értéket.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> a.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="2b1f81e8" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>traj_w <span class="op">=</span> [a.copy()]</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>a[<span class="dv">0</span>] <span class="op">=</span> <span class="fl">99.0</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>traj_w.append(a.copy())</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"traj_w:"</span>, traj_w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>traj_w: [array([1., 2.]), array([99.,  2.])]</code></pre>
+</div>
+</div>
+</section>
+<section id="item-skalár-kinyerése-egyelemű-tömbből" class="level3">
+<h3 data-anchor-id="item-skalár-kinyerése-egyelemű-tömbből"><code>.item()</code> – Skalár kinyerése egyelemű tömbből</h3>
+<p>Egy <code>(1,)</code> vagy <code>(1, 1)</code> alakú tömbből tiszta Python számot csinál (NumPy 2.x-ben kötelező tömbelembe íráskor).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>egy_elemu_tomb.item()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d79ed1f6" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.zeros((<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>z[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">=</span> (np.array([[<span class="fl">1.0</span>, <span class="fl">2.0</span>]]) <span class="op">@</span> np.array([<span class="fl">0.5</span>, <span class="fl">1.5</span>])).item()</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"z[0, 0]:"</span>, z[<span class="dv">0</span>, <span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>z[0, 0]: 3.5</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="adatbetöltés-szeletelés-és-összefűzés" class="level1">
+<h1>Adatbetöltés, szeletelés és összefűzés</h1>
+<section id="np.loadtxt-szöveges-adatok-beolvasása" class="level3">
+<h3 data-anchor-id="np.loadtxt-szöveges-adatok-beolvasása"><code>np.loadtxt()</code> – Szöveges adatok beolvasása</h3>
+<p>Szövegfájlból vagy CSV-ből közvetlenül 2D NumPy tömböt olvas be.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>np.loadtxt(<span class="st">"adatok.csv"</span>, delimiter<span class="op">=</span><span class="st">","</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5b427d27" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>minta_csv <span class="op">=</span> io.StringIO(<span class="st">"6.11,17.59</span><span class="ch">\n</span><span class="st">5.52,9.13</span><span class="ch">\n</span><span class="st">8.51,13.66"</span>)</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> np.loadtxt(minta_csv, delimiter<span class="op">=</span><span class="st">","</span>)</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"data:</span><span class="ch">\n</span><span class="st">"</span>, data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>data:
+ [[ 6.11 17.59]
+ [ 5.52  9.13]
+ [ 8.51 13.66]]</code></pre>
+</div>
+</div>
+</section>
+<section id="szeletelés-és-boolean-maszkolás-ab-y-1" class="level3">
+<h3 data-anchor-id="szeletelés-és-boolean-maszkolás-ab-y-1">Szeletelés és boolean maszkolás (<code>[:, a:b]</code>, <code>y == 1</code>)</h3>
+<p>Sorok, oszlopok kivágása vagy feltételes szűrése.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>X[:, <span class="dv">1</span>:<span class="dv">3</span>]</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>X[y <span class="op">==</span> <span class="dv">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b31a1ee7" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>X_aug <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">30</span>, <span class="dv">80</span>], [<span class="dv">1</span>, <span class="dv">15</span>, <span class="dv">40</span>], [<span class="dv">1</span>, <span class="dv">45</span>, <span class="dv">85</span>]])</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>X_csak_jellemzok <span class="op">=</span> X_aug[:, <span class="dv">1</span>:<span class="dv">3</span>]</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>pos <span class="op">=</span> (y <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X[:, 1:3]:</span><span class="ch">\n</span><span class="st">"</span>, X_csak_jellemzok)</span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Pozitívak (X[pos]):</span><span class="ch">\n</span><span class="st">"</span>, X_csak_jellemzok[pos])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>X[:, 1:3]:
+ [[30 80]
+ [15 40]
+ [45 85]]
+Pozitívak (X[pos]):
+ [[30 80]
+ [45 85]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.c_-és-np.r_-gyors-oszlop--és-sorösszefűzés" class="level3">
+<h3 data-anchor-id="np.c_-és-np.r_-gyors-oszlop--és-sorösszefűzés"><code>np.c_[]</code> és <code>np.r_[]</code> – Gyors oszlop- és sorösszefűzés</h3>
+<p><code>np.c_</code> oszlopokat rak egymás mellé, <code>np.r_</code> elemeket/vektorokat fűz egymás után.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>np.c_[np.ones((m, <span class="dv">1</span>)), X]</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>np.r_[<span class="dv">0</span>, theta[<span class="dv">1</span>:]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0f6f58aa" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.c_[np.ones(<span class="dv">3</span>), np.array([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])]</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.array([<span class="fl">5.0</span>, <span class="fl">0.2</span>, <span class="op">-</span><span class="fl">0.1</span>])</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>theta_reg <span class="op">=</span> np.r_[<span class="dv">0</span>, theta[<span class="dv">1</span>:]]</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"A:</span><span class="ch">\n</span><span class="st">"</span>, A)</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"theta_reg:"</span>, theta_reg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>A:
+ [[ 1. 10.]
+ [ 1. 20.]
+ [ 1. 30.]]
+theta_reg: [ 0.   0.2 -0.1]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.column_stack-1d-vektorok-összerakása-oszlopokként" class="level3">
+<h3 data-anchor-id="np.column_stack-1d-vektorok-összerakása-oszlopokként"><code>np.column_stack()</code> – 1D vektorok összerakása oszlopokként</h3>
+<p>1D tömbökből 2D mátrixot épít oszloponként.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>np.column_stack([a, b])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="656973ef" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>x_data <span class="op">=</span> np.array([<span class="op">-</span><span class="fl">2.0</span>, <span class="fl">0.0</span>, <span class="fl">2.0</span>])</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>X_mat <span class="op">=</span> np.column_stack([np.ones_like(x_data), x_data])</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X_mat:</span><span class="ch">\n</span><span class="st">"</span>, X_mat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>X_mat:
+ [[ 1. -2.]
+ [ 1.  0.]
+ [ 1.  2.]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.hstack-és-np.concatenate-tömbök-összefűzése" class="level3">
+<h3 data-anchor-id="np.hstack-és-np.concatenate-tömbök-összefűzése"><code>np.hstack()</code> és <code>np.concatenate()</code> – Tömbök összefűzése</h3>
+<p><code>hstack</code> vízszintesen (oszlopként) fűz össze, <code>concatenate</code> tetszőleges tengely (<code>axis=0</code> vagy <code>1</code>) mentén.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>np.hstack((a, b))</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>np.concatenate((a, b), axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5243c250" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.ones((<span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([[<span class="dv">10</span>], [<span class="dv">20</span>]])</span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> np.hstack((a, b))</span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.concatenate((a, b), axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"D:</span><span class="ch">\n</span><span class="st">"</span>, D)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>D:
+ [[ 1. 10.]
+ [ 1. 20.]]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.append-elem-hozzáfüzése-tömb-végéhez" class="level3">
+<h3 data-anchor-id="np.append-elem-hozzáfüzése-tömb-végéhez"><code>np.append()</code> – Elem hozzáfüzése tömb végéhez</h3>
+<p>Új elemet fűz egy meglévő tömbhöz (új tömböt ad vissza).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>np.append(tomb, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="f06c2651" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>loss_history <span class="op">=</span> np.array([])</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>loss_history <span class="op">=</span> np.append(loss_history, <span class="fl">0.69</span>)</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>loss_history <span class="op">=</span> np.append(loss_history, <span class="fl">0.41</span>)</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"loss_history:"</span>, loss_history)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>loss_history: [0.69 0.41]</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="matematikai-függvények-és-lineáris-algebra" class="level1">
+<h1>Matematikai függvények és lineáris algebra</h1>
+<section id="np.sin-np.cos-np.pi-trigonometria-és-pi" class="level3">
+<h3 data-anchor-id="np.sin-np.cos-np.pi-trigonometria-és-pi"><code>np.sin()</code>, <code>np.cos()</code>, <code>np.pi</code> – Trigonometria és <span class="math inline">\(\pi\)</span></h3>
+<p>Elemenkénti szinusz, koszinusz és a <span class="math inline">\(\pi\)</span> konstans.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>np.sin(<span class="dv">2</span> <span class="op">*</span> x) <span class="op">+</span> np.cos(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b89ec5a8" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="kw">lambda</span> x: np.sin(<span class="dv">2</span> <span class="op">*</span> x) <span class="op">+</span> np.cos(x)</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sin(pi/2):"</span>, np.sin(np.pi <span class="op">/</span> <span class="dv">2</span>), <span class="st">"| f(0):"</span>, f(<span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sin(pi/2): 1.0 | f(0): 1.0</code></pre>
+</div>
+</div>
+</section>
+<section id="np.exp-exponenciális-függvény-ez" class="level3">
+<h3 data-anchor-id="np.exp-exponenciális-függvény-ez"><code>np.exp()</code> – Exponenciális függvény (<span class="math inline">\(e^z\)</span>)</h3>
+<p>Elemenként kiszámítja az <span class="math inline">\(e^z\)</span> értéket.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>np.exp(<span class="op">-</span>z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cfcf3d70" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> np.array([<span class="fl">0.0</span>, <span class="fl">2.0</span>, <span class="op">-</span><span class="fl">2.0</span>])</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>z))</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sigmoid(z):"</span>, np.<span class="bu">round</span>(g, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sigmoid(z): [0.5    0.8808 0.1192]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.log-természetes-logaritmus-ln" class="level3">
+<h3 data-anchor-id="np.log-természetes-logaritmus-ln"><code>np.log()</code> – Természetes logaritmus (<span class="math inline">\(\ln\)</span>)</h3>
+<p>Elemenként kiszámítja a természetes alapú logaritmust.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>np.log(h)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="7a96df40" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"-ln(0.95):"</span>, <span class="bu">round</span>(<span class="bu">float</span>(<span class="op">-</span>np.log(<span class="fl">0.95</span>)), <span class="dv">4</span>), <span class="st">"| -ln(0.05):"</span>, <span class="bu">round</span>(<span class="bu">float</span>(<span class="op">-</span>np.log(<span class="fl">0.05</span>)), <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>-ln(0.95): 0.0513 | -ln(0.05): 2.9957</code></pre>
+</div>
+</div>
+</section>
+<section id="np.sqrt-és-np.square-gyökvonás-és-négyzetre-emelés" class="level3">
+<h3 data-anchor-id="np.sqrt-és-np.square-gyökvonás-és-négyzetre-emelés"><code>np.sqrt()</code> és <code>np.square()</code> – Gyökvonás és négyzetre emelés</h3>
+<p>Elemenkénti négyzetgyök és négyzet.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>np.sqrt(x)</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>np.square(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="04814e0c" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.array([<span class="fl">4.0</span>, <span class="fl">9.0</span>])</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>skala <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (np.sqrt(G) <span class="op">+</span> <span class="fl">1e-8</span>)</span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"square(-3):"</span>, np.square(<span class="op">-</span><span class="dv">3</span>), <span class="st">"| skala:"</span>, np.<span class="bu">round</span>(skala, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>square(-3): 9 | skala: [0.5    0.3333]</code></pre>
+</div>
+</div>
+</section>
+<section id="t-és-.dot-transzponálás-és-mátrixszorzás" class="level3">
+<h3 data-anchor-id="t-és-.dot-transzponálás-és-mátrixszorzás"><code>.T</code>, <code>@</code> és <code>.dot()</code> – Transzponálás és mátrixszorzás</h3>
+<p><code>.T</code> felcseréli a sorokat és oszlopokat; <code>@</code> (vagy <code>.dot()</code>) mátrix- és skalárszorzást végez.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>A.T</span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">@</span> B</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="3d0b3c17" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>]])</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">20</span>])</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"A.T:</span><span class="ch">\n</span><span class="st">"</span>, A.T)</span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"A @ B:"</span>, A <span class="op">@</span> B, <span class="st">"| A.dot(B):"</span>, A.dot(B))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>A.T:
+ [[1 3]
+ [2 4]]
+A @ B: [ 50 110] | A.dot(B): [ 50 110]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.linalg.norm-vektor-normája-hossza" class="level3">
+<h3 data-anchor-id="np.linalg.norm-vektor-normája-hossza"><code>np.linalg.norm()</code> – Vektor normája (hossza)</h3>
+<p>Kiszámítja a vektor Euklideszi hosszát: <span class="math inline">\(\|v\|_2 = \sqrt{\sum v_i^2}\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>np.linalg.norm(grad)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="49ad7fc4" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>grad <span class="op">=</span> np.array([<span class="fl">0.0003</span>, <span class="fl">0.0004</span>])</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"norm(grad):"</span>, np.linalg.norm(grad), <span class="st">"| &lt; 1e-3:"</span>, np.linalg.norm(grad) <span class="op">&lt;</span> <span class="fl">1e-3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>norm(grad): 0.0005 | &lt; 1e-3: True</code></pre>
+</div>
+</div>
+</section>
+<section id="np.linalg.inv-és-np.linalg.pinv-inverz-és-pszeudoinverz" class="level3">
+<h3 data-anchor-id="np.linalg.inv-és-np.linalg.pinv-inverz-és-pszeudoinverz"><code>np.linalg.inv()</code> és <code>np.linalg.pinv()</code> – Inverz és pszeudoinverz</h3>
+<p><code>inv</code> négyzetes mátrix inverzét adja, <code>pinv</code> nem invertálható mátrix esetén is biztonságosan működik.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>np.linalg.inv(X.T <span class="op">@</span> X)</span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>np.linalg.pinv(X.T <span class="op">@</span> X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="8cd18c7f" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>X_m <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="fl">1.0</span>], [<span class="fl">1.0</span>, <span class="fl">2.0</span>], [<span class="fl">1.0</span>, <span class="fl">3.0</span>]])</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>y_m <span class="op">=</span> np.array([<span class="fl">2.1</span>, <span class="fl">3.9</span>, <span class="fl">6.2</span>])</span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>theta_ne <span class="op">=</span> np.linalg.pinv(X_m.T <span class="op">@</span> X_m) <span class="op">@</span> X_m.T <span class="op">@</span> y_m</span>
+<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"theta_ne:"</span>, np.<span class="bu">round</span>(theta_ne, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>theta_ne: [-0.033  2.05 ]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.polyfit-polinom-illesztése-adatokra" class="level3">
+<h3 data-anchor-id="np.polyfit-polinom-illesztése-adatokra"><code>np.polyfit()</code> – Polinom illesztése adatokra</h3>
+<p>Legkisebb négyzetek módszerével megkeresi a legjobb <span class="math inline">\(d\)</span>-edfokú polinom együtthatóit.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>np.polyfit(x, y, <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="60de68ff" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>x_hrs <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>y_pass <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>m_lin, b_lin <span class="op">=</span> np.polyfit(x_hrs, y_pass, <span class="dv">1</span>)</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"meredekség: </span><span class="sc">{</span>m_lin<span class="sc">:.3f}</span><span class="ss">, eltolás: </span><span class="sc">{</span>b_lin<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>meredekség: 0.235, eltolás: -0.324</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="statisztika-ellenőrzés-és-véletlenszámok" class="level1">
+<h1>Statisztika, ellenőrzés és véletlenszámok</h1>
+<section id="np.sum-összegzés" class="level3">
+<h3 data-anchor-id="np.sum-összegzés"><code>np.sum()</code> – Összegzés</h3>
+<p>Összeadja a tömb összes elemét (vagy egy adott tengely mentén).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>np.<span class="bu">sum</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d60f5d6a" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>])</span>
+<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pozitívak száma:"</span>, np.<span class="bu">sum</span>(y1 <span class="op">==</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pozitívak száma: 3</code></pre>
+</div>
+</div>
+</section>
+<section id="np.mean-átlag" class="level3">
+<h3 data-anchor-id="np.mean-átlag"><code>np.mean()</code> – Átlag</h3>
+<p>Kiszámítja az elemek átlagát (<code>axis=0</code> esetén oszloponként).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>np.mean(X, axis<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cd0d8d92" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>X_raw <span class="op">=</span> np.array([[<span class="fl">2104.0</span>, <span class="fl">3.0</span>], [<span class="fl">1600.0</span>, <span class="fl">3.0</span>], [<span class="fl">2400.0</span>, <span class="fl">3.0</span>]])</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> np.mean(X_raw, axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"mu:"</span>, np.<span class="bu">round</span>(mu, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mu: [2034.7    3. ]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.std-szórás" class="level3">
+<h3 data-anchor-id="np.std-szórás"><code>np.std()</code> – Szórás</h3>
+<p>Kiszámítja az elemek szórását (<code>axis=0</code> esetén oszloponként).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>np.std(X, axis<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b7572e80" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> np.std(X_raw, axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"sigma:"</span>, np.<span class="bu">round</span>(sigma, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sigma: [330.26   0.  ]</code></pre>
+</div>
+</div>
+</section>
+<section id="np.isnan-és-np.any-érvénytelen-értékek-ellenőrzése" class="level3">
+<h3 data-anchor-id="np.isnan-és-np.any-érvénytelen-értékek-ellenőrzése"><code>np.isnan()</code> és <code>np.any()</code> – Érvénytelen értékek ellenőrzése</h3>
+<p><code>isnan</code> elemről elemre nézi, hogy <code>NaN</code>-e; <code>any</code> igazat ad, ha legalább egy elem igaz.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>np.<span class="bu">any</span>(np.isnan(grad))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e13c0a88" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>grad_hibas <span class="op">=</span> np.array([<span class="fl">1.0</span>, np.nan])</span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Van NaN:"</span>, np.<span class="bu">any</span>(np.isnan(grad_hibas)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Van NaN: True</code></pre>
+</div>
+</div>
+</section>
+<section id="np.random.seed-np.random.normal-és-np.random.shuffle-véletlenszámok" class="level3">
+<h3 data-anchor-id="np.random.seed-np.random.normal-és-np.random.shuffle-véletlenszámok"><code>np.random.seed()</code>, <code>np.random.normal()</code> és <code>np.random.shuffle()</code> – Véletlenszámok</h3>
+<p><code>seed</code> rögzíti a generátort, <code>normal</code> Gauss-eloszlású zajt ad, <code>shuffle</code> helyben összekeveri a sorokat.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>np.random.normal(<span class="dv">0</span>, <span class="fl">0.5</span>, size<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a>np.random.shuffle(tomb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="62191422" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>zaj <span class="op">=</span> np.random.normal(<span class="dv">0</span>, <span class="fl">0.5</span>, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a>idx <span class="op">=</span> np.arange(<span class="dv">4</span>)</span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>np.random.shuffle(idx)</span>
+<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"zaj:"</span>, np.<span class="bu">round</span>(zaj, <span class="dv">3</span>))</span>
+<span id="cb107-6"><a href="#cb107-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"kevert indexek:"</span>, idx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>zaj: [ 0.248 -0.069  0.324  0.762]
+kevert indexek: [3 0 1 2]</code></pre>
 </div>
 </div>
 <script>
@@ -129,7 +764,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2");
+  const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2, main.content h3");
   let currentH1List = null;
 
   headings.forEach((heading, idx) => {
@@ -148,7 +783,7 @@ document.addEventListener("DOMContentLoaded", function () {
       currentH1List = document.createElement("ul");
       li.appendChild(currentH1List);
       list.appendChild(li);
-    } else if (heading.tagName === "H2") {
+    } else {
       li.className = "toc-h2";
       li.appendChild(a);
       if (currentH1List) {
@@ -163,8 +798,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 </section>
+</section>
 
 </main> <!-- /main -->
+<button id="theme-toggle" class="theme-toggle-btn" aria-label="Téma váltása" title="Téma váltása">
+  <!-- Hold ikon (világos módban látható -> sötétre váltás) -->
+  <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"></path>
+  </svg>
+  <!-- Nap ikon (sötét módban látható -> világosra váltás) -->
+  <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"></path>
+  </svg>
+</button>
+
+<script>
+  (function () {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      const isDark = document.documentElement.classList.toggle("dark-theme");
+      localStorage.setItem("msc_theme", isDark ? "dark" : "light");
+    });
+  })();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

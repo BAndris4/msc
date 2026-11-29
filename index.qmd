@@ -8,10 +8,9 @@ anchor-sections: false
 
 # Segédletek
 
-## [Példa](segedletek/pelda/pelda.qmd)
-## [Görög betűk kiejtése [TODO]{.badge-todo}](segedletek/gorog-betuk/gorog-betuk.qmd)
-## [NumPy alapok [TODO]{.badge-todo}](segedletek/numpy/numpy.qmd)
-## [Matplotlib alapok [TODO]{.badge-todo}](segedletek/matplotlib/matplotlib.qmd)
+## [Görög betűk kiejtése [Done]{.badge-done}](segedletek/gorog-betuk/gorog-betuk.qmd)
+## [NumPy alapok [In Progress]{.badge-ip}](segedletek/numpy/numpy.qmd)
+## [Matplotlib alapok [In Progress]{.badge-ip}](segedletek/matplotlib/matplotlib.qmd)
 
 # 1. félév
 

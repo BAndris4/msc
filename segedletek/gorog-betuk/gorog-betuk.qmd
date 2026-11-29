@@ -1,5 +1,5 @@
 ---
-pagetitle: "Görög betűk kiejtése"
+title: "Görög betűk kiejtése"
 
 format:
   html:
@@ -23,12 +23,43 @@ format:
 
 [Vissza](../../index.qmd){.back-link}
 
-# Görög betűk kiejtése {.unnumbered .unlisted}
-
 ---
 
-::: {.callout-note title="Hamarosan"}
-Ez a tananyag jelenleg kidolgozás alatt áll.
+# A teljes görög ábécé
+
+|        Kisbetű         |  Nagybetű  | Kiejtés  |      Kisbetű       |  Nagybetű  | Kiejtés  |
+| :--------------------: | :--------: | -------- | :----------------: | :--------: | -------- |
+|        $\alpha$        | $\text{A}$ | Alfa     |       $\nu$        | $\text{N}$ | Nű       |
+|        $\beta$         | $\text{B}$ | Béta     |       $\xi$        |   $\Xi$    | Kszi     |
+|        $\gamma$        |  $\Gamma$  | Gamma    |        $o$         | $\text{O}$ | Omikron  |
+|        $\delta$        |  $\Delta$  | Delta    |       $\pi$        |   $\Pi$    | Pi       |
+| $\epsilon / \varepsilon$ | $\text{E}$ | Epszilon | $\rho / \varrho$   | $\text{P}$ | Rhó      |
+|        $\zeta$         | $\text{Z}$ | Zéta     | $\sigma / \varsigma$ |  $\Sigma$  | Szigma   |
+|         $\eta$         | $\text{H}$ | Éta      |       $\tau$       | $\text{T}$ | Tau      |
+|  $\vartheta / \theta$  |  $\Theta$  | Théta    |     $\upsilon$     | $\Upsilon$ | Üpszilon |
+|        $\iota$         | $\text{I}$ | Iota     |  $\phi / \varphi$  |   $\Phi$   | Fí       |
+|        $\kappa$        | $\text{K}$ | Kappa    |       $\chi$       | $\text{X}$ | Khí      |
+|       $\lambda$        | $\Lambda$  | Lambda   |       $\psi$       |   $\Psi$   | Pszí     |
+|         $\mu$          | $\text{M}$ | Mű       |      $\omega$      |  $\Omega$  | Omega    |
+
+# A jegyzetekben leggyakrabban használt jelek
+
+::: {.callout-note title="Hol találkozunk velük az Optimalizálás és Gépi tanulás jegyzetekben?"}
+
+- **$\alpha$ (Alfa)**: tanulási ráta / lépéshossz (*learning rate*) a gradiens módszerben.
+- **$\beta$ (Béta)**: súlyozási tényező (pl. *Momentum*, *RMSProp*, *Adam*).
+- **$\delta$ (Delta)**: kis változás / eltérés.
+- **$\varepsilon$ (Epszilon)**: nagyon kicsi pozitív konstans (pl. nullával való osztás elkerülésére az *AdaGrad* / *Adam* algoritmusban, vagy megállási küszöb).
+- **$\theta$ (Théta)**: a gépi tanulási modell paramétervektora ($\theta_0, \theta_1, \dots$).
+- **$\lambda$ (Lambda)**: regularizációs paraméter (túlillesztés ellen) vagy sajátérték.
+- **$\mu$ (Mű)** és **$\sigma$ (Szigma)**: átlag és szórás (pl. jellemzők normalizálásánál).
+- **$\Sigma$ (Nagy szigma)**: összegzés jele ($\sum_{i=1}^{m}$).
+- **$\pi$ (Pi)**: $3.14159\dots$ matematikai állandó.
+
+**Gyakori operátorok (nem görög betűk, de hasonló jelölések):**
+
+- **$\nabla$ (Nabla)**: gradiens operátor ($\nabla f$, $\nabla J(\theta)$), a parciális deriváltak vektora.
+- **$\partial$ (Parciális derivált)**: pl. $\frac{\partial J}{\partial \theta_j}$.
 :::
 
 ```{=html}

@@ -114,6 +114,7 @@ Ekkor $x = 1$ bemenetre a modell által becsült érték $h_\theta(1) = 4$, ami 
 #| message: false
 #| warning: false
 #| cache: true
+#| eval: true
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -184,6 +185,7 @@ Első lépésként létrehozunk egy helyi `Files` könyvtárat, majd letöltjük
 #| echo: true
 #| message: false
 #| warning: false
+#| eval: true
 
 import os
 import os.path as op
@@ -210,9 +212,9 @@ def download_file(url, filename):
 
 # Célkönyvtár és az adathalmazok elérési útjainak definiálása
 FILES = "Files"
-EX1DATA1_URL = "[https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt](https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt)"
+EX1DATA1_URL = "https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data1.txt"
 EX1DATA1 = FILES + "/ex1data1.txt"
-EX1DATA2_URL = "[https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt](https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt)"
+EX1DATA2_URL = "https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex1data2.txt"
 EX1DATA2 = FILES + "/ex1data2.txt"
 
 # Könyvtár létrehozása és a fájlok letöltése
@@ -241,6 +243,7 @@ Betöltjük az `ex1data1.txt` fájlt egy NumPy tömbbe, szétválasztjuk a bemen
 #| echo: true
 #| message: false
 #| warning: false
+#| eval: true
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -276,6 +279,7 @@ A mátrixszorzáshoz az $X$ bemeneti vektor elé beszúrunk egy csupa egyesekbő
 #| echo: true
 #| message: false
 #| warning: false
+#| eval: true
 
 def computeCost(X, y, theta):
     m = y.size                                         # Tanítópéldák száma
@@ -369,6 +373,7 @@ A vektorizált frissítési szabályt alkalmazva megkeressük az optimális $\th
 #| echo: true
 #| message: false
 #| warning: false
+#| eval: true
 
 def gradientDescent(X, y, theta, alpha, num_iters):
     """
@@ -404,6 +409,7 @@ A megtanult $\theta_0 \approx -3.63$ és $\theta_1 \approx 1.17$ paraméterekkel
 #| echo: true
 #| message: false
 #| warning: false
+#| eval: true
 
 plt.figure()
 plt.scatter(X[:, 1], y, color='red', marker='x', label='Training Data')
@@ -417,6 +423,932 @@ plt.show()
 ```
 :::
 
+::: {.callout-tip title="Költségfüggvény vizualizálása" collapse="true"}
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+# Rácspontok generálása a két paraméterhez (theta_0 és theta_1)
+theta0_vals = np.linspace(-10, 10, 100)
+theta1_vals = np.linspace(-1, 4, 100)
+
+# Mátrix inicializálása a költségfüggvény értékeinek tárolására
+J_vals = np.zeros((len(theta0_vals), len(theta1_vals)))
+
+# Költségfüggvény kiszámítása minden (theta_0, theta_1) paraméterkombinációra
+for i, t0 in enumerate(theta0_vals):
+    for j, t1 in enumerate(theta1_vals):
+        J_vals[i, j] = computeCost(X_b, y, np.array([t0, t1]))
+
+# 2D koordinátaháló létrehozása a 3D felületi ábrázoláshoz
+T0, T1 = np.meshgrid(theta0_vals, theta1_vals)
+
+# Új ábra inicializálása és 3D tengelyrendszer hozzáadása
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+
+# 3D felület kirajzolása (a J_vals transzponálása szükséges a meshgrid tengelyei miatt)
+ax.plot_surface(T0, T1, J_vals.T, cmap='viridis')
+
+# Cím beállítása és az ábra megjelenítése
+ax.set_title("Surface plot of Cost Function")
+plt.show()
+```
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+# Szintvonalas ábra kirajzolása logaritmikus léptékű szintközökkel a jobb láthatóság érdekében
+plt.contour(T0, T1, J_vals.T, np.logspace(-2, 3, 20))
+
+# A gradiens ereszkedéssel megtalált optimális theta paraméterpár megjelölése piros 'x'-szel
+plt.plot(theta[0], theta[1], 'rx', markersize=10, linewidth=2)
+
+# Cím, tengelyfeliratok beállítása és az ábra megjelenítése
+plt.title("Contour plot of Cost Function")
+plt.xlabel("theta0")
+plt.ylabel("theta1")
+plt.show()
+```
+:::
+
+# Többváltozós lineáris regresszió
+
+::: {.callout-note title="Jellemzők skálázása és normalizálása (Feature Normalization)"}
+
+A gradiens ereszkedés működése jelentősen felgyorsítható, ha minden bemeneti változó ($x_j$) közel azonos értéktartományba esik. Ha a változók nagyságrendje nagyon eltérő, a $\theta$ paraméterek a kis tartományú irányokban gyorsan, a nagy tartományúakban pedig lassan csökkennek, ami miatt az algoritmus hatékonytalanul oszcillálva (cikkcakkban) közelíti meg az optimumot.
+
+**Cél:** minden bemeneti jellemzőt közel azonos intervallumba hozni (ezek nem szigorú határok, csupán irányelvek a konvergencia gyorsításához):
+
+$$-1 \le x_j^{(i)} \le 1 \qquad \text{vagy} \qquad -0.5 \le x_j^{(i)} \le 0.5$$
+
+Két fő technikát alkalmazunk együttesen:
+
+- **Jellemzők skálázása (*Feature scaling*)**: a bemeneti értékeket elosztjuk az adott jellemző terjedelmével ($\max - \min$) vagy szórásával ($s_j$).
+- **Átlag-normalizálás (*Mean normalization*)**: a bemeneti értékekből kivonjuk a jellemző átlagát ($\mu_j$), így az új átlag pontosan $0$ lesz.
+
+**Általános képlet:**
+
+$$x_j^{(i)} := \frac{x_j^{(i)} - \mu_j}{s_j}$$
+
+- $\mu_j$: a $j$-edik jellemző értékeinek átlaga a tanító adathalmazon.
+- $s_j$: a $j$-edik jellemző terjedelme ($\max - \min$) vagy szórása (*standard deviation*).
+- Az $x_0^{(i)} = 1$ eltolási (*bias/intercept*) tagra **nem** alkalmazzuk a normalizálást.
+:::
+
+::: {.callout-caution title="Példa" collapse="true"}
+Tegyük fel, hogy az $x_1$ jellemző a lakások alapterülete, amelynek értékei $100$ és $2000$ között mozognak, az átlaguk pedig $\mu_1 = 1000$. 
+
+A terjedelemmel ($s_1 = 2000 - 100 = 1900$) történő normalizálás után az új értékek:
+
+$$x_1^{(i)} := \frac{x_1^{(i)} - 1000}{1900}$$
+
+Így a lakásméretek a $[-0.47, 0.53]$ intervallumba kerülnek, $0$ körüli átlaggal.
+:::
+
+
+::: {.callout-tip title="Kód: Adatok betöltése és normalizálása" collapse="true"}
+
+Betöltjük a többváltozós adathalmazt (`ex1data2.txt`), amely két bemeneti jellemzőt (lakás alapterülete és hálószobák száma) és egy célértéket (eladási ár) tartalmaz. A `feature_normalize` függvénnyel minden oszlopot $0$ átlagúra és $1$-es szórásúra alakítunk (*Z-score* standardizálás), majd hozzáadjuk az $x_0 = 1$ oszlopot.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def feature_normalize(X):
+    """
+    A bemeneti jellemzők normalizálása: 0 átlag (mu) és 1 szórás (sigma) beállítása oszloponként.
+    """
+    mu = np.mean(X, axis=0)          # Oszloponkénti átlag kiszámítása
+    sigma = np.std(X, axis=0)        # Oszloponkénti szórás kiszámítása
+    X_norm = (X - mu) / sigma        # Standardizálás elvégzése
+
+    return X_norm, mu, sigma
+
+
+# Többváltozós adathalmaz betöltése (vesszővel elválasztott értékek)
+data = np.loadtxt(EX1DATA2, delimiter=',')
+X = data[:, 0:2]  # Első két oszlop: bemeneti jellemzők (alapterület, szobák száma)
+y = data[:, 2]    # Harmadik oszlop: kimeneti változó (ár)
+m = y.size        # Tanítópéldák száma
+
+# Az első 10 tanítópélda kiíratása ellenőrzésképpen
+print("First 10 examples from the dataset:")
+for i in range(10):
+    print(f"x = {X[i]}, y = {y[i]}")
+
+# Jellemzők normalizálása
+X_norm, mu, sigma = feature_normalize(X)
+
+# Csupa 1-es oszlop (intercept/bias tag) hozzáfűzése a normalizált mátrix elejéhez
+X_b = np.c_[np.ones(m), X_norm]
+```
+:::
+
+## Többváltozós gradiens ereszkedés
+
+::: {.callout-note title="A többváltozós gradiens ereszkedés algoritmusa és vektorizált alakja"}
+
+Több bemeneti jellemző ($j = 0, 1, \dots, n$) esetén a gradiens ereszkedés frissítési szabálya ugyanazt a logikát követi, mint az egyváltozós esetben, csupán az összes $\theta_j$ paraméterre szimultán hajtjuk végre:
+
+**Skaláris alak (szimultán frissítéssel, konvergenciáig):**
+
+$$\theta_j := \theta_j - \alpha \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_j^{(i)} \qquad (j = 0, 1, \dots, n)$$
+
+- Ahol $x_0^{(i)} = 1$ minden $i = 1, \dots, m$ tanítópéldára, és $h_\theta(x^{(i)}) = \theta^T x^{(i)}$.
+
+**Mátrixos (vektorizált) alak:**
+
+$$\nabla J(\theta) = \begin{bmatrix} \frac{\partial J(\theta)}{\partial \theta_0} \\ \frac{\partial J(\theta)}{\partial \theta_1} \\ \vdots \\ \frac{\partial J(\theta)}{\partial \theta_n} \end{bmatrix} = \frac{1}{m} X^T (X\theta - y) \qquad \Longrightarrow \qquad \theta := \theta - \frac{\alpha}{m} X^T (X\theta - y)$$
+
+- Ahol $X \in \mathbb{R}^{m \times (n+1)}$ a tanítópéldákat soronként tartalmazó bemeneti mátrix (az első oszlopában csupa $1$-essel), $\theta \in \mathbb{R}^{(n+1) \times 1}$ a paramétervektor, $y \in \mathbb{R}^{m \times 1}$ pedig a valós célértékek vektora.
+:::
+
+::: {.callout-caution title="Gyakorlati tippek a gradiens ereszkedés hangolásához" collapse="true"}
+
+- **A konvergencia ellenőrzése**: ábrázoljuk a költségfüggvény ($J(\theta)$) értékét az iterációk számának függvényében. Megfelelően működő algoritmus esetén $J(\theta)$ minden iterációban csökken, majd ellaposodik (konvergál). Ha $J(\theta)$ növekedni kezd vagy oszcillál, a tanulási ráta ($\alpha$) túl nagy, ezért csökkenteni kell.
+- **Automatikus konvergenciateszt**: konvergenciát hirdethetünk, ha $J(\theta)$ egy iteráció alatt kevesebbel csökken egy előre rögzített kis $\varepsilon$ küszöbértéknél (pl. $\varepsilon = 10^{-3}$), bár ennek pontos megválasztása a gyakorlatban nehézkes lehet.
+- **A tanulási ráta ($\alpha$) megválasztása**: ha $\alpha$ túl kicsi, a konvergencia nagyon lassú lesz; ha túl nagy, $J(\theta)$ nem csökken minden lépésben, sőt divergálhat is. Érdemes több értéket is kipróbálni logaritmikus skálán (pl. $\dots, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1, \dots$)
+:::
+
+::: {.callout-tip title="Kód: Többváltozós gradiens ereszkedés és predikció" collapse="true"}
+
+**1. A többváltozós gradiens ereszkedés implementálása, futtatása és konvergenciája**
+
+A vektorizált frissítési szabályt alkalmazva betanítjuk a modellt a normalizált adatokon ($\alpha = 0.1$, $400$ iteráció), majd kirajzoljuk a költségfüggvény alakulását (`J_history`), hogy ellenőrizzük a konvergenciát
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def gradient_descent_multi(X, y, theta, alpha, num_iters):
+    """
+    Gradiens ereszkedés végrehajtása többváltozós lineáris regresszióra.
+    """
+    m = y.size                                             # Tanítópéldák száma
+    theta = np.asarray(theta, dtype=float).reshape(-1)     # Paramétervektor formázása
+    J_history = np.zeros(num_iters)                        # Költségfüggvény értékeinek naplózása
+
+    for i in range(num_iters):
+        # Paraméterek szimultán frissítése a negatív gradiens irányába
+        theta = theta - (alpha / m) * (X.T.dot(X.dot(theta) - y))
+        
+        # Aktuális költség elmentése
+        J_history[i] = computeCost(X, y, theta)
+
+    return theta, J_history
+
+# Hiperparaméterek és kezdeti [0, 0, 0] paramétervektor beállítása
+alpha = 0.1
+num_iters = 400
+theta = np.zeros(3)
+
+# Optimalizálás futtatása a normalizált, bias taggal kiegészített X_b mátrixon
+theta, J_history = gradient_descent_multi(X_b, y, theta, alpha, num_iters)
+
+# Konvergencia (költségfüggvény alakulásának) megjelenítése
+plt.figure()
+plt.plot(J_history)
+plt.xlabel("Number of iterations")
+plt.ylabel("Cost J")
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()
+
+print("Theta computed from gradient descent:", theta)
+```
+
+**2. Árbecslés (predikció) a betanított modellel**
+
+Megbecsüljük egy $1650\text{ négyzetláb}$ alapterületű, $3$ hálószobás lakás várható árát. Mivel a modellt normalizált jellemzőkön tanítottuk be, az új bemeneti vektort is a tanító adathalmaz átlagával (`mu`) és szórásával (`sigma`) kell normalizálnunk, mielőtt hozzáfűznénk az $x_0 = 1$ eltolási tagot
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+# Példa bemenet: 1650 sq-ft alapterület, 3 hálószoba
+x_example = np.array([1650, 3])
+
+# A példa jellemzőinek normalizálása a tanító adatok mu és sigma értékeivel
+x_example_norm = (x_example - mu) / sigma
+
+# Eltolási tag (1) hozzáfűzése és az ár kiszámítása
+x_example_b = np.r_[1, x_example_norm]
+price = x_example_b.dot(theta)
+
+print(f"Predicted price using gradient descent: ${price:.2f}")
+```
+:::
+
+# Logisztikus regresszió
+
+::: {.callout-note title="Bináris klasszifikáció és a hipotézisfüggvény"}
+
+A logisztikus regressziót **osztályozási (klasszifikációs)** feladatokra használjuk (elnevezése történelmi okokra vezethető vissza), ahol a célérték nem folytonos, hanem diszkrét kategóriákat vesz fel. **Bináris klasszifikáció** esetén két osztályt különböztetünk meg:
+
+$$y \in \{0, 1\}$$
+
+- $0$: negatív osztály (pl. nem vették fel, hibás alkatrész).
+- $1$: pozitív osztály (pl. felvették, megfelelő alkatrész).
+
+A lineáris regresszió itt nem működik jól, mert tetszőlegesen nagy vagy negatív értékeket is felvehet, holott nekünk valószínűségre van szükségünk a $[0, 1]$ intervallumon: $0 \le h_\theta(x) \le 1$. Ehhez a lineáris kombinációt a **szigmoid (vagy logisztikus) függvénybe** helyettesítjük:
+
+$$h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}, \qquad \text{ahol} \qquad g(z) = \frac{1}{1 + e^{-z}}$$
+
+- **Valószínűségi értelmezés**: $h_\theta(x) = P(y = 1 \mid x; \theta)$: vagyis a modell azt adja meg, hogy adott $x$ bemenet és $\theta$ paraméterek mellett mi a valószínűsége a $y = 1$ kimenetnek.
+- Mivel a két osztály valószínűségének összege $1$, ezért $P(y = 0 \mid x; \theta) = 1 - h_\theta(x)$
+  - Pl. ha $h_\theta(x) = 0.7$, akkor $70\%$ az esélye az $1$-es és $30\%$ a $0$-s osztálynak.
+:::
+
+::: {.callout-caution title="Példa: Miért a szigmoid, és miért nem egyenes?" collapse="true"}
+Tegyük fel, hogy azt vizsgáljuk, hány óra tanulás ($x$) után megy át valaki egy vizsgán ($y = 1$: átment, $y = 0$: megbukott):
+
+| Tanulási idő ($x$, óra) | Eredmény ($y$) |
+|:---:|:---:|
+| 1, 2, 3 | 0 (megbukott) |
+| 5, 6, 7, 12 | 1 (átment) |
+
+Ha sima egyenest (lineáris regressziót) illesztünk rá, az a $12$ órás kiugró adat miatt elcsúszik, ráadásul $0$-nál kisebb és $1$-nél nagyobb értelmetlen „valószínűségeket” is jósol. A szigmoid görbe ezzel szemben szépen kisimul $0$ és $1$ között, és a $0.5$-ös küszöbnél élesen elválasztja a két csoportot.
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x_hrs = np.array([1.0, 2.0, 2.8, 3.3, 4.8, 5.5, 6.5, 12.0])
+y_pass = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+
+# Lineáris illesztés
+m_lin, b_lin = np.polyfit(x_hrs, y_pass, 1)
+x_grid = np.linspace(0, 13, 300)
+y_lin = m_lin * x_grid + b_lin
+
+# Szigmoid illesztés (kézzel hangolt, szemléltető S-görbe: z = 2.0 * (x - 4.0))
+y_sig = 1 / (1 + np.exp(-2.0 * (x_grid - 4.0)))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+
+# Bal: Lineáris regresszió hibája
+ax1.scatter(x_hrs[y_pass == 0], y_pass[y_pass == 0], color='#d62728', marker='x', s=65, linewidth=2, label='Megbukott ($y=0$)')
+ax1.scatter(x_hrs[y_pass == 1], y_pass[y_pass == 1], color='#2ca02c', marker='o', s=65, label='Átment ($y=1$)')
+ax1.plot(x_grid, y_lin, color='#1f77b4', lw=2, label='Lineáris egyenes')
+ax1.axhline(0.5, color='#555555', ls='--', lw=1.1, label='0.5 küszöb')
+ax1.set_title('Lineáris regresszió (rossz választás)', fontsize=10.5)
+ax1.set_xlabel('Tanulási idő (óra)')
+ax1.set_ylabel('Becsült érték')
+ax1.set_ylim(-0.2, 1.35)
+ax1.grid(True, linestyle=':', alpha=0.6)
+ax1.legend(loc='upper left', fontsize=8.5, frameon=True)
+
+# Jobb: Logisztikus regresszió (szigmoid)
+ax2.scatter(x_hrs[y_pass == 0], y_pass[y_pass == 0], color='#d62728', marker='x', s=65, linewidth=2, label='Megbukott ($y=0$)')
+ax2.scatter(x_hrs[y_pass == 1], y_pass[y_pass == 1], color='#2ca02c', marker='o', s=65, label='Átment ($y=1$)')
+ax2.plot(x_grid, y_sig, color='#1f77b4', lw=2.5, label=r'Szigmoid: $h_\theta(x) \in (0, 1)$')
+ax2.axhline(0.5, color='#555555', ls='--', lw=1.1, label='0.5 küszöb')
+ax2.axvline(4.0, color='#ff9800', ls='--', lw=1.4, label='Döntési határ ($x = 4$)')
+ax2.set_title('Logisztikus regresszió (szigmoid görbe)', fontsize=10.5)
+ax2.set_xlabel('Tanulási idő (óra)')
+ax2.set_ylabel(r'Valószínűség $P(y=1 \mid x)$')
+ax2.set_ylim(-0.2, 1.35)
+ax2.grid(True, linestyle=':', alpha=0.6)
+ax2.legend(loc='lower right', fontsize=8.5, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.callout-note title="Döntési határ"}
+
+A folytonos $[0, 1]$ közötti valószínűségi kimenetből diszkrét $0$ vagy $1$ döntést a $0.5$-ös küszöbérték segítségével képezünk:
+
+$$\hat{y} = 1 \quad \text{ha } h_\theta(x) \ge 0.5 \qquad \Longleftrightarrow \qquad \theta^T x \ge 0$$
+
+$$\hat{y} = 0 \quad \text{ha } h_\theta(x) < 0.5 \qquad \Longleftrightarrow \qquad \theta^T x < 0$$
+
+A szigmoid függvény tulajdonságai miatt ugyanis:
+
+- Ha $z = 0$, akkor $g(0) = \frac{1}{1 + e^0} = 0.5$.
+- Ha $z \to +\infty$, akkor $g(z) \to 1$; ha pedig $z \to -\infty$, akkor $g(z) \to 0$.
+
+A **döntési határ** az a hiperfelület (2D-ben egyenes vagy görbe), amelyet a $\theta^T x = 0$ egyenlet definiál, és amely elválasztja egymástól az $y = 0$ és az $y = 1$ tartományokat. Fontos, hogy a döntési határ a modell paramétereinek ($\theta$) a tulajdonsága, nem pedig az adathalmazé. Magasabb fokszámú polinomiális jellemzők ($x_1^2, x_2^2, x_1 x_2, \dots$) bevezetésével a döntési határ nemlineáris (pl. kör vagy ellipszis alakú) is lehet.
+:::
+
+::: {.callout-caution title="Példa: Lineáris döntési határ és vizuális értelmezése" collapse="true"}
+Tegyük fel, hogy két bemeneti jellemzőnk van ($x_1, x_2$), és a megtanult paramétervektor $\theta = [5, -1, 0]^T$. Ekkor a modell akkor jósol $y = 1$-et, ha:
+
+$$\theta^T x = 5 + (-1)x_1 + 0x_2 \ge 0 \qquad \Longleftrightarrow \qquad x_1 \le 5$$
+
+A döntési határt az $x_1 = 5$ egyenletű függőleges egyenes adja meg: tőle balra ($x_1 \le 5$) minden pontot $y = 1$-nek, tőle jobbra ($x_1 > 5$) pedig $y = 0$-nak sorol be a modell.
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+
+# --- 1. PANEL: Szigmoid függvény és a 0.5-ös küszöb ---
+z = np.linspace(-7, 7, 300)
+g = 1 / (1 + np.exp(-z))
+
+# Háttérszínezés az osztályokhoz
+ax1.axvspan(-7, 0, color='#ffebee', alpha=0.6)
+ax1.axvspan(0, 7, color='#e8f5e9', alpha=0.6)
+
+# Szigmoid görbe és referenciavonalak
+ax1.plot(z, g, color='#1f77b4', linewidth=2.5, label=r'$g(z) = \frac{1}{1 + e^{-z}}$')
+ax1.axhline(0.5, color='#555555', linestyle='--', linewidth=1.2)
+ax1.axvline(0.0, color='#d62728', linestyle='--', linewidth=1.5, label=r'Küszöb: $z = 0 \Leftrightarrow g(z) = 0.5$')
+ax1.scatter([0], [0.5], color='#d62728', s=60, zorder=5)
+
+# Szöveges magyarázatok az ábrán
+ax1.text(-3.5, 0.78, '$z < 0$\n$g(z) < 0.5$\n$\\Rightarrow \\hat{y} = 0$', color='#b71c1c', ha='center', fontsize=9.5, fontweight='bold')
+ax1.text(3.5, 0.22, '$z \\geq 0$\n$g(z) \\geq 0.5$\n$\\Rightarrow \\hat{y} = 1$', color='#1b5e20', ha='center', fontsize=9.5, fontweight='bold')
+
+ax1.set_title('Szigmoid függvény és valószínűségi küszöb', fontsize=10.5)
+ax1.set_xlabel('$z = \\theta^T x$')
+ax1.set_ylabel('$h_\\theta(x) = g(z)$')
+ax1.set_xlim(-7, 7)
+ax1.set_ylim(-0.05, 1.05)
+ax1.grid(True, linestyle=':', alpha=0.6)
+ax1.legend(loc='upper left', fontsize=8.5, frameon=True)
+
+# --- 2. PANEL: Döntési határ a jellemzőtérben (x1 = 5) ---
+# Tartományok színezése
+ax2.axvspan(0, 5, color='#e8f5e9', alpha=0.6)
+ax2.axvspan(5, 10, color='#ffebee', alpha=0.6)
+
+# Döntési határ: 5 - x1 = 0  =>  x1 = 5
+ax2.axvline(5, color='#1f77b4', linewidth=2.5, label=r'Döntési határ: $\theta^T x = 0 \ (x_1 = 5)$')
+
+# Minta adatpontok a két osztályból
+x1_pos = np.array([1.2, 2.0, 2.5, 3.3, 4.1, 1.8, 3.8])
+x2_pos = np.array([2.2, 4.5, 1.5, 3.8, 2.8, 3.2, 1.2])
+
+x1_neg = np.array([5.8, 6.5, 7.2, 8.1, 8.8, 6.2, 7.9])
+x2_neg = np.array([1.8, 4.1, 2.5, 3.6, 1.4, 2.9, 4.4])
+
+ax2.scatter(x1_pos, x2_pos, color='#2ca02c', marker='o', s=65, zorder=5, label=r'Pozitív osztály ($y = 1$, $x_1 \leq 5$)')
+ax2.scatter(x1_neg, x2_neg, color='#d62728', marker='x', s=65, linewidth=2, zorder=5, label=r'Negatív osztály ($y = 0$, $x_1 > 5$)')
+
+# Példa pont kiemelése (pl. x = [3, 2.5] -> z = 2 -> g(2) = 0.88)
+ax2.scatter([3.0], [2.5], color='#ff9800', edgecolor='black', s=90, zorder=6)
+ax2.annotate('$x=(3, 2.5)$\n$z = 5 - 3 = 2 > 0$\n$h_\\theta(x) \\approx 0.88 \\Rightarrow \\hat{y}=1$',
+             xy=(3.0, 2.5), xytext=(0.4, 0.4),
+             arrowprops=dict(arrowstyle='->', color='black', lw=1),
+             fontsize=8.5, bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#ff9800', alpha=0.9))
+
+ax2.set_title('Osztályozás a döntési határ alapján', fontsize=10.5)
+ax2.set_xlabel('$x_1$')
+ax2.set_ylabel('$x_2$')
+ax2.set_xlim(0, 10)
+ax2.set_ylim(0, 5.5)
+ax2.grid(True, linestyle=':', alpha=0.6)
+ax2.legend(loc='upper right', fontsize=8.5, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+## Költségfüggvény és optimalizálás
+
+::: {.callout-note title="Logisztikus regresszió költségfüggvénye"}
+
+A lineáris regressziónál használt négyzetes hibafüggvényt itt **nem** alkalmazhatjuk, mert a nemlineáris szigmoid függvény behelyettesítése miatt $J(\theta)$ nem konvex („hullámos”) lenne, így a gradiens ereszkedés elakadna a lokális minimumokban.
+
+Ehelyett a **logaritmikus költségfüggvényt** használjuk, amely garantálja, hogy $J(\theta)$ konvex legyen:
+
+$$J(\theta) = \frac{1}{m} \sum_{i=1}^{m} \text{Cost}\left(h_\theta(x^{(i)}), y^{(i)}\right)$$
+
+$$\text{Cost}\left(h_\theta(x), y\right) = \begin{cases} -\log\left(h_\theta(x)\right) & \text{ha } y = 1 \\ -\log\left(1 - h_\theta(x)\right) & \text{ha } y = 0 \end{cases}$$
+
+**Intuitív működés:**
+
+- Ha a valós címke $y = 1$ és a modell is $h_\theta(x) \to 1$-et jósol, a büntetés $-\log(1) = 0$. Ha viszont $h_\theta(x) \to 0$-t jósol (teljesen téved), a költség $-\log(0) \to +\infty$.
+- Ha a valós címke $y = 0$ és a modell $h_\theta(x) \to 0$-t jósol, a költség $-\log(1 - 0) = 0$. Ha viszont $h_\theta(x) \to 1$-et jósol, a költség $-\log(0) \to +\infty$.
+:::
+
+::: {.callout-caution title="Példa: Hogyan büntet a Log-Loss költségfüggvény?" collapse="true"}
+Nézzük meg konkrét számokkal, mennyire „bünteti” a költségfüggvény a modellt attól függően, mennyire biztos a jóslatában:
+
+| Valós címke ($y$) | Modell jóslata ($h_\theta(x)$) | Költség ($\text{Cost}$) | Jelentés |
+|:---:|:---:|:---:|:---|
+| $1$ | $0.95$ | $-\ln(0.95) \approx 0.05$ | Szinte $0$ hiba (jó tipp) |
+| $1$ | $0.50$ | $-\ln(0.50) \approx 0.69$ | Bizonytalan tipp |
+| $1$ | $0.05$ | $-\ln(0.05) \approx 3.00$ | Magabiztosan téved $\rightarrow$ óriási büntetés |
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+h = np.linspace(0.01, 0.99, 300)
+cost_y1 = -np.log(h)
+cost_y0 = -np.log(1 - h)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+
+# Bal: y = 1 eset
+ax1.plot(h, cost_y1, color='#1f77b4', lw=2.5, label=r'$-\ln(h_\theta(x))$')
+ax1.scatter([0.9, 0.1], [-np.log(0.9), -np.log(0.1)], color=['#2ca02c', '#d62728'], s=70, zorder=5)
+ax1.annotate('Jó tipp ($h=0.9$)\nKöltség $\\approx 0.11$', xy=(0.9, -np.log(0.9)), xytext=(0.55, 1.1),
+             arrowprops=dict(arrowstyle='->', color='#2ca02c'), fontsize=8.5,
+             bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#2ca02c'))
+ax1.annotate('Nagy hiba ($h=0.1$)\nKöltség $\\approx 2.30$', xy=(0.1, -np.log(0.1)), xytext=(0.25, 2.8),
+             arrowprops=dict(arrowstyle='->', color='#d62728'), fontsize=8.5,
+             bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#d62728'))
+ax1.set_title('Ha a valós érték $y = 1$', fontsize=10.5)
+ax1.set_xlabel(r'Modell jóslata: $h_\theta(x)$')
+ax1.set_ylabel(r'Költség ($\text{Cost}$)')
+ax1.set_ylim(-0.2, 4.8)
+ax1.grid(True, linestyle=':', alpha=0.6)
+ax1.legend(loc='upper right', fontsize=9)
+
+# Jobb: y = 0 eset
+ax2.plot(h, cost_y0, color='#ff7f0e', lw=2.5, label=r'$-\ln(1 - h_\theta(x))$')
+ax2.scatter([0.1, 0.9], [-np.log(0.9), -np.log(0.1)], color=['#2ca02c', '#d62728'], s=70, zorder=5)
+ax2.annotate('Jó tipp ($h=0.1$)\nKöltség $\\approx 0.11$', xy=(0.1, -np.log(0.9)), xytext=(0.15, 1.1),
+             arrowprops=dict(arrowstyle='->', color='#2ca02c'), fontsize=8.5,
+             bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#2ca02c'))
+ax2.annotate('Nagy hiba ($h=0.9$)\nKöltség $\\approx 2.30$', xy=(0.9, -np.log(0.1)), xytext=(0.45, 2.8),
+             arrowprops=dict(arrowstyle='->', color='#d62728'), fontsize=8.5,
+             bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#d62728'))
+ax2.set_title('Ha a valós érték $y = 0$', fontsize=10.5)
+ax2.set_xlabel(r'Modell jóslata: $h_\theta(x)$')
+ax2.set_ylabel(r'Költség ($\text{Cost}$)')
+ax2.set_ylim(-0.2, 4.8)
+ax2.grid(True, linestyle=':', alpha=0.6)
+ax2.legend(loc='upper left', fontsize=9)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.callout-note title="A költségfüggvény összevont és vektorizált alakja"}
+
+Mivel $y \in \{0, 1\}$, a fenti két esetet egyetlen kompakt képletbe vonhatjuk össze:
+
+$$J(\theta) = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \log\left(h_\theta(x^{(i)})\right) + \left(1 - y^{(i)}\right) \log\left(1 - h_\theta(x^{(i)})\right) \right]$$
+
+**Vektorizált alak ($h = g(X\theta)$):**
+
+$$J(\theta) = -\frac{1}{m} \left( y^T \log(h) + (1 - y)^T \log(1 - h) \right)$$
+
+- Ezt a formulát **bináris kereszt-entrópiának (*Binary Cross-Entropy*, BCE)** vagy **Log-Loss**-nak nevezzük: az információelméletből ismert kereszt-entrópia kétosztályos esete, amely a valódi ($y$) és a modell által jósolt ($h_\theta(x)$) valószínűségi eloszlás közötti eltérést méri.
+:::
+
+::: {.callout-note title="Gradiens és haladó optimalizáló algoritmusok"}
+
+A költségfüggvény parciális deriváltjait kiszámítva a gradiens vektor ugyanazt a formát ölti, mint a lineáris regressziónál (csak itt $h_\theta(x) = g(\theta^T x)$ a szigmoid kimenet):
+
+$$\frac{\partial J(\theta)}{\partial \theta_j} = \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_j^{(i)} \qquad \Longleftrightarrow \qquad \nabla J(\theta) = \frac{1}{m} X^T \left(g(X\theta) - y\right)$$
+:::
+
+::: {.callout-tip title="Kód" collapse="true"}
+
+**1. Adatok betöltése és megjelenítése**
+
+Az `ex2data1.txt` adathalmaz $100$ felvételiző két vizsgaeredményét ($X_1$) és a felvételi döntést ($y_1 \in \{0, 1\}$) tartalmazza.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import os
+import os.path as op
+from urllib.request import urlretrieve
+import numpy as np
+from numpy import concatenate, ones, array, shape, zeros, mean
+import matplotlib.pyplot as plt
+from scipy.optimize import minimize
+
+# Adathalmazok letöltése, ha még nem léteznek
+FILES = "Files"
+EX2DATA1_URL = "https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex2data1.txt"
+EX2DATA1 = FILES + "/ex2data1.txt"
+EX2DATA2_URL = "https://raw.githubusercontent.com/KeremDUZENLI/python-jupyter-machine-learning/refs/heads/main/notebooks/Files/ex2data2.txt"
+EX2DATA2 = FILES + "/ex2data2.txt"
+
+if not op.exists(FILES):
+    os.mkdir(FILES)
+if not op.exists(EX2DATA1):
+    urlretrieve(EX2DATA1_URL, EX2DATA1)
+if not op.exists(EX2DATA2):
+    urlretrieve(EX2DATA2_URL, EX2DATA2)
+
+# Adatok beolvasása
+data1 = np.loadtxt(EX2DATA1, delimiter=",")
+X1 = data1[:, 0:2]
+y1 = data1[:, 2]
+
+# Osztályok darabszámának kiíratása
+print("Number of examples for each class:")
+print(f"Class 1 (Admitted): {np.sum(y1 == 1)}")
+print(f"Class 0 (Not admitted): {np.sum(y1 == 0)}")
+
+
+# Pozitív (y=1) és negatív (y=0) osztályok ábrázolása
+def plotData(X, y):
+    pos = (y == 1)
+    neg = (y == 0)
+    
+    plt.figure()
+    plt.plot(X[pos, 0], X[pos, 1], "bo", markersize=6, label="Admitted")
+    plt.plot(X[neg, 0], X[neg, 1], "r*", markersize=7, label="Not admitted")
+
+
+plotData(X1, y1)
+plt.xlabel("Exam 1 score")
+plt.ylabel("Exam 2 score")
+plt.legend()
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()
+```
+
+**2. A szigmoid függvény implementálása és vizualizálása**
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def sigmoid(z):
+    """
+    Szigmoid aktivációs függvény kiszámítása skalárra, vektorra vagy mátrixra.
+    """
+    g = 1 / (1 + np.exp(-z))
+    return g
+
+# Tesztelés néhány bemeneti értéken
+z = np.array([0, 2, -2])
+print("sigmoid([0, 2, -2]):", sigmoid(z))
+
+# Szigmoid görbe kirajzolása a [-10, 10] intervallumon
+z_values = np.linspace(-10, 10, 500)
+sigmoid_values = sigmoid(z_values)
+
+plt.figure()
+plt.plot(z_values, sigmoid_values)
+plt.xlabel("z")
+plt.ylabel("sigmoid(z)")
+plt.title("Szigmoid függvény")
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()
+```
+
+**3. Költségfüggvény, gradiens, optimalizálás és döntési határ**
+
+A `costFunction` egyszerre adja vissza a költséget (`J`) és a gradiens vektort (`grad`), így közvetlenül átadható a `scipy.optimize.minimize` optimalizálónak (`jac=True`).
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def costFunction(theta, X, y):
+    """
+    Logisztikus regresszió költségfüggvényének és gradiensének kiszámítása.
+    """
+    m = y.size
+    h = sigmoid(X @ theta)                                              # Hipotézis: h_theta(x) = g(X * theta)
+    
+    J = (-1 / m) * (y.T @ np.log(h) + (1 - y).T @ np.log(1 - h))        # Kereszt-entrópia költség
+    grad = (1 / m) * (X.T @ (h - y))                                    # Gradiens vektor
+    
+    return J, grad
+
+
+# Intercept (bias) oszlop hozzáfűzése és paraméterek inicializálása
+m, n = shape(X1)
+X1_aug = concatenate((ones((m, 1)), X1), axis=1)
+theta_init = zeros(n + 1)
+
+# Kezdeti költség és gradiens ellenőrzése
+J, grad = costFunction(theta_init, X1_aug, y1)
+print("Cost at initial theta:", J)
+print("Gradient at initial theta:", grad)
+
+# Paraméterek optimalizálása TNC (Truncated Newton) módszerrel:
+#   fun     -> a minimalizálandó célfüggvény (costFunction)
+#   x0      -> kezdő paramétervektor (innen indul a keresés)
+#   args    -> a célfüggvénynek átadott extra adatok (theta utáni paraméterek: X1_aug, y1)
+#   jac     -> True, mert a costFunction a költség (J) mellett a gradienst (Jakobiánust, grad) is visszaadja
+#   method  -> "TNC": Truncated Newton algoritmus (gradiens-alapú kvázi-Newton módszer, automatikus lépéshosszal)
+#   options -> futtatási beállítások (maxiter: maximális iterációszám)
+options = {"maxiter": 400}
+result = minimize(
+    fun=costFunction,
+    x0=theta_init,
+    args=(X1_aug, y1),
+    jac=True,
+    method="TNC",
+    options=options,
+)
+theta_opt = result.x    # A megtalált optimális paramétervektor (theta)
+cost_opt = result.fun   # A minimumhelyen elért költség értéke (J)
+
+print("Optimized theta:", theta_opt)
+print("Optimized cost:", cost_opt)
+
+
+# Döntési határ kirajzolása (theta_0 + theta_1*x_1 + theta_2*x_2 = 0)
+def plotDecisionBoundary(theta, X, y):
+    # A 0. oszlop a csupa 1-es bias tag (theta_0-hoz), ezért a két valódi jellemző az 1. és 2. oszlop (1:3)
+    plotData(X[:, 1:3], y)
+
+    # Ha legfeljebb 3 oszlop van (1 bias + 2 jellemző), akkor egyenes a döntési határ
+    if X.shape[1] <= 3:
+        plot_x = np.array([min(X[:, 1]) - 2, max(X[:, 1]) + 2])
+        plot_y = (-1 / theta[2]) * (theta[1] * plot_x + theta[0])
+        plt.plot(plot_x, plot_y, label="Decision Boundary")
+
+
+plotDecisionBoundary(theta_opt, X1_aug, y1)
+plt.xlabel("Exam 1 score")
+plt.ylabel("Exam 2 score")
+plt.legend()
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()
+```
+
+**4. Predikció és tanítóhalmaz pontosságának kiértékelése**
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def predict(theta, X):
+    """
+    Bináris osztálycímkék (0 vagy 1) előrejelzése 0.5-ös valószínűségi küszöbbel.
+    """
+    prob = sigmoid(X @ theta)
+    label = (prob >= 0.5).astype(int)
+    return label
+
+
+# Példa előrejelzés: 45 és 85 pontos vizsgaeredményekkel rendelkező hallgató
+prob = sigmoid(array([1, 45, 85]) @ theta_opt)
+print(f"Admission probability for (45, 85): {prob:.3f}")
+
+# Pontosság kiszámítása a tanító adathalmazon
+p_train = predict(theta_opt, X1_aug)
+accuracy = mean(p_train == y1) * 100
+print(f"Training accuracy: {accuracy:.1f}%")
+```
+:::
+
+## Regularizált logisztikus regresszió
+
+::: {.callout-note title="Alulillesztés, túlillesztés és a regularizáció elve"}
+
+Amikor nemlineáris döntési határra van szükségünk, az eredeti jellemzőkből polinomiális jellemzőket (pl. $x_1^2, x_2^2, x_1 x_2, \dots, x_2^6$) képezünk. A túl sok jellemző és magas fokszám azonban két szélsőséges hibához vezethet:
+
+- **Alulillesztés (*Underfitting / High Bias*)**: a modell túl egyszerű, nem képes követni az adatok valós trendjét, ezért már a tanító adathalmazon is nagy a hibája.
+- **Túlillesztés (*Overfitting / High Variance*)**: a túl bonyolult modell „megtanulja” a tanító adatok zaját is, feleslegesen kacskaringós döntési határt rajzol, így a tanító adatokon kiváló, de új, ismeretlen adatokon gyengén teljesít.
+
+**A regularizáció megoldása:** megtartjuk az összes jellemzőt, de a költségfüggvényhez hozzáadunk egy büntetőtagot, amely kismértékben tartja a $\theta_j$ paraméterek nagyságát (simítja a döntési határt):
+
+$$J(\theta) = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \log\left(h_\theta(x^{(i)})\right) + \left(1 - y^{(i)}\right) \log\left(1 - h_\theta(x^{(i)})\right) \right] + \frac{\lambda}{2m} \sum_{j=1}^{n} \theta_j^2$$
+
+- **$\lambda$ (regularizációs paraméter)**: szabályozza a kompromisszumot az adatokra való minél pontosabb illeszkedés és a paraméterek kicsinysége között.
+  - Ha $\lambda$ túl nagy, az összes $\theta_j \approx 0$ lesz, ami **alulillesztéshez** vezet.
+  - Ha $\lambda = 0$, nincs regularizáció, ami sok jellemző esetén **túlillesztést** okoz.
+- **Fontos szabály**: a $\theta_0$ eltolási (*bias*) tagot **soha nem regularizáljuk**, ezért az összegzés $j = 1$-től $n$-ig tart.
+
+**Regularizált gradiens frissítési szabályok:**
+
+$$\frac{\partial J(\theta)}{\partial \theta_0} = \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_0^{(i)} \qquad (j = 0)$$
+
+$$\frac{\partial J(\theta)}{\partial \theta_j} = \frac{1}{m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right) x_j^{(i)} + \frac{\lambda}{m} \theta_j \qquad (j = 1, 2, \dots, n)$$
+:::
+
+::: {.callout-caution title="Példa: A $\lambda$ hatása – alulillesztés, jó illeszkedés és túlillesztés" collapse="true"}
+Képzeljük el, hogy a jó ($y=1$) és hibás ($y=0$) chipek egy kör alakú tartományban különülnek el. Attól függően, mekkora $\lambda$ büntetést állítunk be a polinomiális modellben:
+
+- **Túl nagy $\lambda$ (pl. $\lambda = 100$)**: a súlyok lenullázódnak, a modell túl egyszerű marad $\rightarrow$ **alulillesztés**.
+- **Megfelelő $\lambda$ (pl. $\lambda = 1$)**: a döntési határ simán követi az adatok valódi körvonalát $\rightarrow$ **jó általánosítás**.
+- **$\lambda = 0$**: semmi nem fogja vissza a súlyokat, a görbe minden egyes zajos pontot megpróbál körbejárni $\rightarrow$ **túlillesztés**.
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+# Szintetikus kör alakú adathalmaz
+angles = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+x1_in = 0.45 * np.cos(angles) + np.random.normal(0, 0.08, len(angles))
+x2_in = 0.45 * np.sin(angles) + np.random.normal(0, 0.08, len(angles))
+x1_out = 0.95 * np.cos(angles) + np.random.normal(0, 0.09, len(angles))
+x2_out = 0.95 * np.sin(angles) + np.random.normal(0, 0.09, len(angles))
+
+u = np.linspace(-1.3, 1.3, 200)
+v = np.linspace(-1.3, 1.3, 200)
+U, V = np.meshgrid(u, v)
+
+# 1. Alulillesztés (túl nagy lambda -> csak egy egyszerű egyenes marad)
+Z_under = 0.2 * U + 0.1 * V - 0.15
+# 2. Jó illeszkedés (simított ellipszis/kör)
+Z_good = U**2 + V**2 - 0.50
+# 3. Túlillesztés (kacskaringós, zajra érzékeny határ)
+Z_over = (U**2 + V**2 - 0.50) + 0.14 * np.sin(5 * U) * np.cos(5 * V) + 0.08 * np.cos(7 * U - 3 * V)
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
+titles = [
+    r'Alulillesztés ($\lambda = 100$)' + '\n(túl egyszerű)',
+    r'Jó illeszkedés ($\lambda = 1$)' + '\n(sima határ)',
+    r'Túlillesztés ($\lambda = 0$)' + '\n(túl kacskaringós)'
+]
+Z_list = [Z_under, Z_good, Z_over]
+
+for ax, title, Z in zip(axes, titles, Z_list):
+    ax.scatter(x1_in, x2_in, color='#2ca02c', marker='o', s=35, label='Megfelelő ($y=1$)')
+    ax.scatter(x1_out, x2_out, color='#d62728', marker='x', s=35, label='Hibás ($y=0$)')
+    ax.contour(U, V, Z, levels=[0], colors='#1f77b4', linewidths=2.2)
+    ax.set_title(title, fontsize=10)
+    ax.set_xlim(-1.3, 1.3)
+    ax.set_ylim(-1.3, 1.3)
+    ax.set_aspect('equal')
+    ax.grid(True, linestyle=':', alpha=0.5)
+
+axes[0].legend(loc='lower left', fontsize=8, frameon=True)
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.callout-tip title="Kód: Regularizált logisztikus regresszió (nemlineáris döntési határ)" collapse="true"}
+
+**Mi változik a sima logisztikus regresszióhoz képest?**
+
+| Rész | Sima logisztikus regresszió | Regularizált logisztikus regresszió |
+|:---|:---|:---|
+| **Jellemzők (`X`)** | Csak `1`-es bias + 2 jellemző (`X1_aug`, 3 oszlop) | `mapFeature(...)` 6.-odfokú polinomokkal (28 oszlop, bias-szal együtt) |
+| **Költség (`J`)** | Alap kereszt-entrópia | $+ \frac{\lambda}{2m} \sum_{j=1}^n \theta_j^2$ ($\theta_0$ kihagyva!) |
+| **Gradiens (`grad`)** | $\frac{1}{m} X^T (h - y)$ | $+ \frac{\lambda}{m} \theta_j$ ($\theta_0$-nál $+ 0$) |
+| **`minimize` hívás** | `args=(X1_aug, y1)`, `maxiter=400` | `args=(X2_poly, y2, _lambda)`, `maxiter=1800` |
+| **Döntési határ** | Egyenes | Görbe / zárt kontúr $50 \times 50$-es rácson |
+
+
+**1. Polinomiális jellemzők generálása és regularizált költségfüggvény (`ex2data2.txt`)**
+
+Az `ex2data2.txt` adathalmaz mikrochipek két teszteredményét ($X_2$) és a minőségellenőrzés eredményét ($y_2 \in \{0, 1\}$) tartalmazza, amelyek egyenes vonallal nem választhatók szét. A `mapFeature` függvény $6$-odfokú polinomiális kombinációkat képez (összesen $28$ jellemzőt az eltolási taggal együtt).
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def costFunctionReg(theta, X, y, _lambda):
+    """
+    Regularizált logisztikus regresszió költségfüggvénye és gradiense.
+    A theta[0] bias tagot kihagyjuk a regularizációból.
+    """
+    m = y.size
+    h = sigmoid(X @ theta)
+    
+    # KÜLÖNBSÉG a simához képest: theta[0] lenullázása, mert a bias tagot nem regularizáljuk
+    theta_reg = np.r_[0, theta[1:]]
+    
+    # KÜLÖNBSÉG: a sima Log-Loss-hoz hozzáadjuk a (+ lambda / 2m * sum(theta_reg^2)) büntetőtagot
+    J = (-1 / m) * (y.T @ np.log(h) + (1 - y).T @ np.log(1 - h)) + (_lambda / (2 * m)) * np.sum(theta_reg ** 2)
+    # KÜLÖNBSÉG: a sima gradienshez hozzáadjuk a (+ lambda / m * theta_reg) tagot
+    grad = (1 / m) * (X.T @ (h - y)) + (_lambda / m) * theta_reg
+
+    return J, grad
+
+
+def mapFeature(X1, X2, degree=6):
+    """
+    Polinomiális jellemzők létrehozása adott fokszámig: 1, X1, X2, X1^2, X1*X2, X2^2, ...
+    """
+    out = np.ones((X1.shape[0], 1))
+    for i in range(1, degree + 1):
+        for j in range(i + 1):
+            out = np.hstack((out, (X1 ** (i - j) * X2 ** j).reshape(-1, 1)))
+    return out
+
+
+# Második adathalmaz betöltése és polinomiális jellemzők létrehozása
+data2 = np.loadtxt(EX2DATA2, delimiter=",")
+X2 = data2[:, 0:2]
+y2 = data2[:, 2]
+
+# KÜLÖNBSÉG: itt nem elég az 1-es oszlop hozzáfűzése, a mapFeature 28 polinomiális jellemzőt csinál
+X2_poly = mapFeature(X2[:, 0], X2[:, 1])
+
+# Kezdeti költség és gradiens ellenőrzése lambda = 1 mellett
+theta_init2 = zeros(X2_poly.shape[1])
+_lambda = 1
+
+J_reg, grad_reg = costFunctionReg(theta_init2, X2_poly, y2, _lambda)
+print("Initial cost (reg):", J_reg)
+print("Initial gradient (first 5 values):", grad_reg[:5])
+```
+
+**2. Optimalizálás és a nemlineáris döntési határ kirajzolása**
+
+Magasabb dimenzióban a döntési határt egy kétdimenziós rácshálón kiértékelt kontúrvonallal jelenítjük meg.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def plotDecisionBoundary(theta, X, y):
+    # A 0. oszlop a csupa 1-es bias tag (theta_0-hoz), ezért a két valódi jellemző az 1. és 2. oszlop (1:3)
+    plotData(X[:, 1:3], y)
+
+    # <= 3 oszlop (1 bias + 2 jellemző) -> lineáris; > 3 oszlop (pl. mapFeature után 28) -> nemlineáris
+    if X.shape[1] <= 3:
+        # Lineáris döntési határ
+        plot_x = np.array([min(X[:, 1]) - 2, max(X[:, 1]) + 2])
+        plot_y = (-1 / theta[2]) * (theta[1] * plot_x + theta[0])
+        plt.plot(plot_x, plot_y, label="Decision Boundary")
+    else:
+        # Nemlineáris döntési határ (polinomiális jellemzők)
+        u = np.linspace(-1, 1.5, 50)
+        v = np.linspace(-1, 1.5, 50)
+        z = np.zeros((len(u), len(v)))
+        for i in range(len(u)):
+            for j in range(len(v)):
+                z[i, j] = (mapFeature(np.array([u[i]]), np.array([v[j]])) @ theta).item()
+        z = z.T
+        plt.contour(u, v, z, levels=[0], colors='c', linewidths=2)
+
+
+# Optimalizálás futtatása TNC (Truncated Newton) módszerrel:
+#   fun=costFunctionReg -> regularizált költség + gradiens függvény
+#   x0=theta_init2      -> kezdő súlyvektor
+#   args=(...)          -> extra argumentumok (X2_poly, y2, _lambda)
+#   jac=True            -> a függvény (J, grad) párost ad vissza
+#   method="TNC"        -> Truncated Newton optimalizáló
+options = {"maxiter": 1800}
+result_reg = minimize(
+    fun=costFunctionReg,
+    x0=theta_init2,
+    args=(X2_poly, y2, _lambda),
+    jac=True,
+    method="TNC",
+    options=options,
+)
+theta_reg = result_reg.x  # Optimalizált paramétervektor
+
+# Nemlineáris döntési határ megjelenítése
+plotDecisionBoundary(theta_reg, X2_poly, y2)
+plt.title(f"Decision Boundary (lambda = {_lambda})")
+plt.xlabel("Microchip Test 1")
+plt.ylabel("Microchip Test 2")
+plt.legend()
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.show()
+
+# Tanítóhalmaz pontosságának kiértékelése
+p_train2 = predict(theta_reg, X2_poly)
+accuracy2 = mean(p_train2 == y2) * 100
+print(f"Training accuracy (reg): {accuracy2:.2f}%")
+```
+:::
 
 ```{=html}
 <script>
