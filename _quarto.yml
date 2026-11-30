@@ -16,5 +16,6 @@ format:
     theme:
       - cosmo
       - tema.scss
+    embed-resources: true
     include-in-header: dark-mode-header.html
     include-after-body: dark-mode.html

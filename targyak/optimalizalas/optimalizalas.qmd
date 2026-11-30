@@ -13,6 +13,7 @@ format:
     smooth-scroll: true
     code-copy: true
     html-math-method: mathjax
+    embed-resources: false
 resources:
   - "animacio_derivalt.html"
   - "animacio_gradiens.html"

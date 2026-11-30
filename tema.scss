@@ -190,6 +190,8 @@ hr {
    ========================================================= */
 
 #quarto-margin-sidebar {
+  display: block !important;
+  visibility: visible !important;
   position: fixed !important;
   top: 14px !important;
   right: 14px !important;
@@ -1194,5 +1196,128 @@ html.dark-theme {
   .MathJax,
   svg.mjx-math {
     color: inherit !important;
+  }
+}
+
+/* =========================================================
+   11. RESZPONZÍV MEGJELENÉS (TABLET & MOBIL)
+   ========================================================= */
+
+@media (max-width: 992px) {
+  #quarto-content {
+    padding: 72px 32px 48px 32px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    font-size: 15px !important;
+    overflow-x: hidden !important;
+  }
+
+  #quarto-content {
+    padding: 64px 16px 40px 16px !important;
+  }
+
+  main.content,
+  #quarto-document-content {
+    padding: 0 !important;
+  }
+
+  h1.unnumbered,
+  .quarto-title .title {
+    font-size: 1.95rem !important;
+    margin-bottom: 1.2rem !important;
+  }
+
+  h1:not(.unnumbered) {
+    font-size: 1.6rem !important;
+    margin-top: 1.8rem !important;
+  }
+
+  h2 {
+    font-size: 1.35rem !important;
+    margin-top: 1.4rem !important;
+  }
+
+  h3 {
+    font-size: 1.15rem !important;
+  }
+
+  /* Főoldal mobilon */
+  .home-page {
+    padding: 0.5rem 0 2rem 0 !important;
+
+    .level1 > h1 {
+      font-size: 1.55rem !important;
+      margin-top: 2rem !important;
+    }
+
+    h2 a {
+      font-size: 1rem !important;
+      gap: 10px !important;
+      padding: 12px 0 !important;
+    }
+  }
+
+  .badge-ip,
+  .badge-todo,
+  .badge-done {
+    flex-shrink: 0 !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Lebegő gombok és TOC mobilon */
+  .theme-toggle-btn {
+    top: 12px !important;
+    left: 12px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  #quarto-margin-sidebar {
+    display: block !important;
+    visibility: visible !important;
+    top: 12px !important;
+    right: 12px !important;
+    min-width: 140px !important;
+    max-width: calc(100vw - 76px) !important;
+  }
+
+  /* Calloutok, kódblokkok, táblázatok és képletek mobilon */
+  .callout .callout-body {
+    padding: 0.75rem 0.85rem !important;
+    font-size: 0.92rem !important;
+  }
+
+  pre {
+    padding: 0.85em 1em !important;
+    font-size: 0.8rem !important;
+  }
+
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  th,
+  td {
+    padding: 6px 10px !important;
+    font-size: 0.86rem !important;
+  }
+
+  mjx-container[display="true"] {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    max-width: 100% !important;
+    padding: 4px 0 !important;
+  }
+
+  iframe {
+    max-width: 100% !important;
   }
 }
