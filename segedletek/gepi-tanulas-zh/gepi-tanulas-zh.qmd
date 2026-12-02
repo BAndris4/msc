@@ -1,0 +1,443 @@
+---
+title: "Gépi tanulás – ZH Kódolási Segédlet"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - ../../tema.scss
+    toc: false
+    anchor-sections: false
+    number-sections: false
+    smooth-scroll: true
+    code-copy: true
+    html-math-method: mathjax
+    highlight-style: pygments
+---
+
+```{=html}
+<script>
+  document.documentElement.classList.remove("dark-theme");
+  document.addEventListener("DOMContentLoaded", function () {
+    document.documentElement.classList.remove("dark-theme");
+    const toggle = document.getElementById("theme-toggle");
+    if (toggle) toggle.remove();
+  });
+</script>
+<style>
+#theme-toggle,
+.theme-toggle-btn {
+  display: none !important;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 11mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9pt !important;
+    line-height: 1.32 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .back-link,
+  #quarto-margin-sidebar,
+  .code-copy-button,
+  .navbar,
+  #quarto-header,
+  #quarto-footer,
+  .quarto-title-meta,
+  #theme-toggle,
+  .theme-toggle-btn,
+  hr {
+    display: none !important;
+  }
+  .page-columns,
+  .quarto-container,
+  #quarto-content,
+  #quarto-document-content,
+  main.content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    grid-template-columns: none !important;
+  }
+  header#title-block-header {
+    margin: 0 0 8pt 0 !important;
+    padding: 0 !important;
+  }
+  h1.title {
+    font-size: 15pt !important;
+    margin: 0 0 6pt 0 !important;
+    border-bottom: 1.5px solid #000 !important;
+    padding-bottom: 3pt !important;
+  }
+  h1 {
+    font-size: 12.5pt !important;
+    margin: 10pt 0 4pt 0 !important;
+    border-bottom: 1px solid #444 !important;
+    padding-bottom: 2pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  h2 {
+    font-size: 10.5pt !important;
+    margin: 7pt 0 3pt 0 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  h3 {
+    font-size: 9.5pt !important;
+    margin: 5pt 0 2pt 0 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  pre, div.sourceCode {
+    background: #f8f9fa !important;
+    border: 1px solid #cccccc !important;
+    border-radius: 3px !important;
+    font-size: 8pt !important;
+    line-height: 1.28 !important;
+    padding: 4pt 6pt !important;
+    margin: 3pt 0 5pt 0 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  pre code, pre code span {
+    background: transparent !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  mjx-container {
+    color: #000000 !important;
+  }
+  p, ul, ol, li {
+    margin-top: 0 !important;
+    margin-bottom: 2.5pt !important;
+  }
+}
+</style>
+```
+
+<aside id="quarto-margin-sidebar">
+  <nav id="TOC" class="toc-collapsed">
+    <div class="toc-title">Tartalomjegyzék</div>
+    <ul id="custom-toc-list"></ul>
+  </nav>
+</aside>
+
+[Vissza](../../index.qmd){.back-link}
+
+---
+
+# Alap NumPy / Adatbetöltési műveletek (bármilyen adatra)
+
+- **Szöveges/CSV adat betöltése (utolsó oszlop a célváltozó):**
+  ```python
+  data = np.loadtxt("fajl.txt", delimiter=",")   # Ha szóközzel tagolt: delimiter=None
+  X = data[:, :-1]                               # Összes jellemző oszlop (1 vagy több)
+  y = data[:, -1]                                # Utolsó oszlop: célérték
+  m = y.size                                     # Minták száma
+  ```
+- **MATLAB (`.mat`) fájl betöltése:** `data = scipy.io.loadmat("fajl.mat")`, `X = data["X"]`, `y = data["y"].ravel()`.
+- **Bias (`1`-es) oszlop hozzáfűzése az $X$ elejére (1D és 2D `X`-re is jó):** `X_b = np.c_[np.ones((m, 1)), X]`.
+- **Kezdő paramétervektor mérete automatikusan:** `theta_init = np.zeros(X_b.shape[1])`.
+- **Mátrixműveletek:** szorzás `A @ B` vagy `A.dot(B)`, transzponálás `X.T`.
+- **Regularizációnál `theta[0]` kihagyása:** `theta[1:]` vagy `theta_reg = np.r_[0, theta[1:]]`.
+- **Pontosság (%) számítása:** `acc = np.mean(y_pred == y) * 100`.
+
+---
+
+# 1. Lineáris regresszió
+
+## Rövid elmélet és képletek
+
+- **Hipotézis:** $h_\theta(x) = X\theta$.
+- **Költségfüggvény (MSE fele):**
+  $$J(\theta) = \frac{1}{2m} \sum_{i=1}^{m} \left(h_\theta(x^{(i)}) - y^{(i)}\right)^2$$
+- **Gradiens ereszkedés frissítés** ($\alpha$: tanulási ráta):
+  $$\theta := \theta - \frac{\alpha}{m} X^T (X\theta - y)$$
+- **Standardizálás (feature scaling):** $x_{\text{norm}} = \frac{x - \mu}{\sigma}$. Új minta predikciójakor ugyanazzal a tanító `mu`-val és `sigma`-val normalizálunk, majd utána tesszük elé az `1`-es bias tagot!
+- **Normál egyenlet (zárt képlet, nem kell $\alpha$, iteráció vagy normalizálás):**
+  $$\theta = (X^T X)^{-1} X^T y$$
+
+## Általános kódok
+
+### 1.1 Egységmátrix, adatábrázolás (`plotData`) és illesztett egyenes
+
+```python
+A = np.eye(n)                                          # n x n-es egységmátrix (pl. n=5)
+
+def plotData(x, y):
+    plt.figure()
+    plt.plot(x, y, "rx", markersize=8)                 # Adatpontok kirajzolása (1 jellemzőre)
+    plt.xlabel("x")
+    plt.ylabel("y")
+    plt.grid(True, linestyle=":", alpha=0.6)
+```
+
+### 1.2 Költségfüggvény (`computeCost`) és gradiens ereszkedés (`gradientDescent` – 1 és több változóra is!)
+
+```python
+def computeCost(X, y, theta):
+    m = y.size                                         # Minták száma
+    predictions = X @ theta                            # Hipotézis: (m,)
+    J = (1.0 / (2.0 * m)) * np.sum((predictions - y) ** 2)
+    return J
+
+def gradientDescent(X, y, theta, alpha, num_iters):
+    m = y.size
+    theta = np.asarray(theta, dtype=float).reshape(-1) # Biztosan 1D float vektor
+    J_history = np.zeros(num_iters)                    # Költség naplózása
+
+    for i in range(num_iters):
+        theta = theta - (alpha / m) * (X.T @ (X @ theta - y)) # Szimultán frissítés
+        J_history[i] = computeCost(X, y, theta)
+
+    return theta, J_history
+
+# Futtatás és konvergencia-ellenőrzés (X_b már tartalmazza az 1-es bias oszlopot)
+theta_init = np.zeros(X_b.shape[1])
+theta, J_history = gradientDescent(X_b, y, theta_init, alpha=0.01, num_iters=1500)
+
+plt.plot(J_history); plt.xlabel("Iteráció"); plt.ylabel("J(theta)"); plt.show()
+
+# Ha 1 jellemző van (X_b.shape[1] == 2), az illesztett egyenes kirajzolása:
+plt.plot(X_b[:, 1], X_b @ theta, label="Lineáris illesztés")
+```
+
+### 1.3 Standardizálás (`feature_normalize`), új minta predikciója és Normál egyenlet (`normal_eqn`)
+
+```python
+def feature_normalize(X):
+    mu = np.mean(X, axis=0)                            # Oszloponkénti átlag
+    sigma = np.std(X, axis=0)                          # Oszloponkénti szórás
+    X_norm = (X - mu) / sigma                          # 0 átlag, 1 szórás
+    return X_norm, mu, sigma
+
+# Tanítás normalizált adatokon
+X_norm, mu, sigma = feature_normalize(X)
+X_b = np.c_[np.ones((X_norm.shape[0], 1)), X_norm]
+theta, J_history = gradientDescent(X_b, y, np.zeros(X_b.shape[1]), alpha=0.1, num_iters=400)
+
+# Új minta predikciója (x_new tetszőleges n elemű tömb, pl. np.array([val1, val2, ...]))
+x_new_norm = (x_new - mu) / sigma                      # Normalizálás a tanító mu, sigma-val
+y_pred = np.r_[1.0, x_new_norm] @ theta                # Bias 1-es + szorzás theta-val
+
+# Normál egyenlet (bias oszloppal ellátott eredeti, nem normalizált X_b-re is működik!)
+def normal_eqn(X_b, y):
+    return np.linalg.pinv(X_b.T @ X_b) @ X_b.T @ y
+```
+
+---
+
+# 2. Logisztikus regresszió és Regularizáció
+
+## Rövid elmélet és képletek
+
+- **Bináris osztályozás ($y \in \{0, 1\}$):**
+  $$h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}$$
+- **Döntési szabály:** $h_\theta(x) \ge 0.5$ ($\theta^T x \ge 0$) $\Rightarrow \hat{y} = 1$, különben $\hat{y} = 0$.
+- **Költségfüggvény és gradiens:**
+  $$J(\theta) = -\frac{1}{m}\left(y^T \log(h) + (1-y)^T \log(1-h)\right), \qquad \nabla J(\theta) = \frac{1}{m} X^T (h - y)$$
+- **Regularizáció ($\theta_0$ kihagyásával!):**
+  $$J_{\text{reg}}(\theta) = J(\theta) + \frac{\lambda}{2m} \sum_{j=1}^{n} \theta_j^2, \qquad \frac{\partial J_{\text{reg}}}{\partial \theta_j} = \frac{1}{m} (X^T(h - y))_j + \frac{\lambda}{m} \theta_j \quad (j \ge 1)$$
+  - Nagy $\lambda \Rightarrow$ *alulillesztés* (*underfitting*); túl kicsi $\lambda \Rightarrow$ *túlillesztés* (*overfitting*).
+
+## Általános kódok
+
+### 2.1 Osztályok darabszáma, adatábrázolás (`plotData`) és szigmoid (`sigmoid`)
+
+```python
+print("Pozitív (1):", np.sum(y == 1), "| Negatív (0):", np.sum(y == 0))
+
+def plotData(X, y):
+    pos, neg = (y == 1), (y == 0)
+    plt.figure()
+    plt.plot(X[pos, 0], X[pos, 1], "bo", markersize=6, label="1")
+    plt.plot(X[neg, 0], X[neg, 1], "r*", markersize=7, label="0")
+
+def sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-z))
+```
+
+### 2.2 Költségfüggvény (`costFunction`), optimalizálás (`minimize`) és predikció (`predict`)
+
+```python
+from scipy.optimize import minimize
+
+def costFunction(theta, X, y):
+    m = y.size
+    h = sigmoid(X @ theta)                                              # Valószínűségek [0, 1]
+    J = (-1.0 / m) * (y.T @ np.log(h) + (1.0 - y).T @ np.log(1.0 - h))  # Log-loss költség
+    grad = (1.0 / m) * (X.T @ (h - y))                                  # Gradiens vektor
+    return J, grad
+
+# Bias oszlop + optimalizálás (jac=True, mert a costFunction a gradienst is visszaadja!)
+X_b = np.c_[np.ones((X.shape[0], 1)), X]
+result = minimize(fun=costFunction, x0=np.zeros(X_b.shape[1]), args=(X_b, y),
+                  jac=True, method="TNC", options={"maxiter": 400})
+theta_opt = result.x
+
+def predict(theta, X_b):
+    prob = sigmoid(X_b @ theta)                                         # Valószínűségek
+    return (prob >= 0.5).astype(int)                                    # 0.5 küszöb -> 0 vagy 1
+
+# Új minta (x_new) valószínűsége és pontosság (%)
+prob_new = sigmoid(np.r_[1.0, x_new] @ theta_opt)
+accuracy = np.mean(predict(theta_opt, X_b) == y) * 100
+```
+
+### 2.3 Regularizált költségfüggvény (`costFunctionReg`), polinomiális jellemzők (`mapFeature`) és döntési határ
+
+```python
+def costFunctionReg(theta, X, y, lam):
+    m = y.size
+    h = sigmoid(X @ theta)
+    theta_reg = np.r_[0.0, theta[1:]]        # theta[0] lenullázása -> bias NEM regularizált!
+
+    J = (-1.0 / m) * (y.T @ np.log(h) + (1.0 - y).T @ np.log(1.0 - h)) \
+        + (lam / (2.0 * m)) * np.sum(theta_reg ** 2)
+    grad = (1.0 / m) * (X.T @ (h - y)) + (lam / m) * theta_reg
+    return J, grad
+
+def mapFeature(x1, x2, degree=6):
+    out = np.ones((x1.shape[0], 1))          # Kezdő bias oszlop (1-esek)
+    for i in range(1, degree + 1):
+        for j in range(i + 1):
+            out = np.hstack((out, (x1 ** (i - j) * x2 ** j).reshape(-1, 1)))
+    return out
+
+# Regularizált tanítás (X_poly már tartalmazza az 1-es oszlopot a mapFeature miatt)
+X_poly = mapFeature(X[:, 0], X[:, 1], degree=6)
+res = minimize(fun=costFunctionReg, x0=np.zeros(X_poly.shape[1]),
+               args=(X_poly, y, 1.0), jac=True, method="TNC")
+
+def plotDecisionBoundary(theta, X_b, y, degree=6):
+    plotData(X_b[:, 1:3], y)
+    if X_b.shape[1] <= 3:                    # Lineáris határ: theta_0 + theta_1*x1 + theta_2*x2 = 0
+        plot_x = np.array([X_b[:, 1].min() - 1, X_b[:, 1].max() + 1])
+        plot_y = (-1.0 / theta[2]) * (theta[1] * plot_x + theta[0])
+        plt.plot(plot_x, plot_y)
+    else:                                    # Nemlineáris kontúrvonal az adatok tartományán
+        u = np.linspace(X_b[:, 1].min() - 0.5, X_b[:, 1].max() + 0.5, 50)
+        v = np.linspace(X_b[:, 2].min() - 0.5, X_b[:, 2].max() + 0.5, 50)
+        z = np.zeros((len(u), len(v)))
+        for i in range(len(u)):
+            for j in range(len(v)):
+                z[i, j] = mapFeature(np.array([u[i]]), np.array([v[j]]), degree) @ theta
+        plt.contour(u, v, z.T, levels=[0], colors="c", linewidths=2)
+```
+
+---
+
+# 3. Többosztályos klasszifikáció – One-vs-All
+
+## Rövid elmélet és képletek
+
+- **$K$ darab osztály esetén** (tetszőleges `classes = np.unique(y)` címkékkel, pl. `0..9` vagy `1..10`) **$K$ darab bináris osztályozót** tanítunk:
+  - Minden $c$ osztályhoz bináris célvektor készül: `y_binary = (y == c).astype(np.float64)`.
+  - A `fmin_cg` megtalálja az optimális súlyvektort, amely az `all_theta` ($K \times (n+1)$) mátrix megfelelő sorába kerül.
+- **Predikció:** egyszerre kiszámítjuk minden mintára mind a $K$ osztály valószínűségét: $P = g(X_{\text{bias}} \cdot \text{all\_theta}^T) \in \mathbb{R}^{m \times K}$. Minden sorban a legnagyobb valószínűségű oszlop indexe (`np.argmax(probs, axis=1)`) adja ki a nyertes osztályt (`classes[idx]`).
+
+## Általános kódok
+
+### 3.1 Szigmoid és vektorizált regularizált költség (`lr_cost_function`)
+
+```python
+def sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-z))
+
+def lr_cost_function(theta, X, y, lam):
+    m = len(y)
+    h = sigmoid(X @ theta)                                              # Hipotézis: (m,)
+
+    # Kereszt-entrópia költség + L2 regularizáció (theta[0] kihagyásával!)
+    cost = (-1.0 / m) * (y @ np.log(h) + (1.0 - y) @ np.log(1.0 - h))
+    reg_cost = (lam / (2.0 * m)) * np.sum(np.square(theta[1:]))
+    cost = cost + reg_cost
+
+    # Gradiens + regularizáció csak az 1..n indexű elemekre
+    grad = (1.0 / m) * (X.T @ (h - y))
+    grad[1:] = grad[1:] + (lam / m) * theta[1:]
+    return cost, grad
+```
+
+### 3.2 `one_vs_all` tanítás (`fmin_cg`), `predict_one_vs_all` és kiértékelés
+
+```python
+from scipy.optimize import fmin_cg
+
+def _cost(theta, X, y, lam):
+    J, _ = lr_cost_function(theta, X, y, lam)
+    return J
+
+def _grad(theta, X, y, lam):
+    _, g = lr_cost_function(theta, X, y, lam)
+    return g
+
+def one_vs_all(X, y, lam, maxiter=50):
+    m, n = X.shape
+    X_b = np.c_[np.ones((m, 1)), X]            # Bias 1-es oszlop hozzáfűzése -> (m, n+1)
+    classes = np.unique(y)                     # Automatikusan kezeli a 0..K-1 és 1..K címkéket is!
+    all_theta = np.zeros((len(classes), n + 1))
+
+    for idx, c in enumerate(classes):
+        initial_theta = np.zeros(n + 1)
+        y_binary = (y == c).astype(np.float64) # Csak az aktuális c osztály 1.0, a többi 0.0
+
+        theta_opt = fmin_cg(
+            f=_cost,
+            x0=initial_theta,
+            fprime=_grad,
+            args=(X_b, y_binary, lam),
+            maxiter=maxiter,
+            disp=False,
+        )
+        all_theta[idx, :] = theta_opt
+
+    return all_theta, classes
+
+def predict_one_vs_all(all_theta, X, classes):
+    m = X.shape[0]
+    X_b = np.c_[np.ones((m, 1)), X]            # Bias 1-es oszlop hozzáfűzése
+    probs = sigmoid(X_b @ all_theta.T)         # (m, len(classes)) valószínűségi mátrix
+    best_idx = np.argmax(probs, axis=1)        # Legnagyobb valószínűség oszlopindexe soronként
+    return classes[best_idx]                   # Eredeti osztálycímke visszaadása
+
+# Tanítás, predikció és pontosság bármilyen többosztályos adaton
+all_theta, classes = one_vs_all(X, y, lam=0.1)
+y_pred = predict_one_vs_all(all_theta, X, classes)
+accuracy = np.mean(y_pred == y) * 100
+```
+
+```{=html}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tocList = document.getElementById("custom-toc-list");
+  if (!tocList) return;
+  const headers = document.querySelectorAll("main h1, main h2");
+  headers.forEach((h, idx) => {
+    if (!h.id) h.id = "sec-" + idx;
+    const li = document.createElement("li");
+    if (h.tagName === "H2") li.style.paddingLeft = "12px";
+    const a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+});
+</script>
+```

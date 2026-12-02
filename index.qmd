@@ -11,6 +11,7 @@ anchor-sections: false
 ## [Görög betűk kiejtése [Done]{.badge-done}](segedletek/gorog-betuk/gorog-betuk.qmd)
 ## [NumPy alapok [In Progress]{.badge-ip}](segedletek/numpy/numpy.qmd)
 ## [Matplotlib alapok [In Progress]{.badge-ip}](segedletek/matplotlib/matplotlib.qmd)
+## [Gépi tanulás – ZH Kódolási Segédlet [Done]{.badge-done}](segedletek/gepi-tanulas-zh/gepi-tanulas-zh.qmd)
 
 # 1. félév
 

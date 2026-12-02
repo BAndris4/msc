@@ -1350,6 +1350,368 @@ print(f"Training accuracy (reg): {accuracy2:.2f}%")
 ```
 :::
 
+# Többosztályos klasszifikáció
+
+::: {.callout-note title="Binárisból többosztályosba: A One-vs-All elve"}
+
+Eddig csak két osztályt különböztettünk meg ($y \in \{0, 1\}$). A gyakorlatban azonban gyakran **kettőnél több kategóriába** kell sorolnunk az adatokat ($y \in \{0, 1, \dots, n\}$) – például:
+
+- Kézírott számjegyek felismerése ($0, 1, 2, \dots, 9$ – összesen $10$ osztály).
+- E-mailek automatikus címkézése (munka, barátok, család, hobbi).
+- Időjárás osztályozása (napos, felhős, esős, havas).
+
+**A *One-vs-All* módszer ötlete:**
+
+Ha $K$ darab osztályunk van, a feladatot **$K$ darab különálló bináris logisztikus regressziós problémára** bontjuk:
+
+1. Minden $i \in \{1, \dots, K\}$ osztályhoz betanítunk egy saját $h_\theta^{(i)}(x)$ osztályozót.
+2. Ennél az osztályozónál az $i$-edik osztály elemeit tekintjük **pozitívnak** ($y = 1$), az összes többi osztályt pedig egyben **negatívnak** ($y = 0$).
+3. Így minden modell azt a valószínűséget becsüli meg, hogy az $x$ bemenet az $i$-edik osztályba tartozik:
+
+$$h_\theta^{(i)}(x) = P(y = i \mid x; \theta) \qquad (i = 1, 2, \dots, K)$$
+
+**Predikció (végső döntés):**
+
+Egy új $x$ bemenetre kiértékeljük mind a $K$ osztályozót, és azt az osztályt választjuk, amelyik a **legmagasabb valószínűséget** adja:
+
+$$\text{prediction} = \arg\max_{i} \, h_\theta^{(i)}(x)$$
+:::
+
+::: {.callout-caution title="Példa: Hogyan működik a One-vs-All vizuálisan?" collapse="true"}
+Tegyük fel, hogy van 3 osztályunk ($1, 2, 3$), és egy új pontra a 3 betanított bináris modell az alábbi valószínűségeket adja vissza:
+
+| Osztályozó | Mit vizsgál? | Modell kimenete ($h_\theta^{(i)}(x)$) |
+|:---:|:---|:---:|
+| 1. modell | $1$-es osztály vs. többi ($2, 3$) | $0.12$ |
+| 2. modell | $2$-es osztály vs. többi ($1, 3$) | **$0.81$** |
+| 3. modell | $3$-as osztály vs. többi ($1, 2$) | $0.07$ |
+
+Mivel a **2. modell** adta a legnagyobb valószínűséget ($0.81$), a végső predikció a **2. osztály** lesz.
+
+Az alábbi ábrán látható, hogyan tanulja meg a 3 különálló bináris határt a három modell, majd hogyan áll össze belőlük a 3 osztály közös döntési térképe:
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(7)
+# 3 jól elkülönülő klaszter a síkon
+c1 = np.random.randn(20, 2) * 0.42 + np.array([-1.4, -0.9])
+c2 = np.random.randn(20, 2) * 0.42 + np.array([1.4, -0.8])
+c3 = np.random.randn(20, 2) * 0.42 + np.array([0.0, 1.4])
+
+# Egyszerű lineáris pontszámok (szemléltető súlyok a 3 osztályra)
+# z_k(x1, x2) = w0 + w1*x1 + w2*x2
+W = np.array([
+    [ 0.2, -1.5, -1.0],   # 1. osztály iránya (balra-le)
+    [ 0.2,  1.5, -1.0],   # 2. osztály iránya (jobbra-le)
+    [ 0.1,  0.0,  1.8],   # 3. osztály iránya (fel)
+])
+
+u = np.linspace(-3.0, 3.0, 200)
+v = np.linspace(-2.8, 2.8, 200)
+U, V = np.meshgrid(u, v)
+grid_X = np.c_[np.ones(U.size), U.ravel(), V.ravel()]
+probs = 1.0 / (1.0 + np.exp(-(grid_X @ W.T)))  # (N, 3)
+
+fig, axes = plt.subplots(1, 4, figsize=(13.5, 3.3))
+
+# 1-3. panel: egy-egy osztály a többi ellen
+panel_titles = [
+    "1. osztály vs. többi",
+    "2. osztály vs. többi",
+    "3. osztály vs. többi"
+]
+colors = ['#1f77b4', '#2ca02c', '#d62728']
+clusters = [c1, c2, c3]
+markers = ['o', 's', '^']
+
+for k in range(3):
+    ax = axes[k]
+    for j in range(3):
+        if j == k:
+            ax.scatter(clusters[j][:, 0], clusters[j][:, 1], color=colors[j], marker=markers[j], s=32, zorder=5, label=f"{j+1}. osztály")
+        else:
+            ax.scatter(clusters[j][:, 0], clusters[j][:, 1], color='#b0b0b0', marker='x', s=28, alpha=0.8, zorder=4)
+    Z_k = probs[:, k].reshape(U.shape)
+    ax.contour(U, V, Z_k, levels=[0.5], colors=colors[k], linewidths=2.2)
+    ax.set_title(panel_titles[k], fontsize=9.5)
+    ax.set_xlim(-2.8, 2.8)
+    ax.set_ylim(-2.5, 2.5)
+    ax.set_aspect('equal')
+    ax.grid(True, linestyle=':', alpha=0.5)
+
+# 4. panel: közös predikció (argmax)
+ax = axes[3]
+pred_grid = np.argmax(probs, axis=1).reshape(U.shape)
+ax.contourf(U, V, pred_grid, levels=[-0.5, 0.5, 1.5, 2.5], colors=['#dbe9f6', '#dcf0dc', '#fadbd8'], alpha=0.65)
+for j in range(3):
+    ax.scatter(clusters[j][:, 0], clusters[j][:, 1], color=colors[j], marker=markers[j], s=32, zorder=5, label=f"{j+1}. osztály")
+ax.set_title("Közös döntés (argmax)", fontsize=9.5)
+ax.set_xlim(-2.8, 2.8)
+ax.set_ylim(-2.5, 2.5)
+ax.set_aspect('equal')
+ax.grid(True, linestyle=':', alpha=0.5)
+ax.legend(loc='lower right', fontsize=7.5, frameon=True)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.callout-note title="Vektorizált számítás és a 10 osztály betanítása (`fmin_cg`)"}
+
+**1. Miért kell vektorizálni?**  
+Most már $m = 5000$ képünk van, és mindegyik kép $n = 400$ pixelből áll (+1 bias oszlop = $401$ jellemző). Ha `for` ciklussal mennénk végig az összes képen és pixelen, az nagyon lassú lenne. Ehelyett **egyszerre számoljuk ki az összes képet** mátrixszorzással:
+
+- **$X$ mátrix** $(5000 \times 401)$: minden sor egy-egy kép, minden oszlop egy pixel (+ a `0.` oszlop csupa 1-es).
+- **$\theta$ vektor** $(401 \times 1)$: egy adott számjegy felismeréséhez tartozó súlyok.
+- **$h = g(X \theta)$**: egyetlen szorzással megkapjuk mind az $5000$ képre a valószínűséget $(5000 \times 1)$.
+
+**2. Költség és gradiens (a bias tag kihagyásával):**
+
+A költségfüggvény ugyanaz a bináris kereszt-entrópia + regularizáció, csak összegző ciklus nélkül, mátrixos formában:
+
+$$J(\theta) = -\frac{1}{m} \left( y^T \log(h) + (1 - y)^T \log(1 - h) \right) + \frac{\lambda}{2m} \sum_{j=1}^{n} \theta_j^2$$
+
+A gradiens alapja minden súlyra: $\nabla J(\theta) = \frac{1}{m} X^T (h - y)$. Mivel a **$\theta_0$ bias tagot nem regularizáljuk**, csak a többi súlyhoz ($\theta_1, \dots, \theta_{400}$) adjuk hozzá a büntetést:
+
+- **0. súly (bias):** $\quad \frac{\partial J}{\partial \theta_0} = \frac{1}{m} X_0^T (h - y)$
+- **Többi súly ($j \geq 1$):** $\quad \frac{\partial J}{\partial \theta_j} = \frac{1}{m} X_j^T (h - y) + \frac{\lambda}{m} \theta_j$
+
+**3. Hogyan tanulja meg mind a 10 számjegyet?**
+
+- A `scipy.optimize.fmin_cg` (*Conjugate Gradient* – konjugált gradiens) egy gyors optimalizáló, ami automatikusan választ lépéshosszt, és megkeresi a legjobb $401$ súlyt egyetlen osztályhoz.
+- Ezt lefuttatjuk egy `for` ciklusban mind a $10$ számjegyre (`c = 1..10`): minden körben csak a kiválasztott számjegy képei kapnak `1`-es címkét, az összes többi `0`-t.
+- A kapott $10$ darab súlyvektort egymás alá mentjük az **`all_theta`** mátrixba (mérete $10 \times 401$ – minden sor egy számjegy saját osztályozója).
+:::
+
+::: {.callout-tip title="Kód: Kézírott számjegyek felismerése (One-vs-All)" collapse="true"}
+
+**1. Adathalmaz betöltése és 100 véletlen számjegy megjelenítése (`ex3data1.mat`)**
+
+Az `ex3data1.mat` fájl $5000$ darab $20 \times 20$ pixeles kézírott számjegyet tartalmaz. Minden kép ki van terítve egy $400$ elemű sorvektorrá (`X.shape = (5000, 400)`). A címkék (`y`) értéke $1$-től $10$-ig terjed, ahol a **`10` jelöli a `0` számjegyet**.
+
+> **Miért kell a `.T` transzponálás a kép kirajzolásánál?**  
+> A `.mat` fájl oszlopfolytonosan tárolja a képpontokat, míg a NumPy alapból sorfolytonosan rakja össze őket – ezért `np.reshape(data[i], (20, 20)).T` nélkül a számjegyek elforgatva és tükrözve jelennének meg.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.gridspec as gridspec
+import imageio.v2 as imageio
+import scipy.io
+from scipy.optimize import fmin_cg
+
+# Elérési utak (a fájlok már a Files mappában vannak)
+EX3DATA1 = "Files/ex3data1.mat"
+EX3WEIGHTS = "Files/ex3weights.mat"
+EX3JORDAN5 = "Files/ex3jordan5.png"
+
+
+def display_data(data, fig_label="Data", fig_size=5):
+    """
+    20x20 pixeles sorvektorokból álló képek megjelenítése négyzetes rácsban.
+    """
+    grid_size = int(np.sqrt(np.size(data, 0)))
+    if grid_size**2 < np.size(data, 0):
+        grid_size += 1
+
+    fig = plt.figure(figsize=(fig_size, fig_size))
+    fig.suptitle(fig_label, fontsize=14)
+
+    gs1 = gridspec.GridSpec(grid_size, grid_size)
+    gs1.update(wspace=0.05, hspace=0.05)
+
+    img_size = int(np.sqrt(np.size(data[0], 0)))
+
+    for i in range(grid_size * grid_size):
+        ax = plt.subplot(gs1[i])
+        plt.axis("off")
+        if i < np.size(data, 0):
+            # .T transzponálás a MATLAB oszlopfolytonos tárolása miatt
+            img = np.reshape(data[i], (img_size, img_size)).T
+            ax.imshow(img, cmap="gray")
+
+    plt.show()
+
+
+# Adathalmaz betöltése
+data = scipy.io.loadmat(EX3DATA1)
+X_digits = data['X']             # (5000, 400)
+y_digits = data['y'].T[0]        # (5000,) -> 1..10 értékek (10 = '0')
+
+print("X shape:", X_digits.shape, "| y shape:", y_digits.shape)
+
+# 100 véletlenszerű kép kiválasztása és megjelenítése
+np.random.seed(42)
+rand_idx = np.random.permutation(X_digits.shape[0])
+sel = X_digits[rand_idx[:100], :]
+display_data(sel, "100 véletlenszerű tanítókép", fig_size=5.5)
+```
+
+**2. Regularizált költségfüggvény és gradiens (`lr_cost_function`)**
+
+Vektorizáltan kiszámoljuk a bináris kereszt-entrópiát és a gradienst, ügyelve rá, hogy a `theta[0]` eltolási (*bias*) tagot kihagyjuk a regularizációból (`theta[1:]`). Ezután egy apró szintetikus tesztadaton ellenőrizzük, hogy jó értékeket ad-e.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def sigmoid_mc(z):
+    # Szigmoid aktiváció: bármilyen valós értéket (0, 1) közötti valószínűségre képez
+    return 1.0 / (1.0 + np.exp(-z))
+
+
+def lr_cost_function(theta, X, y, lam):
+    """
+    Vektorizált regularizált logisztikus regressziós költség és gradiens.
+    """
+    m = len(y)                                                            # Tanítópéldák száma (m)
+    h = sigmoid_mc(X @ theta)                                             # Prediktált valószínűségek minden képre: h = g(X * theta)
+
+    # Kereszt-entrópia költség: akkor kicsi, ha y=1 esetén h≈1, y=0 esetén h≈0
+    cost = (-1.0 / m) * (y @ np.log(h) + (1.0 - y) @ np.log(1.0 - h))
+    # L2 regularizációs büntetés (theta[0] bias súlyt NEM büntetjük!)
+    reg_cost = (lam / (2.0 * m)) * np.sum(np.square(theta[1:]))
+    cost = cost + reg_cost                                                # Teljes regularizált költség
+
+    # Vektorizált gradiens: az átlagos hiba (h - y) és a bemenetek szorzata
+    grad = (1.0 / m) * (X.T @ (h - y))
+    # Regularizációs tag hozzáadása a gradienshez (szintén csak theta[1:]-re)
+    grad[1:] = grad[1:] + (lam / m) * theta[1:]
+
+    return cost, grad                                                     # Visszaadjuk a skalár költséget és a gradiensvektort
+
+
+# Ellenőrzés az eredeti feladat tesztértékeivel
+theta_t = np.array([-2., -1., 1., 2.])
+x_t = np.c_[np.ones((5, 1)), np.reshape(np.arange(1, 16), (3, 5)).T / 10.0]
+y_t = np.array([1, 0, 1, 0, 1])
+lambda_t = 3
+
+J_test, grad_test = lr_cost_function(theta_t, x_t, y_t, lambda_t)
+print(f"Cost: {J_test:.6f} (elvárt: ~2.534819)")
+print("Grad:", np.round(grad_test, 6))
+print("Elvárt grad: [0.146561 -0.548558  0.724722  1.398003]")
+```
+
+**3. A 10 bináris osztályozó betanítása (`one_vs_all` + `fmin_cg`)**
+
+A `one_vs_all` függvény minden $c \in \{1, \dots, 10\}$ osztályra létrehoz egy `y_binary` vektort (ahol csak a $c$ osztályhoz tartozó példák $1$-esek, a többi $0$), majd lefuttatja a konjugált gradiens optimalizálást (`fmin_cg`). Az eredmény egy `all_theta` mátrix lesz, amelynek minden sora egy adott számjegyhez tartozó $401$ súlyt tartalmazza.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def _cost(theta, X, y, lam):
+    J, _ = lr_cost_function(theta, X, y, lam)  # Csak a költséget (J) kérjük le a fmin_cg számára
+    return J
+
+
+def _grad(theta, X, y, lam):
+    _, g = lr_cost_function(theta, X, y, lam)  # Csak a gradienst (g) kérjük le a fmin_cg számára
+    return g
+
+
+def one_vs_all(X, y, num_labels, lam):
+    """
+    num_labels darab bináris logisztikus regressziós osztályozó betanítása.
+    """
+    m, n = X.shape                             # m = példák száma (5000), n = jellemzők/pixelek száma (400)
+    X_bias = np.c_[np.ones(m), X]              # Bias (1-es) oszlop hozzáfűzése az elejére -> (m, n+1)
+    all_theta = np.zeros((num_labels, n + 1))  # Eredménymátrix: minden osztálynak 1 sor, összesen (10, 401)
+
+    for c in range(1, num_labels + 1):         # Végigmegyünk az összes osztályon: 1, 2, ..., 10
+        initial_theta = np.zeros(n + 1)        # Kezdősúlyok kinullázása az aktuális osztályhoz
+        y_binary = (y == c).astype(np.float64) # Bináris célvektor: 1.0 ahol y == c, egyébként 0.0
+
+        # Konjugált gradiens (fmin_cg) optimalizálás:
+        #   f       -> költségfüggvény (_cost)
+        #   x0      -> kezdősúlyok (initial_theta)
+        #   fprime  -> gradiens függvény (_grad)
+        #   args    -> extra paraméterek (X_bias, y_binary, lam)
+        #   maxiter -> maximum 50 iteráció osztályonként
+        theta_opt = fmin_cg(
+            f=_cost,
+            x0=initial_theta,
+            fprime=_grad,
+            args=(X_bias, y_binary, lam),
+            maxiter=50,
+            disp=False,
+        )
+        all_theta[c - 1, :] = theta_opt        # A c osztály (0-tól indexelve c-1) optimális súlyainak mentése
+
+    return all_theta                           # Visszaadjuk a mind a 10 osztály súlyait tartalmazó mátrixot
+
+
+num_labels = 10
+lambda_reg = 0.1
+all_theta = one_vs_all(X_digits, y_digits, num_labels, lambda_reg)
+print("Tanítás kész! all_theta shape:", all_theta.shape)
+```
+
+**4. Predikció, pontosság és a megtanult súlyok vizualizálása**
+
+A `predict_one_vs_all` függvény egyetlen mátrixszorzással (`X_bias @ all_theta.T`) kiszámítja mind az $5000$ képre mind a $10$ osztály valószínűségét, majd a `np.argmax(..., axis=1) + 1` megadja a nyertes osztályt. Végül kirajzoljuk a 10 megtanult $\theta$ vektort (mint 20×20-as súlyképeket), és leteszteljük a saját `ex3jordan5.png` képen is!
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def predict_one_vs_all(all_theta, X):
+    m = X.shape[0]                             # Képek száma (m)
+    X_bias = np.c_[np.ones(m), X]              # Bias (1-es) oszlop hozzáfűzése -> (m, n+1)
+
+    # Minden képre kiszámítjuk mind a 10 osztály valószínűségét -> (m, 10)
+    probs = sigmoid_mc(X_bias @ all_theta.T)
+
+    # Soronként megkeressük a legnagyobb valószínűség oszlopindexét (0..9), majd +1-gyel 1..10 címkévé alakítjuk
+    preds = np.argmax(probs, axis=1) + 1
+    return preds
+
+
+pred_ova = predict_one_vs_all(all_theta, X_digits)
+acc_ova = np.mean(pred_ova == y_digits) * 100
+print(f"Tanítóhalmaz pontossága (One-vs-All): {acc_ova:.2f}%")
+
+# A 10 osztályhoz tartozó tanult súlyvektorok (bias nélkül) megjelenítése képként
+thetas_viz = np.array([all_theta[i, 1:] for i in range(all_theta.shape[0])])
+display_data(thetas_viz, "Megtanult theta súlyok (1..9 és 0)", fig_size=4.5)
+
+
+# Saját kézírott kép betöltése és felismerése
+def load_own_image(name):
+    img = imageio.imread(name)
+    if img.ndim == 3:
+        img = img[:, :, 0]
+    return np.reshape(img.T / 255.0, (1, 400))
+
+
+test_img = load_own_image(EX3JORDAN5)
+test_pred = predict_one_vs_all(all_theta, test_img)
+print("Saját kép predikciója (One-vs-All):", test_pred[0] % 10)
+display_data(test_img, f"Saját kép - Predikció: {test_pred[0] % 10}", fig_size=2.5)
+```
+:::
+
 ```{=html}
 <script>
 document.addEventListener("DOMContentLoaded", function () {
