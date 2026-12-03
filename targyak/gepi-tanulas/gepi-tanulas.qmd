@@ -87,9 +87,11 @@ Az egyváltozós lineáris regressziót akkor alkalmazzuk, amikor egyetlen bemen
 
 A **hipotézisfüggvény** általános alakja (amely egy egyenes egyenletének felel meg):
 
-$$\hat{y} = h_\theta(x) = \theta_0 + \theta_1 x$$
+$$\hat{y} = h_\theta(x) = \theta_0 + \theta_1 x = \theta_0 \cdot \underbrace{1}_{x_0} + \theta_1 x_1 = \theta^T x$$
 
-- $\theta_0$ és $\theta_1$ a modell **paraméterei** (súlyai), amelyek megadásával megkapjuk a becsült kimenetet ($\hat{y}$).
+- $\theta_0$ az **eltolási (*bias / intercept*) paraméter**, $\theta_1$ pedig a meredekség.
+- **Miért számolunk mindig biassal?** A $\theta_0$ tag teszi lehetővé, hogy a modell egyenese **ne legyen az origóhoz ($(0, 0)$ ponthoz) rögzítve**, hanem függőlegesen szabadon eltolódhasson, és így bármilyen eltolt adathalmazhoz pontosan illeszkedjen.
+- **Hogyan kezeljük kódban ($x_0 = 1$)?** Hogy ne kelljen külön konstansként kezelni $\theta_0$-t, a bemenet elé mindig felveszünk egy fiktív $x_0 = 1$ változót (a kódban csupa `1`-es oszlopot: `np.ones((m, 1))`), így a predikció egyetlen egységes skaláris vagy mátrixszorzással ($\theta^T x$ / $X\theta$) számolható ki.
 - Célunk olyan $\theta_0$ és $\theta_1$ értékek megtalálása, amelyek a legjobban illeszkedő egyenest adják az $x$-$y$ síkon elhelyezkedő adatpontokra.
 :::
 
@@ -478,6 +480,25 @@ plt.show()
 
 # Többváltozós lineáris regresszió
 
+::: {.callout-important title="Mindig biassal számolunk ($x_0 = 1$)"}
+
+Több bemeneti változó ($x_1, x_2, \dots, x_n$) esetén a hipotézisfüggvény általános alakja:
+
+$$h_\theta(x) = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \dots + \theta_n x_n$$
+
+Ahhoz, hogy ezt egyetlen tömör vektoros szorzatként írjuk fel, **minden tanítópélda elé fixen felveszünk egy $x_0^{(i)} = 1$ eltolási (*bias / intercept*) jellemzőt**:
+
+$$h_\theta(x) = \theta^T x = \begin{bmatrix} \theta_0 & \theta_1 & \dots & \theta_n \end{bmatrix} \begin{bmatrix} 1 \\ x_1 \\ \vdots \\ x_n \end{bmatrix}$$
+
+**Mi a bias jelentősége, és mire kell figyelni a gyakorlatban?**
+
+- **Geometriai szabadság:** $\theta_0$ nélkül az illesztett egyenes, sík vagy hipersík mindig kénytelen lenne áthaladni az origón ($(0, \dots, 0)$ ponton), ami szinte minden valós adathalmazon súlyos torzításhoz vezetne.
+- **Kötelező tanításkor és predikciókor is:** a kódban a bemeneti `X` mátrix elé **mindig** hozzáfűzzük a csupa `1`-es oszlopot (`X_b = np.c_[np.ones(m), X]`), és új minta becslésekor is elé tesszük az `1`-est (`np.r_[1, x_new]`).
+- **Normalizáláskor érintetlen marad:** az $x_0 = 1$ oszlopot **soha** nem szabad standardizálni (szórása $0$, így `0`-val való osztást adna), ezért mindig csak a valódi jellemzőket normalizáljuk, és **utána** fűzzük elé az `1`-es oszlopot.
+- **Regularizációkor kimarad a büntetésből:** a későbbi fejezetekben (L2 regularizáció) $\theta_0$-t **nem** büntetjük, mert az csak a modell alapeltolását adja meg, nem okoz túlillesztést.
+
+:::
+
 ::: {.callout-note title="Jellemzők skálázása és normalizálása (Feature Normalization)"}
 
 A gradiens ereszkedés működése jelentősen felgyorsítható, ha minden bemeneti változó ($x_j$) közel azonos értéktartományba esik. Ha a változók nagyságrendje nagyon eltérő, a $\theta$ paraméterek a kis tartományú irányokban gyorsan, a nagy tartományúakban pedig lassan csökkennek, ami miatt az algoritmus hatékonytalanul oszcillálva (cikkcakkban) közelíti meg az optimumot.
@@ -594,7 +615,7 @@ def gradient_descent_multi(X, y, theta, alpha, num_iters):
     Gradiens ereszkedés végrehajtása többváltozós lineáris regresszióra.
     """
     m = y.size                                             # Tanítópéldák száma
-    theta = np.asarray(theta, dtype=float).reshape(-1)     # Paramétervektor formázása
+    theta = np.asarray(theta, dtype=float).reshape(-1)     # 1D float vektorrá alakítja (numpy faszsag)
     J_history = np.zeros(num_iters)                        # Költségfüggvény értékeinek naplózása
 
     for i in range(num_iters):
@@ -662,8 +683,9 @@ $$y \in \{0, 1\}$$
 
 A lineáris regresszió itt nem működik jól, mert tetszőlegesen nagy vagy negatív értékeket is felvehet, holott nekünk valószínűségre van szükségünk a $[0, 1]$ intervallumon: $0 \le h_\theta(x) \le 1$. Ehhez a lineáris kombinációt a **szigmoid (vagy logisztikus) függvénybe** helyettesítjük:
 
-$$h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}, \qquad \text{ahol} \qquad g(z) = \frac{1}{1 + e^{-z}}$$
+$$h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}, \qquad \text{ahol} \qquad g(z) = \frac{1}{1 + e^{-z}}, \qquad x_0 = 1$$
 
+- **Mindig biassal számolunk:** a $\theta^T x = \theta_0 \cdot 1 + \theta_1 x_1 + \dots + \theta_n x_n$ kifejezésben a $\theta_0$ (*bias*) tag biztosítja, hogy a szigmoid görbe és a döntési határ el tudjon tolódni az origóból (pl. ne csak a $0$ pontnál tudjon vágni). Kódban ezért itt is mindig `1`-es oszloppal bővítjük az $X$ mátrixot (`X_b = np.c_[np.ones(m), X]`).
 - **Valószínűségi értelmezés**: $h_\theta(x) = P(y = 1 \mid x; \theta)$: vagyis a modell azt adja meg, hogy adott $x$ bemenet és $\theta$ paraméterek mellett mi a valószínűsége a $y = 1$ kimenetnek.
 - Mivel a két osztály valószínűségének összege $1$, ezért $P(y = 0 \mid x; \theta) = 1 - h_\theta(x)$
   - Pl. ha $h_\theta(x) = 0.7$, akkor $70\%$ az esélye az $1$-es és $30\%$ a $0$-s osztálynak.
@@ -745,7 +767,7 @@ A szigmoid függvény tulajdonságai miatt ugyanis:
 - Ha $z = 0$, akkor $g(0) = \frac{1}{1 + e^0} = 0.5$.
 - Ha $z \to +\infty$, akkor $g(z) \to 1$; ha pedig $z \to -\infty$, akkor $g(z) \to 0$.
 
-A **döntési határ** az a hiperfelület (2D-ben egyenes vagy görbe), amelyet a $\theta^T x = 0$ egyenlet definiál, és amely elválasztja egymástól az $y = 0$ és az $y = 1$ tartományokat. Fontos, hogy a döntési határ a modell paramétereinek ($\theta$) a tulajdonsága, nem pedig az adathalmazé. Magasabb fokszámú polinomiális jellemzők ($x_1^2, x_2^2, x_1 x_2, \dots$) bevezetésével a döntési határ nemlineáris (pl. kör vagy ellipszis alakú) is lehet.
+A **döntési határ** az a hiperfelület (2D-ben egyenes vagy görbe), amelyet a $\theta^T x = \theta_0 + \theta_1 x_1 + \dots + \theta_n x_n = 0$ egyenlet definiál, és amely elválasztja egymástól az $y = 0$ és az $y = 1$ tartományokat. A $\theta_0$ bias tag nélkül ez a határ mindig áthaladna az origón, így az origótól eltolt osztályokat nem lehetne szétválasztani (ahogy az alábbi példában is $\theta_0 = 5$ tolja el a határt $x_1 = 5$-be). Fontos, hogy a döntési határ a modell paramétereinek ($\theta$) a tulajdonsága, nem pedig az adathalmazé. Magasabb fokszámú polinomiális jellemzők ($x_1^2, x_2^2, x_1 x_2, \dots$) bevezetésével a döntési határ nemlineáris (pl. kör vagy ellipszis alakú) is lehet.
 :::
 
 ::: {.callout-caution title="Példa: Lineáris döntési határ és vizuális értelmezése" collapse="true"}
@@ -1710,6 +1732,870 @@ test_pred = predict_one_vs_all(all_theta, test_img)
 print("Saját kép predikciója (One-vs-All):", test_pred[0] % 10)
 display_data(test_img, f"Saját kép - Predikció: {test_pred[0] % 10}", fig_size=2.5)
 ```
+:::
+
+# Neurális hálók – Reprezentáció
+
+::: {.callout-note title="Miért kell neurális háló?"}
+
+A logisztikus regressziónál láttuk, hogy polinomiális jellemzők bevezetésével görbe, nemlineáris döntési határokat is meg tudunk tanulni. Ez remekül működik $2\text{–}3$ változóra, de **összeomlik, ha sok bemeneti jellemzőnk ($n$) van**:
+
+- $n = 3$ jellemzőből $6$ másodfokú tag adódik; $n = 100$ jellemzőből már $\frac{100 \cdot 101}{2} = 5050$ másodfokú tag lenne ($\mathcal{O}(n^2 / 2)$).
+- Képzeljünk el egy apró, **$50 \times 50$ pixeles** szürkeárnyalatos képet, amelyről el kell dönteni, hogy van-e rajta autó! Itt a bemeneti jellemzők száma $n = 2500$. Ha az összes másodfokú pixel-kombinációt ($x_i x_j$) felvennénk, az nagyjából $\frac{2500^2}{2} \approx \mathbf{3\,125\,000}$ új jellemzőt jelentene (a köbös tagokkal $\mathcal{O}(n^3)$ még sokkal többet). Ez számításilag és memóriában is kezelhetetlen.
+
+A **mesterséges neurális hálók** ezt a problémát oldják meg: nem nekünk kell kézzel legyártani a több millió polinomiális szorzatot, hanem a háló rétegei egymásra épülve, automatikusan hozzák létre a komplex nemlineáris jellemzőket.
+
+:::
+
+## A neuron és a háló felépítése
+
+::: {.callout-note title="Modellreprezentáció"}
+
+Egyetlen mesterséges neuron gyakorlatilag egy **logisztikus regressziós egység**:
+
+- Bemenetei az $x_1, \dots, x_n$ jellemzők, valamint a **bias (eltolási) egység**, amely mindig **$x_0 = 1$**.
+- A paramétereket itt **súlyoknak** (*weights*) nevezzük, a szigmoid függvényt ($g(z) = \frac{1}{1 + e^{-z}}$) pedig **aktivációs függvénynek**.
+
+Ha több ilyen egységet rétegekbe szervezünk, egy **többrétegű neurális hálót** kapunk:
+
+1. **réteg – Bemeneti réteg (*Input layer*):** a nyers adatok ($x_1, \dots, x_n$) + az $x_0 = 1$ bias egység.
+2. **réteg – Rejtett réteg (*Hidden layer*):** köztes számítási csomópontok, az úgynevezett **aktivációs egységek** ($a_1^{(2)}, a_2^{(2)}, \dots$), amelyek elé szintén kerül egy bias egység ($a_0^{(2)} = 1$).
+3. **réteg – Kimeneti réteg (*Output layer*):** a végső hipotézist ($h_\Theta(x)$) előállító réteg.
+
+**Jelölések és a súlymátrixok mérete:**
+
+- $a_i^{(j)}$: a $j$-edik réteg $i$-edik egységének **aktivációja** (kimenete).
+- $\Theta^{(j)}$: a $j$-edik rétegből a $(j+1)$-edik rétegbe vezető súlyok (paraméterek) mátrixa.
+- **Méretezési szabály:** ha a $j$-edik rétegben $s_j$ darab egység van (a bias nélkül), a $(j+1)$-edik rétegben pedig $s_{j+1}$ darab egység, akkor a $\Theta^{(j)}$ mátrix dimenziója:
+  $$\Theta^{(j)} \in \mathbb{R}^{s_{j+1} \times (s_j + 1)}$$
+  *(A $+1$ azért kerül az oszlopszámba, mert a bemeneti oldalon mindig ott van a bias csomópont, a kimeneti oldalon viszont nincs bias-ba menő él! Például ha $s_1 = 2$ és $s_2 = 4$, akkor $\Theta^{(1)}$ mérete $4 \times 3$.)*
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+
+fig, ax = plt.subplots(figsize=(9.5, 4.6))
+ax.set_xlim(0, 10)
+ax.set_ylim(0, 6)
+ax.axis("off")
+
+# Rétegek X és Y pozíciói
+layers = [
+    {"x": 1.8, "y": [4.9, 3.6, 2.3, 1.0], "labels": [r"$x_0 = 1$", r"$x_1$", r"$x_2$", r"$x_3$"], "bias_first": True, "title": "Bemeneti réteg\n(1. réteg)"},
+    {"x": 5.0, "y": [4.9, 3.6, 2.3, 1.0], "labels": [r"$a_0^{(2)} = 1$", r"$a_1^{(2)}$", r"$a_2^{(2)}$", r"$a_3^{(2)}$"], "bias_first": True, "title": "Rejtett réteg\n(2. réteg)"},
+    {"x": 8.2, "y": [2.95], "labels": [r"$h_\Theta(x)$"], "bias_first": False, "title": "Kimeneti réteg\n(3. réteg)"},
+]
+
+# Élek rajzolása: 1. -> 2. réteg (a 2. réteg bias-ába NEM megy él!)
+for yi in layers[0]["y"]:
+    for yj in layers[1]["y"][1:]:
+        ax.plot([layers[0]["x"], layers[1]["x"]], [yi, yj], color="#90a4ae", lw=1.1, zorder=1)
+
+# Élek rajzolása: 2. -> 3. réteg
+for yi in layers[1]["y"]:
+    for yj in layers[2]["y"]:
+        ax.plot([layers[1]["x"], layers[2]["x"]], [yi, yj], color="#90a4ae", lw=1.1, zorder=1)
+
+# Csomópontok rajzolása
+for layer in layers:
+    ax.text(layer["x"], 5.65, layer["title"], ha="center", va="center", fontsize=9.5, fontweight="bold", color="#342721")
+    for idx, (yi, lbl) in enumerate(zip(layer["y"], layer["labels"])):
+        is_bias = layer["bias_first"] and idx == 0
+        fc = "#fff3e0" if is_bias else "#e3f2fd"
+        ec = "#ef6c00" if is_bias else "#1565c0"
+        ls = "--" if is_bias else "-"
+        circ = patches.Circle((layer["x"], yi), radius=0.38, facecolor=fc, edgecolor=ec, linewidth=1.8, linestyle=ls, zorder=3)
+        ax.add_patch(circ)
+        ax.text(layer["x"], yi, lbl, ha="center", va="center", fontsize=9.5, zorder=4, color="#1a1a1a")
+
+ax.text(3.4, 0.35, r"$\Theta^{(1)} \in \mathbb{R}^{3 \times 4}$", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#1565c0")
+ax.text(6.6, 0.35, r"$\Theta^{(2)} \in \mathbb{R}^{1 \times 4}$", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#1565c0")
+ax.text(5.0, 0.02, "Szaggatott narancs csomópontok = bias egységek (értékük mindig 1)", ha="center", va="center", fontsize=8.5, color="#bf360c")
+
+plt.tight_layout()
+plt.show()
+```
+
+:::
+
+## Forward Propagation
+
+::: {.callout-note title="Előrecsatolás (vektorizált alak)"}
+
+A **Forward Propagation** (előrecsatolás) azt a folyamatot jelenti, ahogyan a bemeneti adatoktól eljutunk a kimeneti réteg becsléséig. Az egyes rejtett egységek értékeit egyenként is felírhatjuk:
+
+$$a_1^{(2)} = g\left(\Theta_{10}^{(1)} x_0 + \Theta_{11}^{(1)} x_1 + \Theta_{12}^{(1)} x_2 + \Theta_{13}^{(1)} x_3\right)$$
+$$a_2^{(2)} = g\left(\Theta_{20}^{(1)} x_0 + \Theta_{21}^{(1)} x_1 + \Theta_{22}^{(1)} x_2 + \Theta_{23}^{(1)} x_3\right)$$
+$$a_3^{(2)} = g\left(\Theta_{30}^{(1)} x_0 + \Theta_{31}^{(1)} x_1 + \Theta_{32}^{(1)} x_2 + \Theta_{33}^{(1)} x_3\right)$$
+
+**Vektorizált alak (egyetlen oszlopvektorra $x$):**  
+Ha bevezetjük a súlyozott összegekre a $z^{(2)} = \Theta^{(1)} a^{(1)}$ jelölést (ahol $a^{(1)} = x$, tartalmazva az $x_0 = 1$ biast), akkor:
+
+1. **Rejtett réteg aktivációi:** $z^{(2)} = \Theta^{(1)} a^{(1)}, \qquad a^{(2)} = g(z^{(2)})$
+2. **Bias hozzáadása a rejtett réteghez:** felvesszük az $a_0^{(2)} = 1$ elemet az $a^{(2)}$ vektor elejére.
+3. **Kimeneti réteg (végső hipotézis):** $z^{(3)} = \Theta^{(2)} a^{(2)}, \qquad h_\Theta(x) = a^{(3)} = g(z^{(3)})$
+
+**Mátrixos alak Pythonban ($m$ tanítópéldára egyszerre):**  
+Mivel a kódban az $X$ mátrix **soraiban** vannak az egyes minták ($m \times n$), a mátrixszorzáshoz a súlymátrixokat transzponálnunk kell:
+$$A^{(1)} = [\mathbf{1},\ X], \qquad Z^{(2)} = A^{(1)} (\Theta^{(1)})^T, \qquad A^{(2)} = [\mathbf{1},\ g(Z^{(2)})], \qquad A^{(3)} = g\left(A^{(2)} (\Theta^{(2)})^T\right)$$
+Vegyük észre, hogy az utolsó rétegben (a $2$. és $3$. réteg között) a háló pontosan ugyanazt csinálja, mint a **logisztikus regresszió** — csak nem a nyers $x$ bemeneteken, hanem a rejtett réteg által kitanult, magasabb szintű $a^{(2)}$ jellemzőkön!
+
+:::
+
+::: {.callout-caution title="Példa: Logikai kapuk és XNOR" collapse="true"}
+
+Hogyan képes egy apró neurális háló nemlineáris döntési határt alkotni? Nézzük meg a bináris logikai műveleteket ($x_1, x_2 \in \{0, 1\}$, valamint a bias $x_0 = 1$):
+
+- **AND kapu** ($\Theta^{(1)} = [-30,\ 20,\ 20]$): $h_\Theta(x) = g(-30 + 20 x_1 + 20 x_2)$  
+  Csak akkor lesz $z = 10 > 0 \Rightarrow g(10) \approx 1$, ha **mindkét** bemenet $1$; minden más esetben $z \le -10 \Rightarrow g(z) \approx 0$.
+- **OR kapu** ($\Theta^{(1)} = [-10,\ 20,\ 20]$): akkor ad $1$-et, ha **legalább az egyik** bemenet $1$.
+- **NOR kapu** ($\Theta^{(1)} = [10,\ -20,\ -20]$): akkor ad $1$-et, ha **mindkét** bemenet $0$ (azaz $\text{NOT } x_1 \text{ AND NOT } x_2$).
+
+Egyetlen logisztikus regresszió (egy darab egyenes) **képtelen** megoldani az **XNOR** függvényt (amely akkor ad $1$-et, ha $x_1 = x_2$, azaz $(0,0) \to 1$ és $(1,1) \to 1$, míg $(0,1) \to 0$ és $(1,0) \to 0$). Ha viszont az 1. rétegbe betesszük az `AND` és a `NOR` kaput, a 2. rétegbe pedig egy `OR` kaput, két egyenes kombinációjából előáll a nemlineáris XNOR!
+
+$$\Theta^{(1)} = \begin{bmatrix} -30 & 20 & 20 \\ 10 & -20 & -20 \end{bmatrix}, \qquad \Theta^{(2)} = \begin{bmatrix} -10 & 20 & 20 \end{bmatrix}$$
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+def sigmoid_nn(z):
+    return 1.0 / (1.0 + np.exp(-z))
+
+# 4 lehetséges bináris bemenet: (0,0), (0,1), (1,0), (1,1)
+X_xnor = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+
+# Súlymátrixok az órai előadás alapján (1. sor: AND, 2. sor: NOR; kimenet: OR)
+Theta1_xnor = np.array([[-30, 20, 20],
+                        [ 10, -20, -20]], dtype=float)
+Theta2_xnor = np.array([[-10, 20, 20]], dtype=float)
+
+# Forward Propagation lépésről lépésre
+a1 = np.c_[np.ones((X_xnor.shape[0], 1)), X_xnor]      # Bemenet + bias (4, 3)
+z2 = a1 @ Theta1_xnor.T                                # (4, 2) -> [AND_z, NOR_z]
+a2 = np.c_[np.ones((X_xnor.shape[0], 1)), sigmoid_nn(z2)]  # Aktiváció + bias (4, 3)
+z3 = a2 @ Theta2_xnor.T                                # (4, 1) -> OR(AND, NOR)
+a3 = sigmoid_nn(z3)                                    # Végső kimenet (4, 1)
+
+print("x1  x2 | a2_1 (AND)  a2_2 (NOR) | a3 (XNOR)")
+print("-" * 46)
+for i in range(4):
+    print(f" {int(X_xnor[i,0])}   {int(X_xnor[i,1])} |   {a2[i,1]:.3f}       {a2[i,2]:.3f}   |  {a3[i,0]:.4f}")
+
+# Nemlineáris döntési tartomány kirajzolása a [−0.3, 1.3]² négyzeten
+u = np.linspace(-0.3, 1.3, 200)
+v = np.linspace(-0.3, 1.3, 200)
+U, V = np.meshgrid(u, v)
+grid = np.c_[U.ravel(), V.ravel()]
+
+ga1 = np.c_[np.ones((grid.shape[0], 1)), grid]
+ga2 = np.c_[np.ones((grid.shape[0], 1)), sigmoid_nn(ga1 @ Theta1_xnor.T)]
+ga3 = sigmoid_nn(ga2 @ Theta2_xnor.T).reshape(U.shape)
+
+fig, ax = plt.subplots(figsize=(5.5, 4.3))
+ax.contourf(U, V, ga3, levels=[0, 0.5, 1], colors=["#ffebee", "#e8f5e9"], alpha=0.8)
+ax.contour(U, V, ga3, levels=[0.5], colors="#1f77b4", linewidths=2)
+ax.scatter([0, 1], [0, 1], color="#2ca02c", s=90, label=r"XNOR = 1 ($x_1 = x_2$)", zorder=5)
+ax.scatter([0, 1], [1, 0], color="#d62728", marker="x", s=90, lw=2.5, label=r"XNOR = 0 ($x_1 \neq x_2$)", zorder=5)
+ax.set_title("XNOR döntési tartomány egy 1 rejtett rétegű hálóval", fontsize=10.5)
+ax.set_xlabel("$x_1$")
+ax.set_ylabel("$x_2$")
+ax.legend(loc="center", fontsize=8.5, framealpha=0.9)
+ax.grid(True, linestyle=":", alpha=0.5)
+plt.tight_layout()
+plt.show()
+```
+
+:::
+
+## Többosztályos klasszifikáció és órai kód
+
+::: {.callout-note title="Többosztályos kimenet"}
+
+Ha $K$ darab osztály között akarunk dönteni (pl. a $0\text{–}9$ kézírott számjegyeknél $K = 10$), akkor a kimeneti rétegbe **$K$ darab neuront** teszünk. Így a hipotézis egy $K$-elemű valószínűségi vektorral tér vissza:
+
+$$h_\Theta(x) = a^{(3)} \in \mathbb{R}^{K}$$
+
+Egy ideális jóslatnál például a $3$-as osztály esetén $h_\Theta(x) \approx [0,\ 0,\ 1,\ 0,\ \dots,\ 0]^T$ értéket kapunk (tehát a $3$. kimeneti neuron aktiválódik). A tényleges predikciót a legnagyobb aktivációjú kimenet indexe adja (`np.argmax(a3, axis=1) + 1` az $1..10$ címkézésnél).
+
+:::
+
+::: {.callout-tip title="Kód: Előre betanított háló (ex3weights.mat)" collapse="true"}
+
+Betöltjük az előre betanított súlymátrixokat (`ex3weights.mat`), amelyek egy **$400 \to 25 \to 10$** felépítésű neurális hálóhoz tartoznak:
+
+- `Theta1` alakja `(25, 401)`: $25$ rejtett neuron, mindegyikhez $400$ pixel + $1$ bias súly.
+- `Theta2` alakja `(10, 26)`: $10$ kimeneti osztályneuron, mindegyikhez $25$ rejtett aktiváció + $1$ bias súly.
+
+Minden réteg előtt kötelezően hozzáfűzzük a `1`-es bias oszlopot (`np.c_[np.ones(m), ...]`), majd összehasonlítjuk a háló pontosságát a korábbi lineáris One-vs-All modellel!
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def predict_nn(theta1, theta2, X):
+    """
+    Előrecsatolás (Forward Propagation) 2 súlyrétegű neurális hálón.
+      theta1 : (s2, s1 + 1) bemenet -> rejtett réteg súlyai
+      theta2 : (K, s2 + 1)  rejtett -> kimeneti réteg súlyai
+      X      : (m, s1)      bemeneti adatmátrix (bias nélkül)
+    """
+    m = X.shape[0]
+
+    # 1. réteg: bemenet + bias (1-es oszlop) -> (m, 401)
+    a1 = np.c_[np.ones(m), X]
+
+    # 2. réteg: rejtett réteg aktivációja + bias (1-es oszlop) -> (m, 26)
+    z2 = a1 @ theta1.T
+    a2 = np.c_[np.ones(m), sigmoid_mc(z2)]
+
+    # 3. réteg: kimeneti réteg aktivációja -> (m, 10)
+    z3 = a2 @ theta2.T
+    a3 = sigmoid_mc(z3)
+
+    # A legnagyobb valószínűségű oszlop indexe (0..9) + 1 -> 1..10 címkék
+    return np.argmax(a3, axis=1) + 1
+
+
+# 1. Előre betanított súlyok betöltése és pontosság kiértékelése
+weights = scipy.io.loadmat(EX3WEIGHTS)
+theta1, theta2 = weights["Theta1"], weights["Theta2"]
+print("Theta1 shape:", theta1.shape, "| Theta2 shape:", theta2.shape)
+
+pred_nn = predict_nn(theta1, theta2, X_digits)
+acc_nn = np.mean(pred_nn == y_digits) * 100
+print(f"Tanítóhalmaz pontossága (Neurális háló): {acc_nn:.2f}%")
+
+# 2. A rejtett réteg (Theta1) által megtanult 25 jellemző vizualizálása (bias nélkül)
+t1_viz = np.array([theta1[i, 1:] for i in range(theta1.shape[0])])
+display_data(t1_viz, "Theta1 rejtett neuronok súlyai (25 db)", fig_size=4.5)
+
+# 3. Tesztelés a saját kézírott képen (ex3jordan5.png)
+test_img_nn = load_own_image(EX3JORDAN5)
+pred_test_nn = predict_nn(theta1, theta2, test_img_nn)
+print("Saját kép predikciója (Neurális háló):", pred_test_nn[0] % 10)
+display_data(test_img_nn, f"Saját kép - NN Predikció: {pred_test_nn[0] % 10}", fig_size=2.5)
+```
+
+:::
+
+# Bias vs. Variance és Tanulási görbék
+
+::: {.callout-note title="Diagnosztika"}
+
+Képzeljük el, hogy betanítottunk egy modellt, de az új adatokon **nagy hibával** jósol. Ilyenkor általában hat dolog jut eszünkbe:
+
+1. Gyűjtsünk **több tanítóadatot** (de ez sokszor drága vagy hónapokig tart!).
+2. Használjunk **kevesebb jellemzőt** (dobjuk ki a feleslegeseket).
+3. Vegyünk fel **több új jellemzőt**.
+4. Adjunk hozzá **polinomiális jellemzőket** ($x_1^2, x_2^2, x_1 x_2, \dots$).
+5. **Növeljük** a $\lambda$ regularizációs paramétert.
+6. **Csökkentsük** a $\lambda$ regularizációs paramétert.
+
+**A legfontosabb szabály:** sose találomra próbálkozzunk! Ha több hónapig gyűjtünk új adatokat egy olyan modellhez, aminél a probléma nem az adatmennyiség, az kidobott idő. Ehelyett **diagnosztikai eszközökkel** (validációs halmaz, tanulási és validációs görbék) pontosan meg tudjuk állapítani, mi a baj gyökere.
+
+:::
+
+## Train / CV / Test felosztás
+
+::: {.callout-note title="Halmazok és hibaszámítás"}
+
+Ha ugyanazon a feladatsoron mérjük le a tudásunkat, amelyiken előtte napokig gyakoroltunk, biztosan túl jó jegyet kapunk — ez még nem jelenti azt, hogy az éles ZH-n is jól fogunk teljesíteni. Ugyanez igaz a gépi tanulásra is: **a tanítóhalmazon mért alacsony hiba nem garancia arra, hogy a modell új adatokon is jó lesz!**
+
+Ezért az adatainkat **három részre** szoktuk osztani:
+
+1. **Tanítóhalmaz (*Training set*, ~60%):** a „gyakorló feladatlap”. Ezen tanítjuk be a $\theta$ súlyokat ($J_{\text{train}}(\theta)$ minimalizálása).
+2. **Keresztvalidációs halmaz (*Cross-Validation / CV set*, ~20%):** a „próba-ZH”. Ezen választjuk ki a legjobb hiperparamétereket (pl. a $d$ polinomfokot vagy a $\lambda$ értékét), mert az ideális modellnek itt a legkisebb a hibája ($J_{\text{cv}}(\theta)$).
+3. **Teszthalmaz (*Test set*, ~20%):** az „éles ZH”. Ezt **egyszer sem** használjuk a modell kiválasztására vagy hangolására — kizárólag a legvégén mérjük le rajta, hogyan teljesít a nyertes modell a való világban ($J_{\text{test}}(\theta)$).
+
+*(Fontos: ha a teszthalmazon választanánk ki a $d$ polinomfokot, akkor a $d$-t gyakorlatilag a teszthalmazra tanítottuk volna rá, így a teszthiba már túl optimista, csalóka lenne!)*
+
+**Hogyan mérjük a hibát a halmazokon (mindig regularizáció nélkül, $\lambda = 0$ mellett)?**
+
+- **Lineáris regressziónál:** ugyanaz az átlagos négyzetes hiba fele, mint a költségfüggvény (csak a $\lambda$-s büntetőtag nélkül):
+  $$J_{\text{test}}(\theta) = \frac{1}{2 m_{\text{test}}} \sum_{i=1}^{m_{\text{test}}} \left(h_\theta\left(x_{\text{test}}^{(i)}\right) - y_{\text{test}}^{(i)}\right)^2$$
+- **Klasszifikációnál (0/1 tévesztési arány):** megszámoljuk, az új minták hány százalékánál tévedett a $0.5$-ös küszöb mellett:
+  $$\text{err}(h_\theta(x), y) = \begin{cases} 1 & \text{ha } (h_\theta(x) \ge 0.5 \text{ és } y = 0) \text{ vagy } (h_\theta(x) < 0.5 \text{ és } y = 1) \\ 0 & \text{egyébként} \end{cases}$$
+
+:::
+
+## High Bias vs. High Variance
+
+::: {.callout-note title="Alulillesztés és túlillesztés"}
+
+Amikor egy modell rossz az új adatokon, annak szinte mindig két oka lehet: **túl egyszerű** vagy **túl bonyolult**.
+
+- **Magas Bias (*High Bias* = *Underfitting* / alulillesztés):**  
+  Képzeljünk el egy „makacs” modellt, amelyik eldönti, hogy a világ csak egyenes vonalakból áll, hiába görbülnek az adatok. Nem figyel eléggé a tanítóadatokra sem.  
+  **Jele:** **mind** a tanító hiba ($J_{\text{train}}$), **mind** a validációs hiba ($J_{\text{cv}}$) **magas**, és a kettő közel egyforma:
+  $$J_{\text{train}}(\theta) \text{ magas}, \qquad J_{\text{cv}}(\theta) \approx J_{\text{train}}(\theta)$$
+
+- **Magas Variance (*High Variance* = *Overfitting* / túlillesztés):**  
+  Képzeljünk el egy „túl szorgalmas magoló” modellt (pl. 8-adfokú polinomot 12 adatra). Szóról szóra bemagolja a tanítóadatokat még a zajjal együtt is, ezért a gyakorló feladatokon $0$ a hibája — de két adatpont között vadul kileng, így az új adatokon elhasal.  
+  **Jele:** a tanító hiba **nagyon kicsi**, a validációs hiba viszont **óriási** hozzá képest:
+  $$J_{\text{train}}(\theta) \text{ alacsony}, \qquad J_{\text{cv}}(\theta) \gg J_{\text{train}}(\theta)$$
+
+- **Arany középút (*Just Right*):**  
+  A modell pont elég rugalmas ahhoz, hogy kövesse a valódi mintázatot, de nem követi a zajt. Mind $J_{\text{train}}(\theta)$, mind $J_{\text{cv}}(\theta)$ **alacsony**.
+
+**Hogyan hat erre a polinom fokszáma ($d$) és a regularizáció ($\lambda$)?**
+
+| Beállítás | Modell viselkedése | Eredmény |
+|---|---|---|
+| Kicsi $d$ (pl. egyenes) **vagy** túl nagy $\lambda$ (pl. $\lambda = 100$) | A súlyok le vannak szorítva $0$-hoz, túl merev modell | **High Bias (Underfitting)** |
+| Közepes $d$ **vagy** megfelelő $\lambda$ (pl. $\lambda = 1\text{–}3$) | Sima, jól általánosító görbe | **Ideális egyensúly** |
+| Nagy $d$ (pl. $p = 8$) **és** túl kicsi $\lambda$ (pl. $\lambda = 0$) | A görbe minden zajos pontra rátekeredik | **High Variance (Overfitting)** |
+
+*(Fontos: amikor a **validációs görbén** különböző $\lambda$ értékeket hasonlítunk össze, a modellt $\lambda$-val tanítjuk be, de a $J_{\text{train}}$ és $J_{\text{cv}}$ hibát mindig **$\lambda = 0$-val** számoljuk ki, hogy valódi, összehasonlítható illeszkedési hibát kapjunk!)*
+
+:::
+
+## Tanulási és validációs görbék
+
+::: {.callout-note title="Tanulási görbék (Learning Curves)"}
+
+A **tanulási görbe** azt mutatja meg, hogyan változik a tanító hiba ($J_{\text{train}}$) és a validációs hiba ($J_{\text{cv}}$), ha egyre több tanítópéldát ($m = 1, 2, 3, \dots$) adunk a modellnek:
+
+- **Ha a modellnek High Bias baja van (alulillesztés):**
+  - Kevés adatnál ($m = 1, 2$) még jól illeszkedik ($J_{\text{train}}$ kicsi, $J_{\text{cv}}$ nagy).
+  - Ahogy nő $m$, egy egyenes már nem tudja érinteni az összes pontot, így $J_{\text{train}}$ gyorsan megemelkedik.
+  - Sok adatnál a két görbe **közel kerül egymáshoz és magasan kisimul** ($J_{\text{train}} \approx J_{\text{cv}}$, mindkettő magas).
+  - **Következtetés:** **High Bias esetén a több tanítóadat ÖNMAGÁBAN NEM SEGÍT!** (Egy rossz egyenes 1000 ponton is csak egy rossz egyenes marad.)
+
+- **Ha a modellnek High Variance baja van (túlillesztés):**
+  - Kevés adatnál a bonyolult modell mindent bemagol, ezért $J_{\text{train}} \approx 0$, miközben $J_{\text{cv}}$ óriási.
+  - Ahogy nő $m$, már nehezebb minden pontot tökéletesen bemagolni, így $J_{\text{train}}$ lassan emelkedik, $J_{\text{cv}}$ pedig csökken — de **nagy rés marad a két görbe között** ($J_{\text{cv}} \gg J_{\text{train}}$).
+  - **Következtetés:** **High Variance esetén a több tanítóadat SEGÍT!** (Ha a görbék még közelednek egymáshoz, több adattal tovább csökken a validációs hiba.)
+
+:::
+
+::: {.callout-important title="Döntési táblázat"}
+
+| Mit változtatok? | Mit javít? | Miért? |
+|---|---|---|
+| **Több tanítóadat** gyűjtése | **High Variance** (Overfitting) | Több adatnál a modell nem tudja bemagolni a zajt, közeledik a két görbe. |
+| **Kevesebb jellemző** használata | **High Variance** (Overfitting) | Egyszerűbbé teszi a modellt, kevesebb paraméter tud túltanulni. |
+| **Több jellemző** felvétele | **High Bias** (Underfitting) | Több információt ad a túl buta modellnek. |
+| **Polinomiális jellemzők** ($x^2, x^3, \dots$) | **High Bias** (Underfitting) | Rugalmasabbá, görbíthetővé teszi a döntési határt / illesztést. |
+| **$\lambda$ csökkentése** (kisebb büntetés) | **High Bias** (Underfitting) | Engedi a súlyokat nőni, így a modell jobban rásimul az adatokra. |
+| **$\lambda$ növelése** (nagyobb büntetés) | **High Variance** (Overfitting) | Visszafogja a súlyokat, kisimítja a vad kilengéseket. |
+
+:::
+
+::: {.callout-tip title="Kód: Bias vs. Variance (ex5data1.mat)" collapse="true"}
+
+Az 5. órai feladatban (`ex5data1.mat`) a vízszintváltozásból ($x$) jósoljuk meg a gáton átfolyó víz mennyiségét ($y$). Végigvesszük a teljes diagnosztikai folyamatot:
+
+1. **Lineáris modell ($\lambda = 0$):** megnézzük, hogyan szenved **High Bias** hibában (a két görbe magasan összeér).
+2. **Polinomiális modell ($p = 8$, $\lambda = 0$):** megnézzük, hogyan okoz **High Variance** túlillesztést (a görbe vadul hullámzik, $J_{\text{train}} \approx 0$, $J_{\text{cv}}$ nagy).
+3. **Validációs görbe ($\lambda$ hangolása):** megkeressük az optimális $\lambda = 3$ értéket, amivel mindkét hiba lecsökken, és a görbe gyönyörűen illeszkedik!
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.optimize as optimize
+from scipy.io import loadmat
+
+# 1. Adatok betöltése (tanító: X, y | validációs: Xval, yval)
+data_ex5 = loadmat("Files/ex5data1.mat")
+X5 = data_ex5["X"]                 # (12, 1)
+y5 = data_ex5["y"].flatten()       # (12,)
+Xval5 = data_ex5["Xval"]           # (21, 1)
+yval5 = data_ex5["yval"].flatten() # (21,)
+m5 = X5.shape[0]
+
+
+# 2. Regularizált lineáris költség és gradiens (theta[0] bias NEM regularizált!)
+def linear_cost_function_reg(theta, X, y, lambda_):
+    m = X.shape[0]
+    theta = np.asarray(theta).reshape(-1)
+    h = X @ theta
+    residual = h - y
+
+    cost = (0.5 / m) * np.sum(residual ** 2) + (0.5 * lambda_ / m) * np.sum(theta[1:] ** 2)
+
+    grad = (1.0 / m) * (X.T @ residual)
+    reg_grad = (lambda_ / m) * theta
+    reg_grad[0] = 0.0
+    grad = grad + reg_grad
+    return cost, grad
+
+
+# 3. Modell betanítása CG optimalizálóval
+def train_linear_regression(X, y, lambda_):
+    initial_theta = np.zeros(X.shape[1])
+    res = optimize.minimize(
+        lambda t: linear_cost_function_reg(t, X, y, lambda_),
+        initial_theta,
+        method="CG",
+        jac=True,
+        options={"maxiter": 200, "disp": False},
+    )
+    return res.x
+
+
+# 4. Tanulási görbe: i = 1..m mintán tanítunk, de a hibát mindig lambda=0-val mérjük!
+def learning_curve(X, y, Xval, yval, lambda_):
+    m = X.shape[0]
+    err_train = np.zeros(m)
+    err_val = np.zeros(m)
+    for i in range(1, m + 1):
+        theta_i = train_linear_regression(X[:i, :], y[:i], lambda_)
+        err_train[i - 1], _ = linear_cost_function_reg(theta_i, X[:i, :], y[:i], 0.0)
+        err_val[i - 1], _ = linear_cost_function_reg(theta_i, Xval, yval, 0.0)
+    return err_train, err_val
+
+
+# 5. Polinomiális jellemzők (x^1..x^p) és normalizálás (tanító mu, sigma újrahasználásával)
+def poly_features(X, p=8):
+    X = np.asarray(X).reshape(-1)
+    X_poly = np.zeros((X.shape[0], p))
+    for j in range(p):
+        X_poly[:, j] = X ** (j + 1)
+    return X_poly
+
+
+def normalize_features(X, mu=None, sigma=None):
+    X = np.asarray(X, dtype=float)
+    if mu is None:
+        mu = np.mean(X, axis=0)
+    if sigma is None:
+        sigma = np.std(X, axis=0)
+    return (X - mu) / sigma, mu, sigma
+
+
+# 6. Validációs görbe: különböző lambda értékek tesztelése
+def validation_curve(X, y, Xval, yval, lambda_vec=None):
+    if lambda_vec is None:
+        lambda_vec = np.array([0, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1, 3, 10])
+    err_train = np.zeros(len(lambda_vec))
+    err_val = np.zeros(len(lambda_vec))
+    for i, lam in enumerate(lambda_vec):
+        theta_l = train_linear_regression(X, y, lam)
+        err_train[i], _ = linear_cost_function_reg(theta_l, X, y, 0.0)
+        err_val[i], _ = linear_cost_function_reg(theta_l, Xval, yval, 0.0)
+    return lambda_vec, err_train, err_val
+
+
+# --- FUTTATÁS ÉS 4 PANELES VIZUALIZÁCIÓ ---
+X5_b = np.c_[np.ones((m5, 1)), X5]
+Xval5_b = np.c_[np.ones((Xval5.shape[0], 1)), Xval5]
+
+# A) Lineáris regresszió (High Bias)
+theta_lin = train_linear_regression(X5_b, y5, lambda_=0.0)
+err_t_lin, err_v_lin = learning_curve(X5_b, y5, Xval5_b, yval5, lambda_=0.0)
+
+# B) Polinomiális regresszió (p=8)
+p = 8
+Xpoly, mu5, sigma5 = normalize_features(poly_features(X5[:, 0], p))
+Xpoly_b = np.c_[np.ones((m5, 1)), Xpoly]
+
+Xval_poly, _, _ = normalize_features(poly_features(Xval5[:, 0], p), mu=mu5, sigma=sigma5)
+Xval_poly_b = np.c_[np.ones((Xval5.shape[0], 1)), Xval_poly]
+
+theta_poly0 = train_linear_regression(Xpoly_b, y5, lambda_=0.0)
+err_t_p0, err_v_p0 = learning_curve(Xpoly_b, y5, Xval_poly_b, yval5, lambda_=0.0)
+lam_vec, err_t_val, err_v_val = validation_curve(Xpoly_b, y5, Xval_poly_b, yval5)
+best_lam = lam_vec[np.argmin(err_v_val)]
+theta_poly_best = train_linear_regression(Xpoly_b, y5, lambda_=best_lam)
+
+# Sűrű rács a görbék kirajzolásához
+x_grid = np.linspace(X5.min() - 15, X5.max() + 15, 200)
+xg_poly, _, _ = normalize_features(poly_features(x_grid, p), mu=mu5, sigma=sigma5)
+xg_poly_b = np.c_[np.ones((len(x_grid), 1)), xg_poly]
+
+fig, axes = plt.subplots(2, 2, figsize=(11.5, 8.0))
+
+# 1. panel: Lineáris illesztés (High Bias)
+axes[0, 0].plot(X5, y5, "rx", ms=7, label="Tanító adatok")
+axes[0, 0].plot(X5, X5_b @ theta_lin, "b--", lw=2, label=r"Lineáris ($\lambda=0$)")
+axes[0, 0].set_title("1. High Bias (Alulillesztés): az egyenes túl egyszerű")
+axes[0, 0].set_xlabel("Vízszint változás (x)"); axes[0, 0].set_ylabel("Kiáramló víz (y)")
+axes[0, 0].legend(); axes[0, 0].grid(True, ls=":", alpha=0.6)
+
+# 2. panel: Lineáris tanulási görbe
+m_axis = np.arange(1, m5 + 1)
+axes[0, 1].plot(m_axis, err_t_lin, lw=2, label="Train hiba")
+axes[0, 1].plot(m_axis, err_v_lin, lw=2, label="Validation hiba")
+axes[0, 1].set_title("2. Tanulási görbe (High Bias): mindkét hiba magasan kisimul")
+axes[0, 1].set_xlabel("Tanítópéldák száma (m)"); axes[0, 1].set_ylabel("Hiba")
+axes[0, 1].legend(); axes[0, 1].grid(True, ls=":", alpha=0.6)
+
+# 3. panel: Polinomiális illesztés (lambda=0 vs optimális lambda)
+axes[1, 0].plot(X5, y5, "rx", ms=7, label="Tanító adatok")
+axes[1, 0].plot(x_grid, xg_poly_b @ theta_poly0, "r--", lw=1.6, label=r"$p=8, \lambda=0$ (Overfitting)")
+axes[1, 0].plot(x_grid, xg_poly_b @ theta_poly_best, "g-", lw=2.2, label=f"$p=8, \\lambda={best_lam:g}$ (Optimális)")
+axes[1, 0].set_ylim(-60, 100)
+axes[1, 0].set_title("3. High Variance vs. Regularizált megoldás")
+axes[1, 0].set_xlabel("Vízszint változás (x)"); axes[1, 0].set_ylabel("Kiáramló víz (y)")
+axes[1, 0].legend(); axes[1, 0].grid(True, ls=":", alpha=0.6)
+
+# 4. panel: Validációs görbe (optimális lambda kiválasztása)
+axes[1, 1].plot(lam_vec, err_t_val, "o-", lw=2, label="Train hiba")
+axes[1, 1].plot(lam_vec, err_v_val, "o-", lw=2, label="Cross-Validation hiba")
+axes[1, 1].axvline(best_lam, color="green", ls="--", label=f"Legjobb $\\lambda = {best_lam:g}$")
+axes[1, 1].set_xscale("symlog", linthresh=1e-3)
+axes[1, 1].set_title(r"4. Validációs görbe ($\lambda$ kiválasztása)")
+axes[1, 1].set_xlabel(r"$\lambda$"); axes[1, 1].set_ylabel("Hiba")
+axes[1, 1].legend(); axes[1, 1].grid(True, ls=":", alpha=0.6)
+
+plt.tight_layout()
+plt.show()
+print(f"Optimális lambda a validációs görbéről: {best_lam} (CV hiba: {err_v_val.min():.3f})")
+```
+
+:::
+
+# Support Vector Machine (SVM)
+
+## Maximális margó és támaszvektorok
+
+::: {.callout-note title="A legszélesebb út"}
+
+Képzeljük el, hogy egy udvaron kék (`+1`) és narancs (`-1`) labdák gurulnak a földön, és egyetlen egyenes vonallal akarjuk szétválasztani a két csapatot. Ha a két csapat jól elkülönül, akkor **végtelen sok** olyan egyenes létezik, ami hibátlanul szétválasztja a meglévő labdákat!
+
+De melyiket válasszuk?
+
+- Ha egy olyan egyenest húzunk, ami **épphogy csak súrolja** az egyik kék labdát, akkor elég egy pici zaj (vagy egy új kék labda, ami picit arrébb esik), és máris a rossz oldalra kerül!
+- **Az SVM válasza zseniálisan egyszerű:** válasszuk azt az egyenest, amelyik **a lehető legtávolabb van mindkét csapattól** — vagyis építsük meg a **lehető legszélesebb „autópályát” (margót)** a két osztály között!
+
+**Mi az a támaszvektor (*Support Vector*)?**  
+Az autópálya két szélét (a szaggatott vonalakat) pontosan az út szélén álló néhány legközelebbi pont tartja meg — ezek a **támaszvektorok**. A többi, távolabb lévő pontot akár el is mozdíthatjuk: amíg nem lépnek be az útra, a döntési határ egy millimétert sem változik!
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.svm import SVC
+
+# Szemléltető kétosztályos adathalmaz
+np.random.seed(7)
+X_pos = np.random.randn(8, 2) * 0.7 + np.array([2.5, 2.5])
+X_neg = np.random.randn(8, 2) * 0.7 + np.array([-1.5, -1.5])
+X_demo = np.vstack([X_pos, X_neg])
+y_demo = np.array([1]*8 + [-1]*8)
+
+clf_demo = SVC(kernel="linear", C=1000)
+clf_demo.fit(X_demo, y_demo)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
+
+# Bal panel: Sok jó egyenes, de némelyik veszélyesen közel van
+ax1.scatter(X_pos[:, 0], X_pos[:, 1], color="#1f77b4", s=65, label="Kék osztály (+1)")
+ax1.scatter(X_neg[:, 0], X_neg[:, 1], color="#ff7f0e", s=65, label="Narancs osztály (-1)")
+x_vals = np.linspace(-3.5, 4.5, 100)
+ax1.plot(x_vals, -0.9 * x_vals + 1.9, "r--", lw=1.6, label="Súroló egyenes (veszélyes)")
+ax1.plot(x_vals, -1.3 * x_vals + 0.1, "g:", lw=1.8, label="Másik lehetséges egyenes")
+ax1.set_xlim(-3.5, 4.5); ax1.set_ylim(-3.5, 4.5)
+ax1.set_title("1. Sok egyenes hibátlan – de melyik a legbiztonságosabb?")
+ax1.legend(loc="lower left", fontsize=8.5); ax1.grid(True, ls=":", alpha=0.5)
+
+# Jobb panel: SVM maximális margó és támaszvektorok
+ax2.scatter(X_pos[:, 0], X_pos[:, 1], color="#1f77b4", s=65, label="Kék (+1)")
+ax2.scatter(X_neg[:, 0], X_neg[:, 1], color="#ff7f0e", s=65, label="Narancs (-1)")
+
+xx, yy = np.meshgrid(np.linspace(-3.5, 4.5, 200), np.linspace(-3.5, 4.5, 200))
+Z = clf_demo.decision_function(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
+
+# Döntési határ (0) és az út két széle (-1, +1)
+ax2.contour(xx, yy, Z, levels=[-1, 0, 1], colors=["#555555", "#000000", "#555555"],
+            linestyles=["--", "-", "--"], linewidths=[1.5, 2.5, 1.5])
+ax2.contourf(xx, yy, Z, levels=[-1, 1], colors=["#e3f2fd"], alpha=0.45)
+
+# Támaszvektorok bekarikázása
+sv = clf_demo.support_vectors_
+ax2.scatter(sv[:, 0], sv[:, 1], s=210, facecolors="none", edgecolors="#d62728", linewidths=2,
+            label=f"Támaszvektorok ({len(sv)} db)", zorder=5)
+
+ax2.set_xlim(-3.5, 4.5); ax2.set_ylim(-3.5, 4.5)
+ax2.set_title("2. SVM: A legszélesebb út (margó) + támaszvektorok")
+ax2.legend(loc="lower left", fontsize=8.5); ax2.grid(True, ls=":", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
+
+:::
+
+## Hinge Loss és a C paraméter
+
+::: {.callout-note title="Célfüggvény és Lágy margó"}
+
+**Jelölések:**
+
+- $x$: a pont jellemzővektora.
+- $y \in \{0, 1\}$ (vagy $\{-1, +1\}$): a pont valós osztálycímkéje ($1$ = pozitív, $0$ = negatív).
+- $w$ és $b$: a döntési határ súlyvektora és a bias eltolás (ugyanaz, mint a $\theta_{1..n}$ és $\theta_0$).
+- $z = w^T x + b$: megmondja, melyik oldalon és milyen messze van a pont a választóvonaltól ($z = 0$ maga a vonal, $z > 0$ pozitív oldal, $z < 0$ negatív oldal).
+
+**Hinge Loss ($\text{cost}_1$, $\text{cost}_0$):**  
+A logisztikus regresszió sima $\log$-görbéje helyett az SVM szögletes, biztonsági sávot követelő büntetést használ:
+
+- Ha $y = 1$: $\text{cost}_1(z) = \max(0, 1 - z)$ $\rightarrow$ csak akkor $0$ a hiba, ha **$z \ge 1$** (nem elég a $z \ge 0$).
+- Ha $y = 0$: $\text{cost}_0(z) = \max(0, 1 + z)$ $\rightarrow$ csak akkor $0$ a hiba, ha **$z \le -1$**.
+
+**Az SVM célfüggvénye:**
+
+$$\min_{w, b} \; C \sum_{i=1}^{m} \Big[ y^{(i)} \text{cost}_1(z^{(i)}) + (1 - y^{(i)}) \text{cost}_0(z^{(i)}) \Big] + \frac{1}{2} \|w\|^2$$
+
+- **Bal oldal:** a hibák összege. Az $y^{(i)}$ és $(1 - y^{(i)})$ miatt minden pontra csak a saját osztályának büntetése aktiválódik.
+- **Jobb oldal ($\frac{1}{2}\|w\|^2$):** a két szaggatott sáv ($w^T x + b = \pm 1$) távolsága (a margó) pontosan $\frac{2}{\|w\|}$. Tehát $\|w\|$ csökkentése **növeli a margó szélességét**.
+
+**A $C$ paraméter (Lágy margó / *Soft Margin*, $C = \frac{1}{\lambda}$):**
+
+- **Nagy $C$** (pl. $100$): minden pontot jól akar elválasztani $\rightarrow$ keskeny margó, érzékeny a kilógó pontokra (**Overfitting / High Variance**).
+- **Kis $C$** (pl. $0.05$): elnézi a kilógó pontokat a széles, stabil margóért (**Underfitting / High Bias**, ha túl kicsi).
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.svm import SVC
+
+fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.2, 3.8))
+
+# 1. panel: Log-loss vs Hinge loss (y = 1 eset)
+z = np.linspace(-2.5, 3.0, 200)
+log_loss = -np.log(1 / (1 + np.exp(-z)))
+hinge_loss = np.maximum(0, 1 - z)
+
+ax1.plot(z, log_loss, "--", color="#1f77b4", lw=2, label=r"Log-loss ($y=1$)")
+ax1.plot(z, hinge_loss, "-", color="#d62728", lw=2.5, label=r"SVM Hinge Loss: $\max(0, 1-z)$")
+ax1.axvline(1.0, color="gray", ls=":", lw=1.2)
+ax1.set_title("Hinge Loss: $z \\geq 1$-nél már 0 a hiba!")
+ax1.set_xlabel("$z = w^T x + b$"); ax1.set_ylabel("Költség")
+ax1.legend(fontsize=8); ax1.grid(True, ls=":", alpha=0.5)
+
+# 2-3. panel: Kis C vs Nagy C egy kilógó ponttal (outlier)
+np.random.seed(42)
+Xp = np.random.randn(10, 2) * 0.6 + np.array([2.2, 2.2])
+Xn = np.random.randn(10, 2) * 0.6 + np.array([-1.5, -1.5])
+# Hozzáadunk egy kilógó kék pontot a narancs térfél közelébe
+Xp_out = np.vstack([Xp, [0.1, 0.2]])
+X_soft = np.vstack([Xp_out, Xn])
+y_soft = np.array([1]*11 + [-1]*10)
+
+for ax, C_val, title_str in [(ax2, 0.05, "Kis C = 0.05 (széles út, tűri a kilógót)"),
+                             (ax3, 100.0, "Nagy C = 100 (keskeny út, elrántva!)")]:
+    clf_c = SVC(kernel="linear", C=C_val).fit(X_soft, y_soft)
+    ax.scatter(Xp_out[:, 0], Xp_out[:, 1], color="#1f77b4", s=50)
+    ax.scatter([0.1], [0.2], color="#1f77b4", edgecolor="red", lw=2, s=110, label="Kilógó pont", zorder=6)
+    ax.scatter(Xn[:, 0], Xn[:, 1], color="#ff7f0e", s=50)
+    xx, yy = np.meshgrid(np.linspace(-3.2, 4.0, 150), np.linspace(-3.2, 4.0, 150))
+    Z = clf_c.decision_function(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
+    ax.contour(xx, yy, Z, levels=[-1, 0, 1], colors=["gray", "black", "gray"], linestyles=["--", "-", "--"])
+    ax.set_title(title_str, fontsize=9.5)
+    ax.set_xlim(-3.2, 4.0); ax.set_ylim(-3.2, 4.0)
+    ax.legend(loc="lower left", fontsize=8); ax.grid(True, ls=":", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
+
+:::
+
+## Kernel trükk és Landmarkok
+
+::: {.callout-note title="Dimenzióemelés és Kernel trükk"}
+
+Mi van akkor, ha a kék és narancs pontokat **egyetlen egyenessel sem lehet** elválasztani? (Például egy számegyenesen a narancs pontok középen vannak $[-1, 1]$ között, a kékek pedig mindkét szélen!)
+
+1. **Ötlet – Dimenzióemelés ($\varphi(x)$):**  
+   Ha egy 1D-s ponthoz hozzáveszünk egy új tulajdonságot, mondjuk $x^2$-et: $\varphi(x) = (x, x^2)$, akkor a széleken lévő kék pontok (nagy $x^2$) **felemelkednek a levegőbe**, a középső narancsok pedig lent maradnak — így a 2D-s térben már **egyetlen vízszintes egyenessel** szétvághatók!
+2. **A Kernel trükk – Számolás $\varphi(x)$ nélkül!**  
+   Az SVM megoldásában az adatok **csak skaláris szorzatban** ($\langle x_i, x \rangle$) jelennek meg:
+   $$f(x) = \sum_{i=1}^{m} \alpha_i y_i K(x_i, x) + b$$
+   Egy **kernel** $K(x, z)$ úgy számolja ki a magasabb dimenziós szorzatot, hogy **közben sosem kell létrehoznunk a sokdimenziós $\varphi(x)$ vektort**!  
+   *Példa:* ha $x = (1, 2)$ és $z = (3, 1)$, akkor $\varphi(x) = (x_1^2, \sqrt{2} x_1 x_2, x_2^2)$ esetén $\varphi(x) \cdot \varphi(z) = 9 + 12 + 4 = \mathbf{25}$. A polinomiális kernellel viszont egyetlen lépés: $K(x, z) = (x \cdot z)^2 = (1\cdot 3 + 2\cdot 1)^2 = 5^2 = \mathbf{25}$!
+
+:::
+
+::: {.callout-note title="Gauss (RBF) kernel és γ"}
+
+A legnépszerűbb nemlineáris kernel a **Gauss-féle RBF (*Radial Basis Function*) kernel**, ami úgy működik, mintha **„jelzőoszlopokat” (*landmarkokat*)** állítanánk fel a térben, és megmérnénk, egy $x$ pont mennyire hasonlít egy $l$ landmarkhoz:
+
+$$K(x, l) = \exp\left(-\frac{\|x - l\|^2}{2\sigma^2}\right) = \exp\left(-\gamma \|x - l\|^2\right), \qquad \text{ahol } \gamma = \frac{1}{2\sigma^2}$$
+
+- Ha $x$ **közel** van $l$-hez ($\|x - l\| \approx 0$) $\implies K(x, l) \approx \mathbf{1}$.
+- Ha $x$ **messze** van $l$-től $\implies K(x, l) \approx \mathbf{0}$.
+
+**De hová tegyük a landmarkokat?**  
+Nem kell találgatnunk! **Legyen minden egyes tanítópont ($x^{(1)}, \dots, x^{(m)}$) egy-egy landmark!** Ekkor az SVM kap egy $m \times m$-es hasonlósági táblázatot (kernelmátrix), és az optimalizáló automatikusan kikapcsolja a feleslegeseket ($\alpha_i = 0$), csak a határ melletti **támaszvektorokat** ($\alpha_i > 0$) hagyja meg!
+
+**Hogyan hangoljuk a $\sigma$-t (vagy a `scikit-learn`-ben a $\gamma = \frac{1}{2\sigma^2}$-t)?**
+
+- **Kis $\sigma$ / Nagy $\gamma$** (szűk Gauss-harang): minden landmark csak a közvetlen szomszédját „látja” $\implies$ pontokra szabott kis szigetek, **High Variance / Overfitting**.
+- **Nagy $\sigma$ / Kis $\gamma$** (széles Gauss-harang): mindenki mindent lát $\implies$ túl sima, lapos határ, **High Bias / Underfitting**.
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.svm import SVC
+
+fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.8))
+
+# 1. panel: Dimenzióemelés 1D -> 2D (x -> x^2)
+x_1d = np.linspace(-3.5, 3.5, 17)
+y_1d = np.where(np.abs(x_1d) < 1.8, 0, 1)
+axes[0].scatter(x_1d[y_1d==1], x_1d[y_1d==1]**2, color="#1f77b4", s=60, label="Szélek (+1)")
+axes[0].scatter(x_1d[y_1d==0], x_1d[y_1d==0]**2, color="#ff7f0e", s=60, label="Közép (-1)")
+axes[0].axhline(3.5, color="black", ls="--", lw=2, label=r"Lineáris vágás: $x^2 = 3.5$")
+axes[0].set_title(r"Dimenzióemelés: $\varphi(x) = (x, x^2)$")
+axes[0].set_xlabel("$x$"); axes[0].set_ylabel("$x^2$")
+axes[0].legend(fontsize=8); axes[0].grid(True, ls=":", alpha=0.5)
+
+# 2-3. panel: Gamma hatása a holdacskákon (make_moons)
+X_m, y_m = make_moons(n_samples=70, noise=0.15, random_state=42)
+xx, yy = np.meshgrid(np.linspace(-1.5, 2.5, 160), np.linspace(-1.0, 1.5, 160))
+
+for ax, gam, t_str in [(axes[1], 0.1, r"Kis $\gamma = 0.1$ (nagy $\sigma$: Underfitting)"),
+                       (axes[2], 15.0, r"Nagy $\gamma = 15$ (kis $\sigma$: Overfitting)")]:
+    clf_g = SVC(kernel="rbf", C=1.0, gamma=gam).fit(X_m, y_m)
+    Z = clf_g.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
+    ax.contourf(xx, yy, Z, alpha=0.25, cmap="coolwarm")
+    ax.contour(xx, yy, Z, levels=[0.5], colors="black", linewidths=1.8)
+    ax.scatter(X_m[y_m==1, 0], X_m[y_m==1, 1], color="#1f77b4", s=35)
+    ax.scatter(X_m[y_m==0, 0], X_m[y_m==0, 1], color="#ff7f0e", s=35)
+    ax.set_title(t_str, fontsize=9.5)
+    ax.grid(True, ls=":", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
+
+:::
+
+## Gyakorlati szabályok és órai kód
+
+::: {.callout-important title="Modellválasztás és skálázás"}
+
+1. **RBF (Gauss) kernel előtt KÖTELEZŐ a jellemzők skálázása (`StandardScaler`)!**  
+   Mivel a kernel távolságot mér ($\|x - l\|^2$), ha az egyik jellemző $1000\text{–}3000$, a másik meg $1\text{–}5$ között van, a nagy számú teljesen elnyomná a kicsit.
+2. **Mikor használjunk Logisztikus regressziót vs. Lineáris SVM-et vs. RBF SVM-et?**:
+   - **Ha $n$ nagy (sok jellemző) és $m$ kicsi/közepes** (pl. $n = 10\,000$ szó, $m = 1000$ e-mail): használj **Logisztikus regressziót** vagy **Lineáris SVM-et** (`kernel="linear"`), mert ennyi adatnál egy bonyolult görbe túlilleszkedne.
+   - **Ha $n$ kicsi és $m$ közepes** (pl. $n = 2\text{–}100$, $m = 50\text{–}10\,000$): használj **RBF (Gauss) SVM-et**!
+   - **Ha $n$ kicsi és $m$ nagyon nagy** (pl. $m > 50\,000$): az RBF kernel lassú lenne ($m \times m$ mátrix), ezért inkább vegyél fel új jellemzőket és használj **Logisztikus regressziót** vagy **Lineáris SVM-et**.
+
+:::
+
+::: {.callout-tip title="Kód: SVM és Spam-szűrő (ex6)" collapse="true"}
+
+A 6. notebook (`6_support_vector_machine_empty.ipynb`) négy lépésben mutatja be az SVM használatát:
+
+1. **Lineáris SVM (`ex6data1.mat`):** egyetlen kilógó pontnál látjuk $C = 1$ (széles margó) és $C = 100$ (szigorú illesztés) különbségét.
+2. **Saját Gauss-kernel (`gaussian_kernel`) és `ex6data2.mat`:** mind 1D vektorpárra (skalár), mind 2D mátrixpárra (`(m1, m2)` kernelmátrix az `SVC` számára) működik.
+3. **Keresztvalidációs paraméterkeresés (`ex6data3.mat`):** `dataset_3_params` végigpróbálja a `C` és `sigma` kombinációkat, és megtalálja az optimális $(C=1, \sigma=0.1)$ párt.
+4. **Spam-szűrő (`ex6spamtrain.mat`, `ex6spamtest.mat`):** 1899 szóból álló szótár alapján `StandardScaler` + `SVC(C=0.1, kernel='linear')` betanítása és a top spam-szavak kiírása.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.io
+from sklearn.svm import SVC
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+# 1. Saját Gauss (RBF) kernel: működik 1D vektorra (skalár) és 2D mátrixra (Gram-mátrix) is!
+def gaussian_kernel(x1, x2, sigma):
+    x1 = np.asarray(x1, dtype=float)
+    x2 = np.asarray(x2, dtype=float)
+    if x1.ndim == 1 and x2.ndim == 1:
+        diff = x1 - x2
+        return float(np.exp(-np.dot(diff, diff) / (2.0 * sigma ** 2)))
+    x1, x2 = np.atleast_2d(x1), np.atleast_2d(x2)
+    sq_dists = np.sum(x1 ** 2, axis=1, keepdims=True) + np.sum(x2 ** 2, axis=1) - 2.0 * (x1 @ x2.T)
+    return np.exp(-np.maximum(sq_dists, 0.0) / (2.0 * sigma ** 2))
+
+print("Gauss-kernel teszt (elvárt ~0.324652):", round(gaussian_kernel([1, 2, 1], [0, 4, -1], sigma=2), 6))
+
+# 2. Legjobb (C, sigma) kiválasztása validációs halmazon (ex6data3.mat)
+d3 = scipy.io.loadmat("Files/ex6data3.mat")
+X3, y3, X3val, y3val = d3["X"], d3["y"].ravel(), d3["Xval"], d3["yval"].ravel()
+
+vals = [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]
+best_C, best_sigma, best_acc = None, None, -1.0
+for C in vals:
+    for sig in vals:
+        clf_cv = SVC(C=C, kernel=lambda a, b, s=sig: gaussian_kernel(a, b, s)).fit(X3, y3)
+        acc = np.mean(clf_cv.predict(X3val) == y3val)
+        if acc > best_acc:
+            best_C, best_sigma, best_acc = C, sig, acc
+
+print(f"Legjobb paraméterek (ex6data3): C={best_C}, sigma={best_sigma}, Val pontosság={best_acc*100:.1f}%")
+
+# Ábrázolás: ex6data1 (Lineáris SVM) és ex6data3 (RBF SVM) döntési határ
+d1 = scipy.io.loadmat("Files/ex6data1.mat")
+X1, y1 = d1["X"], d1["y"].ravel()
+clf_d1 = SVC(C=1.0, kernel="linear").fit(X1, y1)
+clf_d3 = SVC(C=best_C, kernel=lambda a, b: gaussian_kernel(a, b, best_sigma)).fit(X3, y3)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+for ax, X_p, y_p, model, title in [
+    (ax1, X1, y1, clf_d1, "Dataset 1: Lineáris SVM (C=1.0)"),
+    (ax2, X3, y3, clf_d3, f"Dataset 3: RBF SVM (C={best_C}, sigma={best_sigma})")
+]:
+    u = np.linspace(X_p[:, 0].min(), X_p[:, 0].max(), 100)
+    v = np.linspace(X_p[:, 1].min(), X_p[:, 1].max(), 100)
+    U, V = np.meshgrid(u, v)
+    Z = model.predict(np.c_[U.ravel(), V.ravel()]).reshape(U.shape)
+    ax.contour(U, V, Z, levels=[0.5], colors="blue", linewidths=2)
+    ax.plot(X_p[y_p==1, 0], X_p[y_p==1, 1], "k+", ms=7, label="Pozitív (1)")
+    ax.plot(X_p[y_p==0, 0], X_p[y_p==0, 1], "yo", ms=6, label="Negatív (0)")
+    ax.set_title(title); ax.legend(); ax.grid(True, ls=":", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+
+# 3. Spam-szűrő tanítása (StandardScaler + Lineáris SVM)
+sp_tr = scipy.io.loadmat("Files/ex6spamtrain.mat")
+sp_te = scipy.io.loadmat("Files/ex6spamtest.mat")
+clf_spam = make_pipeline(StandardScaler(), SVC(C=0.1, kernel="linear", max_iter=10000))
+clf_spam.fit(sp_tr["X"], sp_tr["y"].ravel())
+
+print(f"Spam tanító pontosság: {clf_spam.score(sp_tr['X'], sp_tr['y'].ravel())*100:.2f}%")
+print(f"Spam teszt pontosság:  {clf_spam.score(sp_te['Xtest'], sp_te['ytest'].ravel())*100:.2f}%")
+```
+
 :::
 
 ```{=html}

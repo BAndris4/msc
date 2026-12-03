@@ -184,11 +184,14 @@ main.content li {
 | Kétosztályos (`0` / `1`) döntés, valószínűség, döntési határ | **2. Logisztikus regresszió** | `sigmoid`, `costFunction`, `minimize(..., jac=True)`, `predict` |
 | Görbe döntési határ, túlillesztés csökkentése ($\lambda$) | **2.4–2.5 Regularizáció** | `mapFeature`, `costFunctionReg`, `plotDecisionBoundary` |
 | Több osztály ($K \ge 3$, pl. `0..9` vagy `1..10`) tanítása | **3. One-vs-All** | `lr_cost_function`, `one_vs_all` (`fmin_cg`), `predict_one_vs_all` |
+| Előre betanított neurális háló kiértékelése (`Theta1`, `Theta2`) | **4. Neurális háló** | `predict_nn` (`a1 -> z2 -> a2 -> z3 -> a3`) |
+| High Bias vs. High Variance, tanulási & validációs görbe ($\lambda$) | **5. Bias vs. Variance** | `poly_features`, `learning_curve`, `validation_curve` (az 1-es `linearCost`/`trainLinear`-rel) |
+| Maximális margó, Gauss-kernel, `C`/`sigma` keresés (`SVC`) | **6. Support Vector Machine** | `gaussian_kernel`, `SVC(C=..., kernel=...)`, `StandardScaler` |
 
 ## 0.1 Kritikus buktatók (3 alapszabály)
 
 - **Célváltozót (`y`) SOHA nem normalizálunk**, csak a bemeneti `X` mátrixot (`mu`, `sigma`)! Ha `y`-t is skáláznánk, a predikció szórás-egységben jönne ki az eredeti mértékegység helyett.
-- **Bias (`1`-es) oszlop kötelező tanításkor ÉS új minta predikciójakor is:** ha a modell normalizált adatokon tanult, az új mintát előbb a tanító `mu`-val és `sigma`-val kell skálázni, és csak utána kerül elé az `1.0` bias.
+- **Bias (`1`-es) oszlop kötelező tanításkor ÉS új minta predikciójakor is:** mindig biassal számolunk ($x_0 = 1$), különben a modell az origóhoz lenne kötve. Ha a modell normalizált adatokon tanult, az új mintát előbb a tanító `mu`-val és `sigma`-val kell skálázni, és csak utána kerül elé az `1.0` bias.
   ```python
   X_b = np.c_[np.ones((m, 1)), X]             # Tanításkor: (m, n+1)
   x_new_norm = (x_new - mu) / sigma           # Előbb skálázás tanító mu, sigma-val!
@@ -196,30 +199,35 @@ main.content li {
   ```
 - **Kezdő `theta` mérete:** mindig `X_b.shape[1]` (azaz `n + 1`, **nem** `n`!).
 
-## 0.2 Alap építőelemek (minden feladathoz)
+## 0.2 Alap építőelemek (bármilyen adatra)
 
-**Mire jó / Miért kell?** A ZH-n a bemeneti adatok szöveges (`.txt`/`.csv`) vagy MATLAB (`.mat`) fájlban érkeznek. Először szét kell választani a bemeneti jellemzőket (`X`) és a célértéket (`y`), majd hozzáfűzni az `1`-es bias oszlopot ($\theta_0$ konstans eltolás miatt), és létrehozni a megfelelő méretű kezdő súlyvektort.
+**Mire jó / Miért kell?** A ZH-n az adatok szöveges (`.txt`/`.csv`) vagy MATLAB (`.mat`) fájlban érkeznek. Általános betöltés után szétválasztjuk a bemeneteket (`X`) és a célértéket (`y`), majd hozzáfűzzük az `1`-es bias oszlopot ($\theta_0$ eltolás miatt), és létrehozzuk a megfelelő méretű kezdő súlyvektort.
 
 ```python
-import numpy as np                               # Mátrix- és vektorműveletek
-import matplotlib.pyplot as plt                  # Grafikonok, pontdiagramok rajzolása
-import scipy.io                                  # MATLAB (.mat) fájlok beolvasása
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.io
 
-# 1) Szöveges / CSV fájl betöltése (utolsó oszlop a célváltozó y)
-data = np.loadtxt("fajl.txt", delimiter=",")     # Szövegfájl beolvasása mátrixba (szóköznél: delimiter=None)
-X = data[:, :-1]                                 # Összes sor, utolsó előtti oszlopig -> jellemzőmátrix (m, n)
-y = data[:, -1]                                  # Összes sor, utolsó oszlop -> célvektor (m,)
-m = y.size                                       # Minták (sorok) száma
+# --- 1. Szöveges / CSV fájl betöltése (utolsó oszlop a célváltozó y) ---
+#   delimiter=","   -> vesszővel tagolt CSV/TXT fájlhoz
+#   delimiter=None  -> szóközzel vagy tabulátorral tagolt fájlhoz
+data = np.loadtxt("fajl.txt", delimiter=",")
+X = data[:, :-1]     # Összes jellemző oszlop (biztosan 2D: m x n)
+y = data[:, -1]      # Utolsó oszlop: célérték (1D: m,)
+m = y.size           # Tanítópéldák száma
 
-# 2) MATLAB (.mat) fájl betöltése (pl. One-vs-All feladatoknál)
-# data = scipy.io.loadmat("fajl.mat")            # Szótárként (dict) tölti be a .mat változóit
-# X = data["X"]                                  # Bemeneti jellemzőmátrix kiolvasása (m, n)
-# y = data["y"].ravel()                          # Célvektor kiolvasása; .ravel(): (m, 1) -> 1D (m,)
+# --- 2. MATLAB (.mat) fájl betöltése (pl. One-vs-All feladatoknál) ---
+# data = scipy.io.loadmat("fajl.mat")
+# X = data["X"]
+# y = data["y"].ravel()   # (m, 1) mátrix -> 1D (m,) vektorrá lapítva
 
-# 3) Bias (1-es) oszlop hozzáfűzése + kezdő theta + pontosság
-X_b = np.c_[np.ones((m, 1)), X]                  # m×1-es 1-es oszlop hozzáfűzése X elé -> (m, n+1)
-theta_init = np.zeros(X_b.shape[1])              # Kezdő súlyvektor: n+1 db nulla (bias + n jellemző)
-acc = np.mean(y_pred == y) * 100                 # Helyes predikciók (True=1, False=0) átlaga × 100 (%)
+# --- 3. Bias (1-es) oszlop hozzáfűzése és kezdő theta ---
+# Mindig biassal számolunk (x0 = 1), ezért lesz X_b alakja (m, n + 1)
+X_b = np.c_[np.ones((m, 1)), X]
+theta_init = np.zeros(X_b.shape[1])
+
+# --- 4. Osztályozási pontosság (%) kiszámítása ---
+acc = np.mean(y_pred == y) * 100
 ```
 
 ## 0.3 Hiperparaméterek megválasztása (ZH-szabályok)
@@ -238,29 +246,31 @@ acc = np.mean(y_pred == y) * 100                 # Helyes predikciók (True=1, F
 
 **Képletek egyben:**
 
-- **Hipotézis:** $h_\theta(x) = X\theta$
+- **Hipotézis (mindig biassal, $x_0 = 1$):** $h_\theta(x) = X_b\theta = \theta_0 + \theta_1 x_1 + \dots + \theta_n x_n$
 - **Költségfüggvény (MSE fele):** $J(\theta) = \frac{1}{2m} \sum_{i=1}^{m} (h_\theta(x^{(i)}) - y^{(i)})^2$
-- **Gradiens ereszkedés:** $\theta := \theta - \frac{\alpha}{m} X^T (X\theta - y)$
+- **Gradiens ereszkedés:** $\theta := \theta - \frac{\alpha}{m} X_b^T (X_b\theta - y)$
 - **Standardizálás:** $x_{\text{norm}} = \frac{x - \mu}{\sigma}$
-- **Normál egyenlet (zárt képlet):** $\theta = (X^T X)^{-1} X^T y$
+- **Normál egyenlet (zárt képlet):** $\theta = (X_b^T X_b)^{+} X_b^T y$
 
 ## 1.1 Egységmátrix és adatábrázolás (`plotData`)
 
 **Mire jó / Miért kell?** Az `np.eye(n)` gyakori bemelegítő feladat; a `plotData` pedig 1 változós adatoknál segít ránézésre ellenőrizni, hogy valóban lineáris-e a kapcsolat az adatpontok között.
 
 ```python
-A = np.eye(n)                                    # n×n-es egységmátrix létrehozása (főátlóban 1, máshol 0)
+# n x n-es egységmátrix (főátlóban 1, máshol 0)
+A = np.eye(n)
 
-def plotData(x, y):                              # x: 1D bemenet (m,), y: 1D célérték (m,)
-    plt.figure()                                 # Új ábra ablak nyitása
-    plt.plot(x, y, "rx", markersize=8)           # Pontok rajzolása: "rx" = piros X, markersize = jelölő mérete
-    plt.xlabel("x")                              # Vízszintes tengely felirata
-    plt.ylabel("y")                              # Függőleges tengely felirata
-    plt.grid(True, linestyle=":", alpha=0.6)     # Szaggatott (":") rács, 60%-os átlátszatlansággal
+def plotData(x, y):
+    """1 változós adatpontok kirajzolása piros keresztekkel."""
+    plt.figure()
+    plt.plot(x, y, "rx", markersize=8)
+    plt.xlabel("x")
+    plt.ylabel("y")
+    plt.grid(True, linestyle=":", alpha=0.6)
 
-# Hívás (1 jellemző esetén):
-plotData(X[:, 0], y)                             # X első oszlopának és y-nak az ábrázolása
-plt.show()                                       # Ábra megjelenítése
+# --- Hívás (1 jellemző esetén) ---
+plotData(X[:, 0], y)
+plt.show()
 ```
 
 ## 1.2 Költségfüggvény (`computeCost`)
@@ -268,78 +278,122 @@ plt.show()                                       # Ábra megjelenítése
 **Mire jó / Miért kell?** Megméri, mekkora a modell hibája egy adott `theta` súlyvektorral. Ez az érték kell a tanulás ellenőrzéséhez (minden iterációban csökkennie kell!).
 
 ```python
-def computeCost(X_b, y, theta):                  # X_b: (m, n+1) bias-szal, y: (m,), theta: (n+1,)
-    m = y.size                                   # Minták száma
-    predictions = X_b @ theta                    # Összes minta lineáris becslése egyszerre: (m,)
-    J = (1.0 / (2.0 * m)) * np.sum((predictions - y) ** 2)  # Négyzetes hibák összegének 1/(2m)-ed része
-    return J                                     # Skaláris költségérték visszaadása
+def computeCost(X_b, y, theta):
+    """
+    Négyzetes hibaköltség (MSE/2) kiszámítása vektorizáltan.
+      X_b   : bias-szal bővített bemeneti mátrix, alak: (m, n+1)
+      y     : célvektor, alak: (m,)
+      theta : súlyvektor, alak: (n+1,)
+    """
+    m = y.size
+    predictions = X_b @ theta
+    J = (1.0 / (2.0 * m)) * np.sum((predictions - y) ** 2)
+    return J
 
-# Hívás (kezdeti költség ellenőrzése nullvektorral):
-J0 = computeCost(X_b, y, np.zeros(X_b.shape[1])) # Költség kiszámítása theta = [0, 0, ...] esetén
-print("Kezdeti költség:", J0)                    # Eredmény kiírása
+# --- Hívás (kezdeti költség ellenőrzése nullvektorral) ---
+J0 = computeCost(X_b, y, np.zeros(X_b.shape[1]))
+print("Kezdeti költség:", J0)
 ```
 
-## 1.3 Gradiens ereszkedés (`gradientDescent`) és illesztés ellenőrzése
+## 1.3 Gradiens ereszkedés (`gradientDescent`) és konvergencia-ellenőrzés
 
-**Mire jó / Miért kell?** Iteratívan keresi meg azt a `theta_gd` vektort, ahol a költségfüggvény minimális. 1 és több változóra is pontosan ugyanaz a vektorizált kód működik. A `J_history` ábrázolásával ellenőrizzük, hogy jól választottuk-e az `alpha` tanulási rátát (ha nő, túl nagy az `alpha`).
+**Mire jó / Miért kell?** Iteratívan keresi meg azt a `theta_gd` vektort, ahol a költségfüggvény minimális. **1 és több változóra is pontosan ugyanaz a vektorizált kód működik.** A `J_history` ábrázolásával ellenőrizzük, hogy jól választottuk-e az `alpha` tanulási rátát.
 
 ```python
-def gradientDescent(X_b, y, theta, alpha, num_iters):  # alpha: tanulási ráta, num_iters: lépésszám
-    m = y.size                                   # Minták száma
-    theta = np.asarray(theta, dtype=float).reshape(-1)  # Másolat 1D float vektorként (ne módosítsa az eredetit)
-    J_history = np.zeros(num_iters)              # Üres tömb a költség értékek mentéséhez minden lépésben
+def gradientDescent(X_b, y, theta, alpha, num_iters):
+    """
+    Gradiens ereszkedés futtatása tetszőleges n jellemzőre.
+      alpha     : tanulási ráta (lépésköz)
+      num_iters : iterációk száma
+    """
+    m = y.size
+    theta = np.asarray(theta, dtype=float).reshape(-1)   # Másolat 1D float vektorként
+    J_history = np.zeros(num_iters)
 
-    for i in range(num_iters):                   # Iteráció 0-tól num_iters-1-ig
-        theta = theta - (alpha / m) * (X_b.T @ (X_b @ theta - y))  # Összes theta elem szimultán frissítése
-        J_history[i] = computeCost(X_b, y, theta)  # Aktuális költség elmentése konvergencia-ellenőrzéshez
+    for i in range(num_iters):
+        # Összes theta elem szimultán frissítése
+        theta = theta - (alpha / m) * (X_b.T @ (X_b @ theta - y))
+        J_history[i] = computeCost(X_b, y, theta)
 
-    return theta, J_history                      # Tanult súlyvektor és költségtörténet visszaadása
+    return theta, J_history
 
-# Futtatás és konvergencia-ellenőrzés
-theta_init = np.zeros(X_b.shape[1])              # Kezdő nullvektor (n+1 elemű)
-theta_gd, J_history = gradientDescent(X_b, y, theta_init, alpha=0.01, num_iters=1500)  # Modell tanítása
+# --- Hívás és konvergencia-ellenőrzés ---
+theta_init = np.zeros(X_b.shape[1])
+theta_gd, J_history = gradientDescent(X_b, y, theta_init, alpha=0.01, num_iters=1500)
 
-plt.plot(J_history)                              # Költség kirajzolása az iterációk függvényében
-plt.xlabel("Iteráció"); plt.ylabel("J(theta)")   # Tengelyfeliratok beállítása
-plt.show()                                       # Konvergencia görbe megjelenítése
+plt.plot(J_history)
+plt.xlabel("Iteráció")
+plt.ylabel("J(theta)")
+plt.grid(True, linestyle=":", alpha=0.6)
+plt.show()
 
-# Ha 1 jellemző van (X_b.shape[1] == 2), az illesztett egyenes rárajzolása a pontokra:
-plt.plot(X_b[:, 1], X_b @ theta_gd, label="Lineáris illesztés")  # X eredeti oszlopa vs. modell predikciója
+# Ha 1 jellemző van (X_b.shape[1] == 2), az illesztett egyenes rárajzolása:
+if X_b.shape[1] == 2:
+    plotData(X_b[:, 1], y)
+    plt.plot(X_b[:, 1], X_b @ theta_gd, label="Lineáris illesztés")
+    plt.legend()
+    plt.show()
 ```
 
-## 1.4 Standardizálás (`feature_normalize`) és új minta predikciója
+## 1.4 Standardizálás (`feature_normalize`) és általános predikció (`predict_linear`)
 
-**Mire jó / Miért kell?** Több változónál, ha a jellemzők eltérő nagyságrendűek (pl. lakásméret $1000\text{–}3000$ vs. szobaszám $1\text{–}5$), a gradiens ereszkedés nagyon lassan konvergál vagy elszáll. A standardizálás minden oszlopot 0 átlagú, 1 szórású skálára hoz. Új minta becslésénél kötelező ugyanazzal a tanító `mu`-val és `sigma`-val skálázni!
+**Mire jó / Miért kell?** Több változónál, ha a jellemzők eltérő nagyságrendűek (pl. lakásméret $1000\text{–}3000$ vs. szobaszám $1\text{–}5$), a gradiens ereszkedés lassan konvergál vagy elszáll. A standardizálás minden oszlopot $0$ átlagú, $1$ szórású skálára hoz. Az alábbi általános `predict_linear` függvény **egyetlen mintára és egész mátrixra is működik**, függetlenül attól, hogy történt-e normalizálás.
 
 ```python
-def feature_normalize(X):                        # X: nyers bemeneti mátrix (m, n), bias NÉLKÜL!
-    mu = np.mean(X, axis=0)                      # Oszloponkénti átlag (axis=0 -> oszlop mentén), alak: (n,)
-    sigma = np.std(X, axis=0)                    # Oszloponkénti szórás, alak: (n,)
-    X_norm = (X - mu) / sigma                    # Skálázás: 0 átlag, 1 szórás (y-t SOHA nem skálázzuk!)
-    return X_norm, mu, sigma                     # Normalizált X, valamint a predikcióhoz kellő mu és sigma
+def feature_normalize(X, mu=None, sigma=None):
+    """
+    Bemeneti jellemzők oszloponkénti standardizálása (0 átlag, 1 szórás).
+    Ha mu és sigma meg van adva (pl. validációs/teszt adatra), azokat használja!
+    FIGYELEM: az y célváltozót és a bias 1-es oszlopot SOHA nem normalizáljuk!
+    """
+    X = np.asarray(X, dtype=float)
+    if mu is None:
+        mu = np.mean(X, axis=0)      # Oszloponkénti átlag: (n,)
+    if sigma is None:
+        sigma = np.std(X, axis=0)    # Oszloponkénti szórás: (n,)
+    X_norm = (X - mu) / sigma
+    return X_norm, mu, sigma
 
-# Tanítás normalizált adatokon -> theta_gd
-X_norm, mu, sigma = feature_normalize(X)         # Tanító X normalizálása és mu, sigma elmentése
-X_b_norm = np.c_[np.ones((X_norm.shape[0], 1)), X_norm]  # Bias 1-es oszlop hozzáfűzése a normalizált X elé
-theta_gd, J_history = gradientDescent(X_b_norm, y, np.zeros(X_b_norm.shape[1]), alpha=0.1, num_iters=400)  # GD tanítás
+def predict_linear(theta, x_new, mu=None, sigma=None):
+    """
+    Általános predikció 1 vagy több új mintára (tetszőleges n jellemzőre).
+      x_new : 1D tömb (n,) egy mintára VAGY 2D tömb (k, n) több mintára
+      mu, sigma : ha a modell normalizálva tanult, kötelező megadni!
+    """
+    x_arr = np.atleast_2d(x_new)     # (n,) -> (1, n), (k, n) marad (k, n)
+    if mu is not None and sigma is not None:
+        x_arr = (x_arr - mu) / sigma
+    x_b = np.c_[np.ones((x_arr.shape[0], 1)), x_arr]   # Bias 1-es oszlop hozzáfűzése
+    preds = x_b @ theta
+    return preds[0] if np.ndim(x_new) == 1 else preds
 
-# Új minta (x_new) predikciója: előbb normalizálás, majd 1.0 bias elé!
-x_new_norm = (x_new - mu) / sigma                # Új minta (n,) skálázása a tanító mu, sigma értékekkel
-y_pred_gd = np.r_[1.0, x_new_norm] @ theta_gd    # 1.0 bias hozzáfűzése + skaláris szorzat theta_gd-vel
+# --- Hívás: tanítás normalizált adatokon + predikció ---
+X_norm, mu, sigma = feature_normalize(X)
+X_b_norm = np.c_[np.ones((X_norm.shape[0], 1)), X_norm]
+
+theta_gd, J_history = gradientDescent(
+    X_b_norm, y, np.zeros(X_b_norm.shape[1]), alpha=0.1, num_iters=400
+)
+
+# Új minta predikciója (tetszőleges n elemű vektorra működik)
+y_pred_gd = predict_linear(theta_gd, x_new, mu=mu, sigma=sigma)
 ```
 
 ## 1.5 Normál egyenlet (`normal_eqn`)
 
-**Mire jó / Miért kell?** Egyetlen zárt mátrixképlettel adja meg az egzakt optimumot — nem kell hozzá tanulási ráta ($\alpha$), iterációszám, és **normalizálás sem**. A `pinv` (pszeudoinverz) akkor is működik, ha $X^T X$ nem invertálható.
+**Mire jó / Miért kell?** Egyetlen zárt mátrixképlettel adja meg az egzakt optimumot — nem kell hozzá tanulási ráta ($\alpha$), iterációszám, és **normalizálás sem**. A `pinv` (pszeudoinverz) akkor is működik, ha $X_b^T X_b$ nem invertálható.
 
 ```python
-def normal_eqn(X_b, y):                          # X_b: eredeti (nem normalizált) bias-os mátrix (m, n+1), y: (m,)
-    return np.linalg.pinv(X_b.T @ X_b) @ X_b.T @ y  # Zárt képlet: (X^T X)^+ X^T y (pinv = pszeudoinverz)
+def normal_eqn(X_b, y):
+    """Zárt képletes megoldás: theta = (X_b^T X_b)^+ X_b^T y."""
+    return np.linalg.pinv(X_b.T @ X_b) @ X_b.T @ y
 
-# Eredeti, normalizálatlan X_b_orig-on számoljuk -> theta_ne
-X_b_orig = np.c_[np.ones((X.shape[0], 1)), X]    # Bias 1-es oszlop az eredeti (nyers) X elé
-theta_ne = normal_eqn(X_b_orig, y)               # Egzakt súlyvektor kiszámítása egy lépésben
-y_pred_ne = np.r_[1.0, x_new] @ theta_ne         # Predikció nyers x_new-val (y_pred_ne ≈ y_pred_gd!)
+# --- Hívás: eredeti (nem normalizált) X_b_orig-on számoljuk -> theta_ne ---
+X_b_orig = np.c_[np.ones((X.shape[0], 1)), X]
+theta_ne = normal_eqn(X_b_orig, y)
+
+# Predikció nyers x_new-val (mu, sigma nélkül) -> y_pred_ne ≈ y_pred_gd!
+y_pred_ne = predict_linear(theta_ne, x_new)
 ```
 
 ---
@@ -348,31 +402,35 @@ y_pred_ne = np.r_[1.0, x_new] @ theta_ne         # Predikció nyers x_new-val (y
 
 **Képletek egyben:**
 
-- **Hipotézis (szigmoid):** $h_\theta(x) = g(X\theta) = \frac{1}{1 + e^{-X\theta}} \in (0, 1)$, döntési szabály: $h_\theta(x) \ge 0.5 \Rightarrow \hat{y} = 1$.
-- **Költség és gradiens:** $J(\theta) = -\frac{1}{m}\left(y^T \log(h) + (1-y)^T \log(1-h)\right)$, $\nabla J(\theta) = \frac{1}{m} X^T (h - y)$.
-- **L2 regularizáció ($\theta_0$ kihagyásával!):** $J_{\text{reg}}(\theta) = J(\theta) + \frac{\lambda}{2m} \sum_{j=1}^{n} \theta_j^2$, $\nabla J_{\text{reg}, j} = \nabla J_j + \frac{\lambda}{m} \theta_j$ ($j \ge 1$).
+- **Hipotézis (szigmoid, mindig biassal):** $h_\theta(x) = g(X_b\theta) = \frac{1}{1 + e^{-X_b\theta}} \in (0, 1)$, döntési szabály: $h_\theta(x) \ge 0.5 \Rightarrow \hat{y} = 1$.
+- **Költség és gradiens:** $J(\theta) = -\frac{1}{m}\left(y^T \log(h) + (1-y)^T \log(1-h)\right)$, $\nabla J(\theta) = \frac{1}{m} X_b^T (h - y)$.
+- **L2 regularizáció ($\theta_0$ bias kihagyásával!):** $J_{\text{reg}}(\theta) = J(\theta) + \frac{\lambda}{2m} \sum_{j=1}^{n} \theta_j^2$, $\nabla J_{\text{reg}, j} = \nabla J_j + \frac{\lambda}{m} \theta_j$ ($j \ge 1$).
   - Nagy $\lambda \Rightarrow$ *alulillesztés* (*underfitting*); túl kicsi $\lambda \Rightarrow$ *túlillesztés* (*overfitting*).
 
-## 2.1 Osztályok darabszáma, adatábrázolás (`plotData`) és szigmoid (`sigmoid`)
+## 2.1 Osztályok ellenőrzése, adatábrázolás (`plotData`) és szigmoid (`sigmoid`)
 
 **Mire jó / Miért kell?** A két osztály (`1` és `0`) külön jelöléssel rajzolható ki, így látszik, hogy egyenessel vagy görbével választhatók-e el. A `sigmoid` függvény bármilyen valós számot $(0, 1)$ közötti valószínűséggé alakít.
 
 ```python
-print("Pozitív (1):", np.sum(y == 1), "| Negatív (0):", np.sum(y == 0))  # 1-es és 0-s minták darabszáma
+print("Pozitív (1):", np.sum(y == 1), "| Negatív (0):", np.sum(y == 0))
 
-def plotData(X, y):                              # X: (m, 2) két jellemző, y: (m,) 0/1 címkék
-    pos, neg = (y == 1), (y == 0)                # Logikai (True/False) maszkok a két osztály szűrésére
-    plt.figure()                                 # Új ábra ablak nyitása
-    plt.plot(X[pos, 0], X[pos, 1], "bo", markersize=6, label="1")  # Pozitív (1) pontok: kék kör ("bo")
-    plt.plot(X[neg, 0], X[neg, 1], "r*", markersize=7, label="0")  # Negatív (0) pontok: piros csillag ("r*")
+def plotData(X, y):
+    """Kétosztályos 2D adatok kirajzolása (1 -> kék kör, 0 -> piros csillag)."""
+    pos, neg = (y == 1), (y == 0)
+    plt.figure()
+    plt.plot(X[pos, 0], X[pos, 1], "bo", markersize=6, label="1")
+    plt.plot(X[neg, 0], X[neg, 1], "r*", markersize=7, label="0")
+    plt.grid(True, linestyle=":", alpha=0.6)
 
-def sigmoid(z):                                  # z: skalár, vektor vagy mátrix
-    return 1.0 / (1.0 + np.exp(-z))              # Szigmoid függvény: (-∞, +∞) -> (0, 1) valószínűség
+def sigmoid(z):
+    """Szigmoid aktivációs függvény: (-inf, +inf) -> (0, 1)."""
+    return 1.0 / (1.0 + np.exp(-z))
 
-# Hívás:
-plotData(X, y)                                   # Adatpontok kirajzolása két színnel
-plt.legend(); plt.show()                         # Jelmagyarázat és ábra megjelenítése
-print(sigmoid(0))                                # Ellenőrzés: 0-ra pontosan 0.5-öt ad vissza
+# --- Hívás ---
+plotData(X, y)
+plt.legend()
+plt.show()
+print(sigmoid(0))   # Ellenőrzés: 0-ra pontosan 0.5
 ```
 
 ## 2.2 Költség és gradiens (`costFunction`) + optimalizálás (`minimize`)
@@ -380,42 +438,59 @@ print(sigmoid(0))                                # Ellenőrzés: 0-ra pontosan 0
 **Mire jó / Miért kell?** A kézi gradiens ereszkedés helyett a `scipy.optimize.minimize` gyorsabban és $\alpha$ kézi hangolása nélkül találja meg a minimumot. A `costFunction` egyszerre adja vissza a `(J, grad)` párost, ezért kell a `jac=True` paraméter.
 
 ```python
-from scipy.optimize import minimize              # Beépített numerikus optimalizáló importálása
+from scipy.optimize import minimize
 
-def costFunction(theta, X_b, y):                 # theta: (n+1,) mindig 1. paraméter a minimize miatt!
-    m = y.size                                   # Minták száma
-    h = sigmoid(X_b @ theta)                     # Prediktált valószínűségek minden mintára: (m,)
-    J = (-1.0 / m) * (y.T @ np.log(h) + (1.0 - y).T @ np.log(1.0 - h))  # Kereszt-entrópia (log-loss) költség
-    grad = (1.0 / m) * (X_b.T @ (h - y))         # Költség gradiense theta szerint: (n+1,)
-    return J, grad                               # Költség (skalár) és gradiens (vektor) együtt
+def costFunction(theta, X_b, y):
+    """
+    Bináris kereszt-entrópia költség és gradiens (regularizáció nélkül).
+      theta : 1. paraméter (minimize miatt kötelezően ez az első!)
+      X_b   : bias-szal bővített mátrix (m, n+1)
+      y     : 0/1 célvektor (m,)
+    """
+    m = y.size
+    h = np.clip(sigmoid(X_b @ theta), 1e-15, 1.0 - 1e-15)   # Védelem log(0) ellen
+    J = (-1.0 / m) * (y.T @ np.log(h) + (1.0 - y).T @ np.log(1.0 - h))
+    grad = (1.0 / m) * (X_b.T @ (h - y))
+    return J, grad
 
-# Hívás: kezdeti költség/gradiens + optimalizálás -> theta_opt
-X_b = np.c_[np.ones((X.shape[0], 1)), X]         # Bias 1-es oszlop hozzáfűzése X elé -> (m, n+1)
-J0, grad0 = costFunction(np.zeros(X_b.shape[1]), X_b, y)  # Kezdeti költség és gradiens nullvektorral
+# --- 1. Bias oszlop + kezdeti költség ellenőrzése ---
+X_b = np.c_[np.ones((X.shape[0], 1)), X]
+J0, grad0 = costFunction(np.zeros(X_b.shape[1]), X_b, y)
 
+# --- 2. Optimalizálás futtatása TNC módszerrel ---
+#   fun     -> (J, grad) párost visszaadó függvény
+#   x0      -> kezdő súlyvektor (n+1 db nulla)
+#   args    -> fix extra argumentumok (X_b, y)
+#   jac     -> True, mert a fun a gradienst is visszaadja
+#   method  -> "TNC" (Truncated Newton) vagy "BFGS"
 result = minimize(
-    fun=costFunction,                            # Minimalizálandó függvény (J, grad párost ad vissza)
-    x0=np.zeros(X_b.shape[1]),                   # Kezdő súlyvektor (n+1 db nulla)
-    args=(X_b, y),                               # Extra fix paraméterek, amiket a fun megkap (X_b, y)
-    jac=True,                                    # True: a fun 2. visszatérési értéke a gradiens (Jakobi)
-    method="TNC",                                # Truncated Newton optimalizáló algoritmus
-    options={"maxiter": 400},                    # Maximális iterációszám
+    fun=costFunction,
+    x0=np.zeros(X_b.shape[1]),
+    args=(X_b, y),
+    jac=True,
+    method="TNC",
+    options={"maxiter": 400},
 )
-theta_opt = result.x                             # Megtalált optimális súlyvektor kinyerése
+theta_opt = result.x
 ```
 
 ## 2.3 Predikció (`predict`), új minta valószínűsége és pontosság
 
-**Mire jó / Miért kell?** A szigmoid kimenete folytonos valószínűség; a `predict` a $0.5$-ös küszöbbel `0` vagy `1` osztálycímkévé alakítja, majd összehasonlítjuk a valódi `y`-nal a pontosság (`%`) kiszámításához.
+**Mire jó / Miért kell?** A szigmoid kimenete folytonos valószínűség; a `predict` a $0.5$-ös küszöbbel `0` vagy `1` osztálycímkévé alakítja. Tetszőleges `n` jellemzőjű új mintára is pontosan így számolunk (mindig `1.0` bias-szal az elején!).
 
 ```python
-def predict(theta, X_b):                         # theta: tanult súlyvektor (n+1,), X_b: bias-os bemenet (m, n+1)
-    prob = sigmoid(X_b @ theta)                  # Pozitív (1) osztály valószínűsége minden sorra: (m,)
-    return (prob >= 0.5).astype(int)             # True/False küszöbölés (0.5) -> egész 1 / 0 címkék
+def predict(theta, X_b):
+    """0.5-ös küszöbbel bináris (0 vagy 1) osztálycímkét ad vissza."""
+    prob = sigmoid(X_b @ theta)
+    return (prob >= 0.5).astype(int)
 
-# Hívás: új minta valószínűsége (bias 1.0 elé!) és tanító pontosság (%)
-prob_new = sigmoid(np.r_[1.0, x_new] @ theta_opt)  # Egyetlen új minta valószínűsége (1.0 bias-szal)
-accuracy = np.mean(predict(theta_opt, X_b) == y) * 100  # Helyes osztályozások aránya százalékban
+# --- Hívás: új minta valószínűsége (1.0 bias elé!) + tanító pontosság (%) ---
+x_new_b = np.r_[1.0, x_new]
+prob_new = sigmoid(x_new_b @ theta_opt)
+pred_new = (prob_new >= 0.5).astype(int)
+
+accuracy = np.mean(predict(theta_opt, X_b) == y) * 100
+print(f"Pontosság: {accuracy:.2f}%")
 ```
 
 ## 2.4 Regularizált költség és gradiens (`costFunctionReg`)
@@ -423,70 +498,81 @@ accuracy = np.mean(predict(theta_opt, X_b) == y) * 100  # Helyes osztályozások
 **Mire jó / Miért kell?** Sok polinomiális jellemzőnél a modell túlilleszkedne a zajra. A $\lambda$ büntetőtag kicsin tartja a súlyokat. A `theta_reg = np.r_[0.0, theta[1:]]` trükk biztosítja, hogy a `theta[0]` bias tag **ne** kapjon büntetést sem a költségben, sem a gradiensben.
 
 ```python
-def costFunctionReg(theta, X_b, y, lam):         # lam: lambda regularizációs erősség (pl. 0, 0.1, 1, 100)
-    m = y.size                                   # Minták száma
-    h = sigmoid(X_b @ theta)                     # Prediktált valószínűségek: (m,)
-    theta_reg = np.r_[0.0, theta[1:]]            # 0. elem (bias) lenullázva, többi változatlan -> bias nem büntetett!
+def costFunctionReg(theta, X_b, y, lam):
+    """
+    L2-regularizált logisztikus költség és gradiens.
+      lam : regularizációs paraméter (nagyobb lam -> erősebb büntetés)
+    """
+    m = y.size
+    h = np.clip(sigmoid(X_b @ theta), 1e-15, 1.0 - 1e-15)
+    theta_reg = np.r_[0.0, theta[1:]]   # theta[0] lenullázva -> bias NEM regularizált!
 
     J = (-1.0 / m) * (y.T @ np.log(h) + (1.0 - y).T @ np.log(1.0 - h)) \
-        + (lam / (2.0 * m)) * np.sum(theta_reg ** 2)       # Log-loss + L2 büntetőtag (theta[1:] négyzetösszege)
-    grad = (1.0 / m) * (X_b.T @ (h - y)) + (lam / m) * theta_reg  # Gradiens + L2 regularizációs tag
-    return J, grad                               # Regularizált költség és gradiens visszaadása
+        + (lam / (2.0 * m)) * np.sum(theta_reg ** 2)
+    grad = (1.0 / m) * (X_b.T @ (h - y)) + (lam / m) * theta_reg
+    return J, grad
 
-# Hívás (kezdeti regularizált költség/gradiens ellenőrzése):
-J0, grad0 = costFunctionReg(np.zeros(X_poly.shape[1]), X_poly, y, lam=1.0)  # Teszt nullvektorral és lam=1.0-mal
+# --- Hívás (kezdeti regularizált költség/gradiens ellenőrzése) ---
+J0, grad0 = costFunctionReg(np.zeros(X_poly.shape[1]), X_poly, y, lam=1.0)
 ```
 
 ## 2.5 Polinomiális jellemzők (`mapFeature`) és döntési határ (`plotDecisionBoundary`)
 
-**Mire jó / Miért kell?** Ha a két osztály nem választható el egyenessel (pl. kör alakú eloszlás), a `mapFeature` legenerálja az $x_1, x_2$ összes $d$-edfokú szorzatát (és az `1`-es bias oszlopot is!). A `plotDecisionBoundary` kirajzolja azt a vonalat, ahol $X\theta = 0$ (azaz $h_\theta(x) = 0.5$).
+**Mire jó / Miért kell?** Ha a két osztály nem választható el egyenessel (pl. kör alakú eloszlás), a `mapFeature` legenerálja az $x_1, x_2$ összes $d$-edfokú szorzatát (és az `1`-es bias oszlopot is!). A `plotDecisionBoundary` automatikusan az adatok tartományára rajzolja ki a $\theta^T x = 0$ döntési határt (lineárisra egyenest, polinomiálisra kontúrvonalat).
 
 ```python
-def mapFeature(x1, x2, degree=6):                # x1, x2: 1D tömbök (m,), degree: max. polinom fokszám (6 -> 28 oszlop)
-    out = np.ones((x1.shape[0], 1))              # Kezdő 1-es bias oszlop (nem kell külön hozzáadni!)
-    for i in range(1, degree + 1):               # Fokszám: 1-től degree-ig
-        for j in range(i + 1):                   # Hatványok szétosztása: x1^(i-j) * x2^j
-            out = np.hstack((out, (x1 ** (i - j) * x2 ** j).reshape(-1, 1)))  # Új oszlop hozzáfűzése jobbra
-    return out                                   # Bővített polinomiális mátrix (m, 28 ha degree=6)
+def mapFeature(x1, x2, degree=6):
+    """
+    Két változóból (x1, x2) polinomiális jellemzőket képez degree fokszámig.
+    Tartalmazza a kezdő 1-es bias oszlopot is (degree=6 esetén 28 oszlop).
+    """
+    x1 = np.atleast_1d(x1)
+    x2 = np.atleast_1d(x2)
+    out = np.ones((x1.shape[0], 1))
+    for i in range(1, degree + 1):
+        for j in range(i + 1):
+            out = np.hstack((out, (x1 ** (i - j) * x2 ** j).reshape(-1, 1)))
+    return out
 
-# Regularizált tanítás polinomiális jellemzőkön (lam=1.0)
-X_poly = mapFeature(X[:, 0], X[:, 1], degree=6)  # 2 jellemzőből 28 polinomiális jellemző (bias-szal)
+# --- 1. Regularizált tanítás polinomiális jellemzőkön ---
+X_poly = mapFeature(X[:, 0], X[:, 1], degree=6)
+lam = 1.0
 res = minimize(
-    fun=costFunctionReg,                         # Regularizált költség és gradiens függvény
-    x0=np.zeros(X_poly.shape[1]),                # Kezdő nullvektor (28 elemű)
-    args=(X_poly, y, 1.0),                       # Extra argumentumok: polinomiális X, y, lam=1.0
-    jac=True,                                    # A függvény a gradienst is visszaadja
-    method="TNC",                                # Truncated Newton optimalizáló
+    fun=costFunctionReg,
+    x0=np.zeros(X_poly.shape[1]),
+    args=(X_poly, y, lam),
+    jac=True,
+    method="TNC",
 )
-theta_reg_opt = res.x                            # Optimalizált regularizált súlyvektor
+theta_reg_opt = res.x
 
-def plotDecisionBoundary(theta, X_b, y, degree=6):  # theta: súlyok, X_b: bias-os X vagy X_poly, y: 0/1 címkék
-    plotData(X_b[:, 1:3], y)                     # Eredeti 2 jellemző (1. és 2. oszlop) pontjainak kirajzolása
-    if X_b.shape[1] <= 3:                        # Ha legfeljebb 3 oszlop (bias + x1 + x2) -> lineáris határ
-        plot_x = np.array([X_b[:, 1].min() - 1, X_b[:, 1].max() + 1])  # Két végpont az x1 tengelyen
-        plot_y = (-1.0 / theta[2]) * (theta[1] * plot_x + theta[0])    # x2 kifejezve a t0 + t1*x1 + t2*x2 = 0-ból
-        plt.plot(plot_x, plot_y)                 # Döntési egyenes kirajzolása
-    else:                                        # Több oszlop (polinomiális) -> nemlineáris kontúrvonal
-        u = np.linspace(X_b[:, 1].min() - 0.5, X_b[:, 1].max() + 0.5, 50)  # 50 rácspont az x1 tartományon
-        v = np.linspace(X_b[:, 2].min() - 0.5, X_b[:, 2].max() + 0.5, 50)  # 50 rácspont az x2 tartományon
-        z = np.zeros((len(u), len(v)))           # 50×50-es mátrix a modell X*theta értékeinek
-        for i in range(len(u)):                  # Végigmegyünk az x1 rácspontokon
-            for j in range(len(v)):              # Végigmegyünk az x2 rácspontokon
-                z[i, j] = (mapFeature(np.array([u[i]]), np.array([v[j]]), degree) @ theta).item()  # Rácspont kiértékelése skalárként
-        plt.contour(u, v, z.T, levels=[0], colors="c", linewidths=2)  # z = 0 szintvonal (cián, 2px vastag; z.T a tengelyek miatt)
+def plotDecisionBoundary(theta, X_b, y, degree=6):
+    """Lineáris (<=3 oszlop) vagy nemlineáris (>3 oszlop) döntési határ rajzolása."""
+    plotData(X_b[:, 1:3], y)
+    if X_b.shape[1] <= 3:
+        # Lineáris határ: theta_0 + theta_1*x1 + theta_2*x2 = 0
+        plot_x = np.array([X_b[:, 1].min() - 1, X_b[:, 1].max() + 1])
+        plot_y = (-1.0 / theta[2]) * (theta[1] * plot_x + theta[0])
+        plt.plot(plot_x, plot_y, label="Döntési határ")
+    else:
+        # Nemlineáris határ: dinamikusan az adatok tartományán felvett 50x50-es rácson
+        u = np.linspace(X_b[:, 1].min() - 0.5, X_b[:, 1].max() + 0.5, 50)
+        v = np.linspace(X_b[:, 2].min() - 0.5, X_b[:, 2].max() + 0.5, 50)
+        z = np.zeros((len(u), len(v)))
+        for i in range(len(u)):
+            for j in range(len(v)):
+                z[i, j] = (mapFeature(u[i], v[j], degree) @ theta).item()
+        plt.contour(u, v, z.T, levels=[0], colors="c", linewidths=2)
 
-# Hívás (döntési határ kirajzolása):
-plotDecisionBoundary(theta_opt, X_b, y); plt.show()                  # Lineáris határ megjelenítése
-plotDecisionBoundary(theta_reg_opt, X_poly, y, degree=6); plt.show() # Nemlineáris (polinom) határ megjelenítése
+# --- 2. Döntési határok megjelenítése ---
+plotDecisionBoundary(theta_opt, X_b, y); plt.legend(); plt.show()
+plotDecisionBoundary(theta_reg_opt, X_poly, y, degree=6); plt.legend(); plt.show()
 
-# Tanítási valószínűségek, pontosság (%) és új pont predikciója
-probs_reg = sigmoid(X_poly @ theta_reg_opt)                          # Összes tanító minta valószínűsége: (m,)
-accuracy_reg = np.mean(predict(theta_reg_opt, X_poly) == y) * 100    # Regularizált modell pontossága (%)
-print(accuracy_reg)                                                  # Pontosság kiírása
-
-x_new_poly = mapFeature(np.array([x_new[0]]), np.array([x_new[1]]), degree=6)  # Új pont átalakítása 28 polinomiális jellemzővé
-prob_new_reg = sigmoid(x_new_poly @ theta_reg_opt).item()            # Új pont pozitív valószínűsége (skalárként)
-pred_new_reg = predict(theta_reg_opt, x_new_poly).item()             # Új pont jósolt osztálya: 0 vagy 1 (skalárként)
+# --- 3. Pontosság és új pont (x_new) predikciója ---
+accuracy_reg = np.mean(predict(theta_reg_opt, X_poly) == y) * 100
+x_new_poly = mapFeature(x_new[0], x_new[1], degree=6)
+prob_new_reg = sigmoid(x_new_poly @ theta_reg_opt).item()
+pred_new_reg = predict(theta_reg_opt, x_new_poly).item()
 ```
 
 ---
@@ -497,76 +583,255 @@ pred_new_reg = predict(theta_reg_opt, x_new_poly).item()             # Új pont 
 
 ## 3.1 Vektorizált regularizált költség és gradiens (`lr_cost_function`)
 
-**Mire jó / Miért kell?** Ugyanazt a regularizált logisztikus költséget és gradienst számolja ciklus nélkül, gyorsan, nagy dimenziójú adatokra is (pl. $20 \times 20 = 400$ pixeles képek). A `theta[0]` bias itt is kimarad a regularizációból.
+**Mire jó / Miért kell?** Ugyanazt a regularizált logisztikus költséget és gradienst számolja ciklus nélkül, gyorsan, nagy dimenziójú adatokra is (pl. képpixelek vagy sokjellemzőjű táblázatok). A `theta[0]` bias itt is kimarad a regularizációból.
 
 ```python
-def lr_cost_function(theta, X_b, y, lam):        # theta: (n+1,), X_b: (m, n+1), y: (m,) 0/1, lam: L2 súly
-    m = len(y)                                   # Minták száma
-    h = sigmoid(X_b @ theta)                     # Prediktált valószínűségek minden mintára: (m,)
+def lr_cost_function(theta, X_b, y, lam):
+    """Vektorizált regularizált kereszt-entrópia költség és gradiens."""
+    m = len(y)
+    h = np.clip(sigmoid(X_b @ theta), 1e-15, 1.0 - 1e-15)
 
-    # Kereszt-entrópia költség + L2 regularizáció (theta[0] kihagyásával)
-    cost = (-1.0 / m) * (y @ np.log(h) + (1.0 - y) @ np.log(1.0 - h))  # Alap log-loss költség
-    cost = cost + (lam / (2.0 * m)) * np.sum(np.square(theta[1:]))     # + L2 büntetőtag csak theta[1:]-re
+    # Kereszt-entrópia költség + L2 büntetés (theta[0] kihagyásával)
+    cost = (-1.0 / m) * (y @ np.log(h) + (1.0 - y) @ np.log(1.0 - h))
+    cost = cost + (lam / (2.0 * m)) * np.sum(np.square(theta[1:]))
 
-    # Gradiens + regularizáció csak az 1..n indexű elemekre
-    grad = (1.0 / m) * (X_b.T @ (h - y))         # Alap gradiens vektor: (n+1,)
-    grad[1:] = grad[1:] + (lam / m) * theta[1:]  # Regularizációs tag hozzáadása (grad[0] marad érintetlen!)
-    return cost, grad                            # Költség (skalár) és gradiens (vektor) visszaadása
+    # Gradiens + L2 büntetés csak az 1..n indexű elemekre (grad[0] érintetlen!)
+    grad = (1.0 / m) * (X_b.T @ (h - y))
+    grad[1:] = grad[1:] + (lam / m) * theta[1:]
+    return cost, grad
 
-# Hívás (egy osztályra bináris célvektorral):
-J0, grad0 = lr_cost_function(np.zeros(X_b.shape[1]), X_b, (y == 1).astype(float), lam=0.1)  # Teszt az 1-es osztályra
+# --- Hívás (teszt az első osztályra bináris célvektorral) ---
+J0, grad0 = lr_cost_function(np.zeros(X_b.shape[1]), X_b, (y == 1).astype(float), lam=0.1)
 ```
 
 ## 3.2 $K$ bináris osztályozó tanítása (`one_vs_all` + `fmin_cg`)
 
-**Mire jó / Miért kell?** Végigmegy az összes egyedi osztálycímkén (`np.unique(y)`), bináris feladattá alakítja (`y_binary`), majd a `fmin_cg` konjugált gradiens optimalizálóval megtalálja az adott osztály súlyvektorát. Az `_cost` és `_grad` segédfüggvények azért kellenek, mert a `fmin_cg` külön függvényként várja a költséget és a gradienst.
+**Mire jó / Miért kell?** Végigmegy az összes egyedi osztálycímkén (`np.unique(y)`), így **automatikusan működik `0..K-1`, `1..K` vagy tetszőleges címkékkel is**. Az `_cost` és `_grad` segédfüggvények azért kellenek, mert a `fmin_cg` külön függvényként várja a költséget és a gradienst.
 
 ```python
-from scipy.optimize import fmin_cg               # Konjugált gradiens optimalizáló importálása
+from scipy.optimize import fmin_cg
 
-def _cost(theta, X_b, y, lam): return lr_cost_function(theta, X_b, y, lam)[0]  # Csak a költséget adja vissza fmin_cg-nek
-def _grad(theta, X_b, y, lam): return lr_cost_function(theta, X_b, y, lam)[1]  # Csak a gradienst adja vissza fmin_cg-nek
+def _cost(theta, X_b, y, lam): return lr_cost_function(theta, X_b, y, lam)[0]
+def _grad(theta, X_b, y, lam): return lr_cost_function(theta, X_b, y, lam)[1]
 
-def one_vs_all(X, y, lam, maxiter=50):           # X: (m, n) bias NÉLKÜL, y: (m,) címkék, lam: L2, maxiter: lépéskorlát
-    m, n = X.shape                               # m = minták száma, n = jellemzők száma
-    X_b = np.c_[np.ones((m, 1)), X]              # Bias 1-es oszlop hozzáfűzése X elé -> (m, n+1)
-    classes = np.unique(y)                       # Egyedi osztálycímkék növekvő sorrendben (0..K-1 és 1..K is jó!)
-    all_theta = np.zeros((len(classes), n + 1))  # Súlymátrix: minden sor egy-egy osztály súlyvektora (K, n+1)
+def one_vs_all(X, y, lam, maxiter=50):
+    """
+    K darab bináris osztályozó tanítása tetszőleges osztálycímkékre.
+      X       : bemeneti mátrix (m, n) bias NÉLKÜL
+      y       : osztálycímkék (m,)
+      lam     : L2 regularizációs paraméter
+      maxiter : optimalizáló lépéskorlát osztályonként
+    """
+    m, n = X.shape
+    X_b = np.c_[np.ones((m, 1)), X]              # Bias 1-es oszlop hozzáfűzése -> (m, n+1)
+    classes = np.unique(y)                       # Egyedi osztályok növekvő sorrendben
+    all_theta = np.zeros((len(classes), n + 1))
 
-    for idx, c in enumerate(classes):            # idx: sorindex (0..K-1), c: aktuális osztálycímke
-        initial_theta = np.zeros(n + 1)          # Kezdő nullvektor az aktuális osztályhoz
-        y_binary = (y == c).astype(np.float64)   # Bináris célvektor: 1.0 ha y == c, egyébként 0.0
-        all_theta[idx, :] = fmin_cg(             # Optimális súlyvektor keresése és mentése az idx-edik sorba
-            f=_cost,                             # Minimalizálandó költségfüggvény
-            x0=initial_theta,                    # Kezdő súlyvektor (n+1,)
-            fprime=_grad,                        # Gradiensfüggvény
-            args=(X_b, y_binary, lam),           # Fix extra paraméterek (_cost és _grad számára)
-            maxiter=maxiter,                     # Maximális iterációszám osztályonként
-            disp=False,                          # Ne írjon ki felesleges konvergencia-üzeneteket
+    for idx, c in enumerate(classes):
+        initial_theta = np.zeros(n + 1)
+        y_binary = (y == c).astype(np.float64)   # Csak az aktuális c osztály 1.0, többi 0.0
+
+        # Optimalizálás konjugált gradiens (fmin_cg) módszerrel:
+        #   f, fprime -> külön költség- és gradiensfüggvény
+        #   x0        -> kezdő súlyvektor (n+1,)
+        #   args      -> extra fix paraméterek (_cost és _grad számára)
+        all_theta[idx, :] = fmin_cg(
+            f=_cost,
+            x0=initial_theta,
+            fprime=_grad,
+            args=(X_b, y_binary, lam),
+            maxiter=maxiter,
+            disp=False,
         )
 
-    return all_theta, classes                    # Tanult (K, n+1) súlymátrix és osztálycímkék listája
+    return all_theta, classes
 
-# Hívás:
-all_theta, classes = one_vs_all(X, y, lam=0.1, maxiter=50)  # Összes osztály betanítása
+# --- Hívás ---
+all_theta, classes = one_vs_all(X, y, lam=0.1, maxiter=50)
 ```
 
 ## 3.3 Predikció (`predict_one_vs_all`) és kiértékelés
 
-**Mire jó / Miért kell?** Egyetlen mátrixszorzással kiszámítja minden mintára az összes osztály valószínűségét, majd soronként kiválasztja a legnagyobb valószínűségű oszlopot (`argmax`), és a `classes[best_idx]` segítségével visszaadja az eredeti osztálycímkét (így `1..10` címkézésnél sem csúszik el 1-gyel).
+**Mire jó / Miért kell?** Egyetlen mátrixszorzással kiszámítja minden mintára (vagy egyetlen `x_new` mintára is!) az összes osztály valószínűségét, majd soronként kiválasztja a legnagyobb valószínűségű oszlopot (`argmax`), és `classes[best_idx]` segítségével visszaadja az eredeti osztálycímkét.
 
 ```python
-def predict_one_vs_all(all_theta, X, classes):   # all_theta: (K, n+1), X: (m, n) bias NÉLKÜL, classes: (K,)
-    m = X.shape[0]                               # Minták száma
-    X_b = np.c_[np.ones((m, 1)), X]              # Bias 1-es oszlop hozzáfűzése X elé -> (m, n+1)
-    probs = sigmoid(X_b @ all_theta.T)           # (m, K) mátrix: minden sorban a K osztály valószínűsége
-    best_idx = np.argmax(probs, axis=1)          # Soronként (axis=1) a legnagyobb valószínűség oszlopindexe (0..K-1)
-    return classes[best_idx]                     # Index visszaleképezése az eredeti osztálycímkére
+def predict_one_vs_all(all_theta, X, classes):
+    """
+    Osztálypredikció 1 vagy több mintára.
+      X : (m, n) több mintára VAGY (n,) egyetlen új mintára (bias NÉLKÜL!)
+    """
+    X_arr = np.atleast_2d(X)                     # (n,) -> (1, n), (m, n) marad
+    X_b = np.c_[np.ones((X_arr.shape[0], 1)), X_arr]
+    probs = sigmoid(X_b @ all_theta.T)           # (m, K) valószínűségi mátrix
+    best_idx = np.argmax(probs, axis=1)          # Legnagyobb valószínűség oszlopindexe (0..K-1)
+    preds = classes[best_idx]                    # Visszaleképezés eredeti osztálycímkére
+    return preds[0] if np.ndim(X) == 1 else preds
 
-# Teljes futtatás és pontosság
-all_theta, classes = one_vs_all(X, y, lam=0.1)   # Tanítás lam=0.1 regularizációval
-y_pred = predict_one_vs_all(all_theta, X, classes)  # Osztályok predikciója az összes mintára
-accuracy = np.mean(y_pred == y) * 100            # Pontosság (%) kiszámítása
+# --- Hívás: teljes tanító pontosság és egyetlen új minta predikciója ---
+all_theta, classes = one_vs_all(X, y, lam=0.1)
+y_pred = predict_one_vs_all(all_theta, X, classes)
+accuracy = np.mean(y_pred == y) * 100
+print(f"One-vs-All pontosság: {accuracy:.2f}%")
+
+# y_new_pred = predict_one_vs_all(all_theta, x_new, classes)
+```
+
+---
+
+# 4. Neurális háló – Forward Propagation (előre betanított súlyokkal)
+
+**Képletek egyben (bemeneti + 1 rejtett + kimeneti réteg, szigmoid aktivációval):**
+
+- **Súlymátrixok mérete ($\Theta^{(j)}$):** ha a $j$-edik rétegben $s_j$, a $(j+1)$-edikben $s_{j+1}$ egység van (bias nélkül), akkor $\Theta^{(j)} \in \mathbb{R}^{s_{j+1} \times (s_j + 1)}$ (a $+1$ a bias csomópont miatt).
+- **Előrecsatolás ($m$ mintára egyszerre):** minden réteg bemenete elé **kötelező** hozzáfűzni a `1`-es bias oszlopot!
+  $$A^{(1)} = [\mathbf{1},\ X], \qquad Z^{(2)} = A^{(1)} (\Theta^{(1)})^T, \qquad A^{(2)} = [\mathbf{1},\ g(Z^{(2)})]$$
+  $$Z^{(3)} = A^{(2)} (\Theta^{(2)})^T, \qquad A^{(3)} = h_\Theta(X) = g(Z^{(3)}) \in \mathbb{R}^{m \times K}$$
+
+## 4.1 Vektorizált Forward Propagation (`predict_nn`) és pontosság
+
+**Mire jó / Miért kell?** Ha a ZH-n előre betanított súlymátrixokat (`Theta1`, `Theta2`) adnak meg (pl. `ex3weights.mat`), ez a függvény végigviszi az összes mintát a hálón, és megadja a jósolt osztályokat. A `+ 1` (vagy `classes[best_idx]`) azért kell, mert az `argmax` `0`-tól indexel, a `.mat` címkék viszont `1..K` közöttiek.
+
+```python
+def predict_nn(theta1, theta2, X, classes=None):
+    """
+    Előrecsatolás (Forward Propagation) 2 súlyrétegű neurális hálón.
+      theta1  : (s2, s1 + 1) bemenet -> rejtett réteg súlyai
+      theta2  : (K, s2 + 1)  rejtett -> kimeneti réteg súlyai
+      X       : (m, s1) vagy (s1,) bemenet bias NÉLKÜL
+      classes : opcionális osztálycímke-tömb (ha nincs megadva, 1..K-t ad vissza)
+    """
+    X_arr = np.atleast_2d(X)
+    m = X_arr.shape[0]
+
+    # 1. réteg: bemenet + bias (1-es oszlop) -> (m, s1 + 1)
+    a1 = np.c_[np.ones((m, 1)), X_arr]
+
+    # 2. réteg: rejtett réteg aktivációja + bias (1-es oszlop) -> (m, s2 + 1)
+    z2 = a1 @ theta1.T
+    a2 = np.c_[np.ones((m, 1)), sigmoid(z2)]
+
+    # 3. réteg: kimeneti réteg valószínűségei -> (m, K)
+    z3 = a2 @ theta2.T
+    a3 = sigmoid(z3)
+
+    best_idx = np.argmax(a3, axis=1)             # 0-tól indexelt nyertes oszlop soronként
+    preds = classes[best_idx] if classes is not None else (best_idx + 1)
+    return preds[0] if np.ndim(X) == 1 else preds
+
+# --- Hívás előre betanított súlyokkal (pl. ex3weights.mat) ---
+# weights = scipy.io.loadmat("ex3weights.mat")
+# theta1, theta2 = weights["Theta1"], weights["Theta2"]
+# y_pred = predict_nn(theta1, theta2, X)         # vagy classes=np.unique(y)
+# accuracy = np.mean(y_pred == y) * 100
+```
+
+---
+
+# 5. Bias vs. Variance, Tanulási és Validációs görbék
+
+**Diagnosztika és javítás egy pillantásra:**
+
+| Jelenség | Mit látsz a hibákon? | Mit változtass? |
+|---|---|---|
+| **High Bias** (*Underfitting*) | $J_{\text{train}}$ **magas** és $J_{\text{cv}} \approx J_{\text{train}}$ (több adat **nem** segít!) | Több / polinomiális jellemző (`poly_features`), **kisebb $\lambda$** |
+| **High Variance** (*Overfitting*) | $J_{\text{train}}$ **alacsony**, de $J_{\text{cv}} \gg J_{\text{train}}$ | **Több adat**, kevesebb jellemző, **nagyobb $\lambda$** |
+
+## 5.1 Polinomiális jellemzők (`poly_features`) és validációs skálázás
+
+**Mire jó / Miért kell?** Egyetlen jellemzőből $x^1, x^2, \dots, x^p$ oszlopokat készít, így görbét is tudunk illeszteni. A validációs/teszt adatokra kötelezően a **tanító `mu`, `sigma`** értékekkel hívjuk az `1.4`-es `feature_normalize` függvényt, és csak utána tesszük elé az `1`-es bias oszlopot!
+
+```python
+def poly_features(X, p=8):
+    """1 jellemzőből -> (m, p) mátrixot készít: [x^1, x^2, ..., x^p]."""
+    x_vec = np.asarray(X).reshape(-1)
+    return np.column_stack([x_vec ** (j + 1) for j in range(p)])
+
+# --- Hívás: tanító és validációs polinomiális mátrix (1.4-es feature_normalize!) ---
+p = 8
+X_poly, mu, sigma = feature_normalize(poly_features(X[:, 0], p))
+X_poly_b = np.c_[np.ones((X_poly.shape[0], 1)), X_poly]
+
+Xval_poly, _, _ = feature_normalize(poly_features(Xval[:, 0], p), mu=mu, sigma=sigma)
+Xval_poly_b = np.c_[np.ones((Xval_poly.shape[0], 1)), Xval_poly]
+```
+
+## 5.2 Tanulási és Validációs görbe (`learning_curve`, `validation_curve`)
+
+**Mire jó / Miért kell?** A `learning_curve` megmutatja, segít-e a több adat (High Variance) vagy sem (High Bias); a `validation_curve` pedig megkeresi a legjobb $\lambda$-t (`np.argmin(err_v)`). **Szabály:** tanításkor `lam`-mal büntetünk, a hibát viszont mindig `lam=0.0`-val mérjük!
+
+```python
+def _reg_cost(theta, X_b, y, lam=0.0):
+    m, res = y.size, (X_b @ theta) - y
+    t_reg = np.r_[0.0, theta[1:]]                  # theta[0] bias NEM regularizált!
+    J = (0.5 / m) * np.sum(res ** 2) + (0.5 * lam / m) * np.sum(t_reg ** 2)
+    return J, (1.0 / m) * (X_b.T @ res) + (lam / m) * t_reg
+
+def _train_reg(X_b, y, lam):
+    return minimize(_reg_cost, np.zeros(X_b.shape[1]), args=(X_b, y, lam), jac=True, method="CG").x
+
+def learning_curve(X_b, y, Xval_b, yval, lam=0.0):
+    m = X_b.shape[0]
+    err_t, err_v = np.zeros(m), np.zeros(m)
+    for i in range(1, m + 1):
+        th = _train_reg(X_b[:i, :], y[:i], lam)
+        err_t[i - 1], err_v[i - 1] = _reg_cost(th, X_b[:i, :], y[:i], 0.0)[0], _reg_cost(th, Xval_b, yval, 0.0)[0]
+    return err_t, err_v
+
+def validation_curve(X_b, y, Xval_b, yval, lams=(0, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1, 3, 10)):
+    err_t, err_v = np.zeros(len(lams)), np.zeros(len(lams))
+    for i, lam in enumerate(lams):
+        th = _train_reg(X_b, y, lam)
+        err_t[i], err_v[i] = _reg_cost(th, X_b, y, 0.0)[0], _reg_cost(th, Xval_b, yval, 0.0)[0]
+    return np.array(lams), err_t, err_v
+
+# --- Hívás: optimális lambda kiválasztása és végső tanítás ---
+lam_vec, err_t, err_v = validation_curve(X_poly_b, y, Xval_poly_b, yval)
+best_lam = lam_vec[np.argmin(err_v)]
+theta_best = _train_reg(X_poly_b, y, best_lam)
+```
+
+---
+
+# 6. Support Vector Machine (SVM) & Kernel trükk
+
+**Képletek és hiperparaméterek egyben ($C = 1 / \lambda$, $\gamma = 1 / (2\sigma^2)$):**
+
+- **Nagy $C$** (kicsi $\lambda$): keskeny margó, $0$ tanítási hiba $\Rightarrow$ **High Variance (Overfitting)**.
+- **Kis $C$** (nagy $\lambda$): széles margó, tűri a kilógó pontokat $\Rightarrow$ **High Bias (Underfitting)**.
+- **Gauss (RBF) kernel:** $K(x_1, x_2) = \exp\left(-\frac{\|x_1 - x_2\|^2}{2\sigma^2}\right)$ — **nagy $\sigma$ (kis $\gamma$)** $\Rightarrow$ sima határ (Bias); **kis $\sigma$ (nagy $\gamma$)** $\Rightarrow$ szigetek (Variance). **RBF előtt skálázás (`StandardScaler`) kötelező!**
+
+## 6.1 Gauss-kernel (`gaussian_kernel`), `SVC` tanítás és `C`/`sigma` keresés
+
+**Mire jó / Miért kell?** A `gaussian_kernel` 1D vektorra skalárt, 2D mátrixra `(m1, m2)` kernelmátrixot ad az `SVC`-nek. Alatta a validációs rács-keresés megtalálja a legjobb `(C, sigma)` párt, illetve `StandardScaler`-rel kombinálva nagy dimenziós (pl. spam) adaton is azonnal fut.
+
+```python
+from sklearn.svm import SVC
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+def gaussian_kernel(x1, x2, sigma):
+    """RBF kernel: 1D vektorokra skalárt, 2D mátrixokra (m1, m2) Gram-mátrixot ad."""
+    x1, x2 = np.asarray(x1, dtype=float), np.asarray(x2, dtype=float)
+    if x1.ndim == 1 and x2.ndim == 1:
+        diff = x1 - x2
+        return float(np.exp(-np.dot(diff, diff) / (2.0 * sigma ** 2)))
+    x1, x2 = np.atleast_2d(x1), np.atleast_2d(x2)
+    sq = np.sum(x1 ** 2, axis=1, keepdims=True) + np.sum(x2 ** 2, axis=1) - 2.0 * (x1 @ x2.T)
+    return np.exp(-np.maximum(sq, 0.0) / (2.0 * sigma ** 2))
+
+# --- 1. Lineáris SVM (ha n nagy) és Skálázott RBF SVM ---
+clf_lin = make_pipeline(StandardScaler(), SVC(C=1.0, kernel="linear")).fit(X, y.ravel())
+clf_rbf = make_pipeline(StandardScaler(), SVC(C=1.0, kernel="rbf", gamma=1.0 / (2 * 0.1**2))).fit(X, y.ravel())
+
+# --- 2. Legjobb (C, sigma) keresése validációs halmazon ---
+vals = [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]
+best_C, best_sigma, best_acc = None, None, -1.0
+for C in vals:
+    for sig in vals:
+        clf_cv = SVC(C=C, kernel=lambda a, b, s=sig: gaussian_kernel(a, b, s)).fit(X, y.ravel())
+        acc = np.mean(clf_cv.predict(Xval) == yval.ravel())
+        if acc > best_acc:
+            best_C, best_sigma, best_acc = C, sig, acc
 ```
 
 ```{=html}
