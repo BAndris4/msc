@@ -121,7 +121,7 @@ plt.show()
 # -----------------------------------------------
 
 # Zajos jel simitas
-
+"""
 data = np.loadtxt(
     "zajosjel.txt",
     dtype=float
@@ -145,16 +145,92 @@ plt.plot(data[:,0], data[:,1], 'r')
 plt.plot(data[:,0], res, 'b')
 
 plt.show()
-
+"""
 ########################################################################################################
 # homerseklet BP
-t=np.array([15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349])
+"""t=np.array([15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349])
 f=np.array([-1.7, 0.1, 5.2, 10.3, 15.8, 18.9, 21.1, 20.3, 16.1, 10.2, 4.2, 0.5])
 
+def func(t, a, b, c):
+    return a + b * np.cos(2 * math.pi * (t - c) / 365)
 
+res = optimize.curve_fit(func, xdata = t, ydata = f)[0]
+
+plt.plot(t,f,'r*')
+xx = np.linspace(0, 365, 365)
+yy = func(xx, res[0], res[1], res[2])
+plt.plot(xx, yy, 'b')
+plt.show()
+"""
 
 
 ########################################################################################################
 # muhold
-fi = np.deg2rad(np.array([48., 88., 150., 221., 247., 311., 359]))
+"""fi = np.deg2rad(np.array([48., 88., 150., 221., 247., 311., 359]))
 r = np.array([4.32, 2.05, 1.18, 1.26, 1.52, 4.25, 9.98])
+
+def func(t, p, e):
+    return p / (1 - e * np.cos(t))
+
+res = optimize.curve_fit(func, xdata = fi, ydata = r)[0]
+print(res)
+
+fig1,ax1 = plt.subplots()
+ax1 = plt.axes(projection='polar')
+plt.plot(fi, r, 'r*')
+
+xx = np.linspace(0, 2*math.pi, 100)
+plt.plot(xx, func(xx, res[0], res[1]))
+plt.show()"""
+
+#########################
+# Gyogyszerkoncentracio
+"""
+data = np.loadtxt(
+    "drug.txt",
+    delimiter=',',
+    dtype=float
+)
+
+def bateman(t, lambda1, lambda2, C):
+    if lambda1 != lambda2:
+        return C * lambda1 / (lambda2 - lambda1) * (np.exp(-lambda1 * t) - np.exp(-lambda2 * t))
+    return C * lambda1 * np.exp(- lambda1 * t)
+
+res = optimize.curve_fit(bateman, xdata=data[:, 0], ydata=data[:, 1])[0]
+
+print(res)
+plt.plot(data[:, 0], data[:, 1], 'r*')
+xx = np.linspace(0, 20, 100)
+plt.plot(xx, bateman(xx, res[0], res[1], res[2]))
+plt.show()
+"""
+######################
+# Kör
+
+data = np.loadtxt(
+    "circle.txt",
+    dtype=float
+)
+
+
+def circle(x):
+    return (data[:,0] - x[0])**2 + (data[:, 1] - x[1])**2 - x[2]**2
+
+res = optimize.least_squares(circle, np.ones(3)).x
+print(res)
+
+plt.plot(data[:,0], data[:, 1], 'r*')
+plt.axis("equal")
+
+alpha = np.linspace(0, 2*math.pi)
+
+xx = res[0] + res[2] * np.cos(alpha)
+yy = res[1] + res[2] * np.sin(alpha)
+
+plt.plot(xx, yy, 'b')
+plt.plot(res[0], res[1], 'k+')
+plt.title("Körvonal kirajzolása")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.show()

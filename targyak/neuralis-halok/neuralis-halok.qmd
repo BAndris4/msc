@@ -34,15 +34,27 @@ Ez a tananyag jelenleg kidolgozás alatt áll.
 ```{=html}
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+  const sidebar = document.getElementById("quarto-margin-sidebar");
   const toc = document.getElementById("TOC");
   const title = document.querySelector("#TOC .toc-title");
   const list = document.getElementById("custom-toc-list");
 
-  if (title) {
-    title.addEventListener("click", function () {
+  if (sidebar && sidebar.parentElement !== document.body) {
+    document.body.appendChild(sidebar);
+  }
+
+  if (title && toc) {
+    title.addEventListener("click", function (e) {
+      e.stopPropagation();
       toc.classList.toggle("toc-collapsed");
     });
   }
+
+  document.addEventListener("click", function (e) {
+    if (toc && sidebar && !sidebar.contains(e.target)) {
+      toc.classList.add("toc-collapsed");
+    }
+  });
 
   const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2");
   let currentH1List = null;

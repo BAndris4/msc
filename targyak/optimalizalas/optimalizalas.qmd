@@ -26,6 +26,7 @@ resources:
   - "animacio_newton_rosenbrock.html"
   - "animacio_buntetofuggveny.html"
   - "animacio_jel_simitas.html"
+  - "animacio_minibatch_sgd.html"
 ---
 
 <aside id="quarto-margin-sidebar">
@@ -2516,9 +2517,11 @@ $f(w) = \frac{1}{n}\sum_{i=1}^n (\hat{y}^{(i)} - y^{(i)})^2$, ami MSE vagyis át
 
 ::: {.callout-caution title="Magyarázat" collapse="true"}
 
-Az SGD képlete abban külnöbözik, hogy nem az összes tanulóadat gradiensét számítja ki, hanem csak egyet. Ezáltal a lépések gyorsabbak lesznek, de zajosabbak is. Az SGD gyakran gyorsabban konvergál, különösen nagy adathalmazok esetén, mivel nem kell minden adatot feldolgozni minden iterációban.
-
-Az epoch azt jelenti, hogy az összes tanulóadatot egyszer feldolgoztuk. Az SGD során minden epoch után a tanulóadatokat keverjük, hogy a gradiens becslés ne legyen torzított. Általában több epochot futtatunk, hogy a súlyvektor konvergáljon a minimumhoz.
+- **Mi a baj a sima gradiens módszerrel?** Ha van pl. $n = 100\,000$ adatod, a sima gradiens módszer **egyetlen** súlyfrissítéshez mind a $100\,000$ adat gradiensét kiszámolja és átlagolja. Mire egyet lép, rengeteg idő és memória megy el.
+- **Mit csinál helyette az SGD?** Nem várja meg az összes adatot: fog **1 darab** mintát, kiszámolja csak annak a gradiensét, és **azonnal lép egyet** a $w$-vel. Így mire a sima gradiens módszer *egyet* lépne, az SGD már **$n$-szer frissítette** a súlyokat!
+- **Miért zajos?** Egyetlen minta gradiense néha félrevihet (cikázik a lépés), de átlagosan jó irányba tart — sőt, a kis zaj segít átugrani a sekély lokális minimumokat is.
+- **Mi az az 1 epoch?** Amikor az összes $n$ tanulóadat pontosan egyszer sorra került (azaz SGD-nél $1\text{ epoch} = n$ darab lépés).
+- **Miért keverjük (*shuffle*) minden epoch előtt?** Ha az adatok sorrendben maradnának (pl. elöl az összes 0-s, hátul az 1-es osztály), a súlyok félrehúznának és oszcillálnának. A keverés biztosítja, hogy a gradiensbecslés torzítatlan maradjon.
 
 :::
 
@@ -2536,9 +2539,23 @@ $$w = w - \frac{\alpha}{m} \sum_{i \in N_j} \nabla f_i(w)$$
 :::
 
 ::: {.callout-caution title="Magyarázat" collapse="true"}
-Az történik, hogy a teljes tanulóadat halmazt kisebb részhalmazokra bontjuk (kis csomagokra), és minden iterációban csak egy részhalmazt használunk a gradiens számításához. 
 
-Például, ha 12 tanulóadatunk van, és 3 elemű mini-batch-eket használunk, akkor az első iterációban az első 3 adatot használjuk, a második iterációban a következő 3-at, és így tovább. Ezáltal a memóriaigény csökken, mivel nem kell az összes adatot egyszerre betölteni.
+- **Arany középút (Full-Batch és SGD között):** míg a sima gradiens módszer az összes $N$ adatot átlagolja egy lépéshez (lassú, nagy memóriaigény), az SGD pedig csak $1$ adat alapján lép (nagyon zajos, cikázik), a **Mini-batch SGD** kis csomagokban ($m$ elem, pl. $32, 64$) dolgozik.
+- **Hogyan néz ki egy epoch?** Ha $N = 12$ adatod van és $m = 3$ a batch méret:
+  1. Az epoch elején **megkevered** a $12$ adatot.
+  2. Felosztod $K = 12 / 3 = 4$ db csomagra ($N_1, N_2, N_3, N_4$).
+  3. Az 1. lépésben az $N_1$ csomag $3$ adatának átlagolt gradiensével lépsz, a 2. lépésben az $N_2$-vel, és így tovább — így **4 lépés után letelik 1 epoch**.
+- **Miért jobb a gyakorlatban?** Sokkal kisebb a memóriaigény, kihasználja a vektoros/mátrixos párhuzamosítást, és a $m$ elem átlagolása miatt a lépések **sokkal simábbak**, mint a tiszta SGD-nél.
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| eval: true
+
+from IPython.display import HTML
+HTML('<iframe src="animacio_minibatch_sgd.html" width="100%" height="470" scrolling="no" style="border:none; overflow:hidden; display:block; margin:0 auto; max-width:960px;"></iframe>')
+```
 
 :::
 
@@ -2569,7 +2586,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 data = np.loadtxt(
-    "pontok200E.txt",
+    "kodok/pontok200E.txt",
     dtype=float,
 )
 
@@ -2771,7 +2788,7 @@ import numpy as np
 
 # 1. Adatok betöltése
 data = np.loadtxt(
-    "C:/Users/András/Desktop/msc/targyak/optimalizalas/pontok200E.txt",
+    "kodok/pontok200E.txt",
     dtype=float,
 )
 
@@ -2953,7 +2970,7 @@ plt.show()
 
 :::
 
-## Skálázás (ezt bebaszva csináltam xdd)
+## Skálázás
 
 ::: {.callout-note title="Jellemzők skálázása"}
 
@@ -2981,18 +2998,1283 @@ data[:, 1] = (data[:, 1] - mval[1]) / sval[1]     # Standardizálás a második 
 
 ```
 :::
+
+# Newton-módszer
+
+::: {.callout-note title="Newton-módszer"}
+
+**Az algoritmus:**  
+
+- $x_0$ adott.
+- $\nabla^2 f(x_k) p_k = -\nabla f(x_k)$, azaz $p_k = -(\nabla^2 f_k)^{-1} \nabla f_k$.
+- $x_{k+1} = x_k + p_k$.
+- Ha $\|\nabla f_k\| < \varepsilon$, akkor leállás.
+
+**Megjegyzések:**  
+
+- A Hesse-mátrix használatával figyelembe vesszük a gradiens változási gyorsaságát (görbületet).
+- Ha az aktuális pontban a Hesse-mátrix nem pozitív definit, akkor az irány nem feltétlenül csökkenő irány.
+- Mivel a kiindulásként használt Taylor-approximáció csak lokálisan ad jó közelítést, így szükség lehet lépéshossz-választásra (vagy a lépéshossz korlátozására).
+- A Hesse-mátrix számítási költsége nagy.
+
+:::
+
+::: {.callout-caution title="Magyarázat" collapse="true"}
+
+- **Miért gyorsabb, mint a sima gradiens?** A sima gradiens csak azt nézi, merre lejt a felület, de nem tudja, mennyire görbül. A Newton-módszer a Hesse-mátrix segítségével minden pontban ráilleszt egy másodfokú paraboloidot a felületre, és **egyből annak az aljára ugrik** — ezért a minimum közelében elképesztően kevés (pár) lépésből célba ér.
+- **Mikor akad el?**
+  1. **Ha a Hesse-mátrix nem pozitív definit** (pl. nyeregpont vagy maximum közelében): a „parabola tetejére” ugrik, vagyis csökkenés helyett felfelé is léphet.
+  2. **Ha túl messze vagyunk a minimumtól:** a lokális közelítés félrevihet, ezért itt is jól jön a visszaléptetéses lépéshossz.
+  3. **Brutális számítási költség:** ha $n$ változód van, minden egyes lépésben ki kell számolnod egy $n \times n$-es Hesse-mátrixot, és meg kell oldanod egy egyenletrendszert (inverzió $\sim \mathcal{O}(n^3)$). Sokváltozós gépi tanulási modelleknél ez kivitelezhetetlen.
+
+:::
+
+## Kvázi-Newton módszerek (BFGS)
+
+::: {.callout-note title="BFGS módszer"}
+
+A Hesse-mátrix (inverze) helyett használjuk annak egy közelítését.
+
+**Broyden–Fletcher–Goldfarb–Shanno (BFGS) módszer:**
+$$x_{k+1} = x_k - \alpha_k H_k \nabla f_k$$
+ahol $H_k$ a Hesse-mátrix inverzének közelítése a $k$-adik lépésben ($H_0 = I$):
+$$H_{k+1} = \left(I - \frac{s_k y_k^T}{y_k^T s_k}\right) H_k \left(I - \frac{y_k s_k^T}{y_k^T s_k}\right) + \frac{s_k s_k^T}{y_k^T s_k}$$
+és $s_k = x_{k+1} - x_k$, illetve $y_k = \nabla f_{k+1} - \nabla f_k$.
+
+:::
+
+::: {.callout-caution title="Magyarázat" collapse="true"}
+
+- **A spórolós Newton:** a BFGS-ben egyáltalán **nincs szükség Hesse-mátrixra és mátrixinverzióra sem**!
+- **Hogyan működik?** $H_0 = I$-vel (egységmátrix) indul, tehát az 1. lépésben pontosan úgy viselkedik, mint a sima gradiens módszer. Utána minden lépés után megnézi, mennyit mozdult ($s_k$) és mennyit változott közben a gradiens ($y_k$) — ebből a két vektorból frissíti a $H_k$ közelítést, így néhány lépés után már szinte ugyanúgy „látja” a görbületet, mint a teljes Newton-módszer.
+
+:::
+
+## Feladat és órai kód
+
+::: {.callout-note title="Feladat"}
+
+Alkalmazzuk a Newton-módszert, illetve a BFGS-t az:
+$$f(x) = \frac{x_1^4}{4} + \frac{x_2^4}{4} + \frac{x_1^3}{3} + \frac{x_2^3}{3} - x_1^2 - x_2^2 + 2$$
+és az
+$$f(x_1, x_2) = 100(x_2 - x_1^2)^2 + (1 - x_1)^2$$
+függvény (**Rosenbrock-függvény**) minimumhelyének közelítésére. Az első függvénynek több lokális minimumhelye és számos nyeregpontja van, a másodiknak egy egyértelmű globális minimumhelye az $[1, 1]$-ben, de az egy hosszú, kanyarodó völgyben helyezkedik el.
+
+:::
+
+::: {.callout-tip title="Órai kód: Newton és BFGS" collapse="true"}
+
+**1. Célfüggvény, gradiens és Hesse-mátrix definiálása**
+
+Megadjuk a Rosenbrock-függvényt ($f(x, y)$), az analitikus gradiensét ($\nabla f(x)$, $2\times 1$-es oszlopvektorként) és a Hesse-mátrixát ($\nabla^2 f(x)$, $2\times 2$-es mátrixként). Az `fv1` lambda azért kell, hogy egyetlen 2 elemű vektorral (`x = [x_0, x_1]`) is hívhassuk `fv`-t.
+
+```python
+import matplotlib.pyplot as plt
+from matplotlib import cm
+import numpy as np
+
+# A Rosenbrock-célfüggvény
+def fv(x, y):
+    return 100 * (y - x**2)**2 + (1 - x)**2
+
+# A célfüggvény gradiense (2x1-es oszlopvektorként visszaadva)
+def fvgrad(x):
+    return np.array([
+        [-400 * x[0, 0] * (x[1, 0] - x[0, 0]**2) - 2 * (1 - x[0, 0])],
+        [200 * (x[1, 0] - x[0, 0]**2)]
+    ])
+
+# A célfüggvény 2x2-es Hesse-mátrixa (másodrendű parciális deriváltak)
+def fvhesse(x):
+    return np.array([
+        [1200 * x[0, 0]**2 - 400 * x[1, 0] + 2, -400 * x[0, 0]],
+        [-400 * x[0, 0], 200]
+    ])
+
+# Csomagoló függvény, ami vektoros bemenetet vár
+fv1 = lambda x: fv(x[0], x[1])
+```
+
+**2. Visszaléptetéses lépéshossz-választó (`backtrack`)**
+
+A BFGS-nél nem léphetünk vakon $\alpha = 1$-gyel, mert túllőhetünk a minimumon. A `backtrack` az Armijo-feltételt ellenőrzi: ha az új pontban nem csökkent eléggé a függvényérték, felezi (`rho = 0.5`) a lépéshosszt.
+
+```python
+def backtrack(fun, x, g, p, alfa=0.5, c=1e-4, rho=0.5):
+    # Amíg az új pontban a függvényérték nagyobb, mint az Armijo-korlát, csökkentjük alfa-t
+    while fun(x + alfa * p) > fun(x) + alfa * c * np.transpose(g(x)) @ p:
+        alfa = rho * alfa
+    return alfa
+```
+
+**3. Egzakt Newton-módszer (`newtonm`)**
+
+A bemeneti `x0` listából $2\times 1$-es oszlopvektort csinál (`x0[:, np.newaxis]`), majd minden lépésben kiszámítja a pontos Hesse-mátrix inverzét (`np.linalg.inv(hfv(x0))`) és megszorozza a gradienssel, amíg $\|\nabla f\| > \text{tol}$ és el nem éri a `n` lépéskorlátot.
+
+```python
+def newtonm(fun, gfv, hfv, x0, n, tol):
+    x0 = np.array(x0)                  # Listából NumPy tömböt készítünk
+    x0 = x0[:, np.newaxis]             # 2D oszlopvektorrá alakítjuk (2, 1)
+
+    k = 0                              # Lépésszámláló
+    g = gfv(x0)                        # Kezdő gradiens
+    pontok = x0                        # Bejárt pontok mátrixa (minden oszlop egy lépés)
+    fval = [fun(x0)]                   # Célfüggvény értékei lépésenként
+
+    while (np.linalg.norm(g) > tol) and k < n:
+        x0 = x0 - np.linalg.inv(hfv(x0)) @ g   # Newton-lépés a Hesse-inverzzel
+        g = gfv(x0)                            # Új gradiens az új pontban
+        k += 1
+        pontok = np.append(pontok, x0, axis=1) # Új pont hozzáfűzése oszlopként
+        fval.append(fun(x0))
+
+    return pontok, fval, k
+```
+
+**4. BFGS kvázi-Newton módszer (`bfgsm`)**
+
+Itt nem számolunk Hesse-mátrixot! Az inverz Hesse közelítését (`H`) az egységmátrixról (`np.identity`) indítjuk, majd minden lépésben:
+1. Kiszámoljuk az irányt (`p = -H @ g`) és a lépéshosszt (`backtrack`).
+2. Eltároljuk a megtett elmozdulást (`s = a * p`) és a gradiensváltozást (`y = g1 - g`).
+3. Frissítjük a `H` mátrixot a BFGS-formulával.
+
+```python
+def bfgsm(fun, gfv, x0, alfa0, n, tol):
+    x0 = np.array(x0)
+    x0 = x0[:, np.newaxis]             # Oszlopvektorrá alakítás
+    k = 0
+    g = gfv(x0)
+    pontok = x0
+    fval = [fun(x0)]
+
+    H = np.identity(len(x0))           # Kezdeti Hesse-inverz közelítés: egységmátrix (I)
+    E = np.identity(len(x0))           # Egységmátrix a frissítő képlethez
+    alfa = []                          # Választott lépéshosszok naplózása
+
+    while (np.linalg.norm(g) > tol) and k < n:
+        p = -H @ g                                 # Keresési irány a közelített Hesse-inverzzel
+        a = backtrack(fun, x0, gfv, p, alfa0)      # Optimális lépéshossz visszaléptetéssel
+        alfa.append(a)
+
+        s = a * p                                  # Megtett lépésvektor (s_k = x_{k+1} - x_k)
+        x1 = x0 + s                                # Új pont
+        g1 = gfv(x1)                               # Új gradiens
+        k += 1
+        pontok = np.append(pontok, x1, axis=1)
+        fval.append(fun(x1))
+
+        y = g1 - g                                 # Gradiensváltozás (y_k = grad_{k+1} - grad_k)
+        c = np.transpose(y) @ s                    # Skaláris szorzat a nevezőbe (y_k^T * s_k)
+        # BFGS frissítő formula (H_{k+1})
+        H = (E - s @ np.transpose(y) / c) @ H @ (E - y @ np.transpose(s) / c) + s @ np.transpose(s) / c
+
+        x0 = x1
+        g = g1
+
+    return pontok, fval, k, alfa
+```
+
+**5. Futtatás és ábrázolás a Rosenbrock-függvényen**
+
+Mindkét módszert a `[-1.2, 1]` kezdőpontból indítjuk $10^{-8}$ toleranciával, majd kirajzoljuk a bejárt utat a szintvonalakon (piros: Newton, kék: BFGS) és a célfüggvény csökkenését.
+
+```python
+# Mindkét módszer futtatása [-1.2, 1] kezdőpontból
+p, f, m = newtonm(fv1, fvgrad, fvhesse, [-1.2, 1], 400, 1e-8)
+p2, f2, m2, alfa = bfgsm(fv1, fvgrad, [-1.2, 1], 0.5, 400, 1e-8)
+
+print('Newton lépések száma:', m)
+print('BFGS lépések száma:', m2)
+
+# Szintvonalak és trajektóriák kirajzolása
+xx = np.linspace(-1.5, 2, 100)
+yy = np.linspace(-3.5, 4, 100)
+xmatrix, ymatrix = np.meshgrid(xx, yy)
+zmatrix = fv(xmatrix, ymatrix)
+
+plt.contour(xmatrix, ymatrix, zmatrix, levels=np.linspace(0, 1500, 25))
+plt.plot(p[0, :], p[1, :], c='r', label='Newton')
+plt.plot(p2[0, :], p2[1, :], c='b', label='BFGS')
+plt.legend()
+plt.show()
+```
+
+```{python}
+#| echo: false
+#| message: true
+#| warning: false
+#| cache: true
+#| eval: true
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+def fv(x,y):
+    return 100*(y-x**2)**2+(1-x)**2
+
+def fvgrad(x):
+    return np.array([[-400*x[0,0]*(x[1,0]-x[0,0]**2)-2*(1-x[0,0])],
+                      [200*(x[1,0]-x[0,0]**2)]])
+
+def fvhesse(x):
+    return np.array([[ 1200*x[0,0]**2-400*x[1,0]+2 , -400*x[0,0] ],
+                     [ -400*x[0,0] , 200  ]])
+
+fv1 = lambda x: fv(x[0],x[1])
+
+def backtrack(fun,x,g,p,alfa=0.5,c=1e-4,rho=0.5):
+    while fun(x + alfa * p) > fun(x) + alfa * c* np.transpose(g(x)) @ p:
+        alfa = rho * alfa
+    return alfa
+
+def newtonm(fun,gfv,hfv,x0,n,tol):
+    x0 = np.array(x0)
+    x0 = x0[:,np.newaxis]
+    k = 0
+    g = gfv(x0)  
+    pontok = x0
+    fval = [fun(x0)]
+    while (np.linalg.norm(g) > tol) and k < n:
+        x0 = x0 - np.linalg.inv(hfv(x0)) @ g
+        g = gfv(x0)
+        k+=1
+        pontok = np.append(pontok,x0,axis=1)
+        fval.append(fun(x0))
+    return pontok, fval, k
+
+def bfgsm(fun,gfv,x0,alfa0,n,tol):
+    x0 = np.array(x0)
+    x0 = x0[:,np.newaxis]
+    k = 0
+    g = gfv(x0)
+    pontok = x0
+    fval = [fun(x0)]
+    H = np.identity(len(x0))
+    E = np.identity(len(x0))
+    alfa=[]
+    while (np.linalg.norm(g) > tol) and k < n:
+        p =  -H @ g
+        a = backtrack(fun,x0,gfv,p,alfa0)
+        alfa.append(a)
+        s = a * p
+        x1 = x0 + s
+        g1 = gfv(x1)
+        k+=1
+        pontok = np.append(pontok,x1,axis=1)
+        fval.append(fun(x1))
+        y = g1 - g
+        c = np.transpose(y)@ s
+        H = (E - s @ np.transpose(y) / c) @ H @ (E - y @ np.transpose(s) / c) + s @ np.transpose(s) / c
+        x0 = x1
+        g = g1
+    return pontok, fval, k, alfa
+
+p, f, m = newtonm(fv1,fvgrad,fvhesse,[-1.2,1],400,1e-8)
+p2, f2, m2, alfa = bfgsm(fv1,fvgrad,[-1.2,1],0.5,400,1e-8)
+
+print('Newton lépések száma:', m)
+print('BFGS lépések száma:', m2)
+
+xx = np.linspace(-1.5,2,100)
+yy = np.linspace(-3.5,4,100)
+xmatrix, ymatrix = np.meshgrid(xx, yy)
+zmatrix= fv(xmatrix,ymatrix)
+
+plt.contour(xmatrix,ymatrix,zmatrix,levels=np.linspace(0,1500,25))
+plt.plot(p[0,:],p[1,:],c='r', label='Newton')
+plt.plot(p2[0,:],p2[1,:],c='b', label='BFGS')
+plt.legend()
+plt.show()
+
+plt.plot(np.linspace(0,m,m+1),f,c='r')
+plt.xlabel('lepesek szama')
+plt.ylabel('fuggvenyertek')
+plt.title('Newton')
+plt.show()
+
+plt.plot(np.linspace(0,m2,m2+1),f2,c='r')
+plt.xlabel('lepesek szama')
+plt.ylabel('fuggvenyertek')
+plt.title('BFGS')
+plt.show()
+```
+
+:::
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| eval: true
+
+from IPython.display import HTML
+HTML('<iframe src="animacio_newton_rosenbrock.html" width="100%" height="480" scrolling="no" style="border:none; overflow:hidden; display:block; margin:0 auto; max-width:880px;"></iframe>')
+```
+
+# Feltételes optimalizálás
+
+::: {.callout-note title="Feltételes optimalizálás"}
+
+**A feladat:**
+Keressük: 
+$$\min_{x \in \mathbb{R}^n} f(x) \quad \text{amikor} \quad \begin{cases} c_i(x) = 0, & i \in \mathcal{E} \\ c_i(x) \le 0, & i \in \mathcal{I} \end{cases}$$
+ahol $f$ és $c_i$ sima, valós értékű függvények.
+
+- $f : \mathbb{R}^n \to \mathbb{R}$: **célfüggvény**
+- $c_i : \mathbb{R}^n \to \mathbb{R}$: **feltételfüggvények**
+- $\Omega = \{x \in \mathbb{R}^n : c_i(x) = 0 \text{ ha } i \in \mathcal{E},\; c_i(x) \le 0 \text{ ha } i \in \mathcal{I}\}$: **megengedett tartomány**
+- $x$ megengedett, ha $x \in \Omega$.
+
+:::
+
+::: {.callout-caution title="Magyarázat" collapse="true"}
+
+**Hogyan kell kiolvasni a képletet?**  
+Keressük azt az $n$-dimenziós $x$ vektort, amelyre az $f(x)$ célfüggvény értéke a legkisebb, miközben minden $i \in \mathcal{E}$ egyenlőségi feltételre $c_i(x) = 0$, és minden $i \in \mathcal{I}$ egyenlőtlenségi feltételre $c_i(x) \le 0$ teljesül.
+
+**Mit jelentenek a jelölések?**
+
+- $\min_{x \in \mathbb{R}^n} f(x)$: az $n$-változós $f$ függvény minimumát keressük.
+- $\mathcal{E}$ (*Equality*): az **egyenlőségi feltételek** sorszámai (pl. $x_1 + x_2 - 2 = 0$, vagyis a pontnak pontosan ezen a görbén/egyenesen kell lennie).
+- $\mathcal{I}$ (*Inequality*): az **egyenlőtlenségi feltételek** sorszámai. Szabványosan mindig $\le 0$ alakra rendezzük őket (ha valami $\ge 0$, egyszerűen megszorozzuk $-1$-gyel).
+- **Sima, valós értékű függvény:** $f$ és $c_i$ is egyetlen valós számot ad vissza (nem vektort), és nem törik meg / nincs ugrása (differenciálható), így tudunk belőlük gradienst és Hesse-mátrixot számolni.
+- **Lényeg:** most **falak (korlátok)** közé vagyunk szorítva — hiába van $\Omega$-n kívül egy még mélyebb minimum, oda tilos kilépni, ezért az optimum gyakran az egyik korlát peremén akad el.
+
+:::
+
+## Aktív és inaktív feltételek
+
+::: {.callout-note title="Aktív és inaktív feltétel"}
+
+Egy $x^*$ megengedett pont esetén a $c(x) \le 0$ feltétel:  
+
+- **aktív**, ha $c(x^*) = 0$ (a megoldás pontosan a korlát peremén van),
+- **inaktív**, ha $c(x^*) < 0$ (a megoldás a tartomány belsejében van, távol a korláttól).
+
+**Példa:**  
+
+Keressük az $f(x) = (x_1 - 1)^2 + x_2 - 2$ függvény minimumhelyét az
+$$x_1 + x_2 - 2 \le 0, \qquad (x_1 + 1)^2 + x_2^2 \le 9$$
+feltételek mellett! A minimumhelyen a második feltétel (**piros kör**) **aktív**, az első (**fekete egyenes**) **inaktív**.
+
+:::
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import minimize, LinearConstraint, NonlinearConstraint
+
+def f_ex(x1, x2):
+    return (x1 - 1)**2 + x2 - 2
+
+def c_lin(x1, x2):
+    return x1 + x2 - 2
+
+def c_circ(x1, x2):
+    return (x1 + 1)**2 + x2**2 - 9
+
+res_ex = minimize(
+    lambda x: f_ex(x[0], x[1]),
+    [0.0, 0.0],
+    method="trust-constr",
+    constraints=[
+        LinearConstraint([1, 1], -np.inf, 2),
+        NonlinearConstraint(lambda x: c_circ(x[0], x[1]), -np.inf, 0),
+    ],
+)
+x_opt = res_ex.x
+
+xx = np.linspace(-4.8, 3.8, 250)
+yy = np.linspace(-4.2, 4.2, 250)
+X, Y = np.meshgrid(xx, yy)
+Z = f_ex(X, Y)
+feasible = (c_lin(X, Y) <= 0) & (c_circ(X, Y) <= 0)
+
+fig, ax = plt.subplots(figsize=(8.2, 5.2))
+ax.set_facecolor("#faf8f5")
+
+# Megengedett tartomány satírozása
+ax.contourf(X, Y, feasible.astype(float), levels=[0.5, 1.5], colors=["#22c55e"], alpha=0.16)
+# Célfüggvény szintvonalai
+cs = ax.contour(X, Y, Z, levels=16, alpha=0.65, linewidths=1.0)
+ax.clabel(cs, inline=True, fontsize=7.5, fmt="%.1f")
+
+# Korlátok határai
+ax.contour(X, Y, c_lin(X, Y), levels=[0.0], colors=["#111827"], linewidths=2.0)
+ax.contour(X, Y, c_circ(X, Y), levels=[0.0], colors=["#dc2626"], linewidths=2.2)
+
+# Jelmagyarázat proxy-k
+ax.plot([], [], color="#22c55e", lw=7, alpha=0.3, label=r"Megengedett tartomány ($\Omega$)")
+ax.plot([], [], color="#111827", lw=2.0, label=r"$c_1(x)=0$ (inaktív: $c_1(x^*) < 0$)")
+ax.plot([], [], color="#dc2626", lw=2.2, label=r"$c_2(x)=0$ (aktív: $c_2(x^*) = 0$)")
+
+# Minimumhely és a két gradiensvektor
+ax.plot(x_opt[0], x_opt[1], "bo", markersize=8, zorder=6, label=f"Optimum $x^* = [{x_opt[0]:.2f}, {x_opt[1]:.2f}]$")
+
+# Gradiensek x*-ban: grad f = [2(x1-1), 1], grad c2 = [2(x1+1), 2*x2]
+gf = np.array([2 * (x_opt[0] - 1), 1.0])
+gc2 = np.array([2 * (x_opt[0] + 1), 2 * x_opt[1]])
+ax.quiver(x_opt[0], x_opt[1], -gf[0], -gf[1], angles="xy", scale_units="xy", scale=1.0,
+          color="#2563eb", width=0.007, zorder=7, label=r"$-\nabla f(x^*)$ (csökkenés iránya)")
+ax.quiver(x_opt[0], x_opt[1], 0.35 * gc2[0], 0.35 * gc2[1], angles="xy", scale_units="xy", scale=1.0,
+          color="#dc2626", width=0.007, zorder=7, label=r"$\nabla c_2(x^*)$ (tartományból kifelé)")
+
+ax.set_xlim(-4.5, 3.5)
+ax.set_ylim(-4.0, 4.0)
+ax.set_aspect("equal")
+ax.set_xlabel("$x_1$"); ax.set_ylabel("$x_2$")
+ax.set_title(r"Aktív vs. inaktív feltétel és a gradiensek egyensúlya $x^*$-ban")
+ax.legend(loc="upper right", fontsize=8, framealpha=0.92)
+ax.grid(True, ls=":", color="#d3c7be", alpha=0.6)
+plt.tight_layout()
+plt.show()
+```
+
+## Lagrange-függvény és KKT feltételek
+
+::: {.callout-note title="Lagrange-függvény és KKT feltételek"}
+
+A feltételes minimalizálási feladat **Lagrange-függvénye**:
+$$\mathcal{L}(x, \lambda) = f(x) + \sum_{i \in \mathcal{E} \cup \mathcal{I}} \lambda_i c_i(x)$$
+ahol $\lambda_i$ a $c_i$-hez tartozó **Lagrange-multiplikátor**.
+
+**Elsőrendű szükséges feltételek (Karush–Kuhn–Tucker / KKT feltételek):**  
+Tegyük fel, hogy $x^*$ lokális megoldás, $f$ és $c_i$ folytonosan differenciálható, továbbá $x^*$-ban az aktív feltételek gradiensei lineárisan függetlenek. Ekkor létezik olyan $\lambda^*$, hogy:  
+
+- $\nabla_x \mathcal{L}(x^*, \lambda^*) = 0$
+- $c_i(x^*) = 0$ minden $i \in \mathcal{E}$ esetén
+- $c_i(x^*) \le 0$ minden $i \in \mathcal{I}$ esetén
+- $\lambda_i^* \ge 0$ minden $i \in \mathcal{I}$ esetén
+- $\lambda_i^* c_i(x^*) = 0$ minden $i \in \mathcal{E} \cup \mathcal{I}$ esetén
+
+**A $\lambda_i^* c_i(x^*) = 0$ feltétel jelentése:**  
+
+- Ha a minimumhelyen egy egyenlőtlenséggel adott feltétel **inaktív**, akkor a megfelelő Lagrange-multiplikátor **0**.
+- Ha egy egyenlőtlenséghez tartozó Lagrange-multiplikátor a minimumhelyen **pozitív**, akkor a feltétel **aktív**.
+
+**Numerikus példa eredménye:**  
+$$x^* = \begin{bmatrix} 0.6661 \\ -2.4948 \end{bmatrix}, \qquad f^* = -4.3833, \qquad \lambda^* = \begin{bmatrix} 5.2236 \cdot 10^{-9} \\ 0.2004 \end{bmatrix}$$
+
+:::
+
+::: {.callout-caution title="Magyarázat: Mit jelent a Lagrange-függvény és az 5 KKT feltétel?" collapse="true"}
+
+**Miért kell egyáltalán a Lagrange-függvény?**  
+Korlátok nélkül elég volt, hogy $\nabla f(x^*) = 0$ (lapos a völgy alja). Korlátokkal viszont a minimum általában egy **falon** ül, ahol a függvény még lefelé lejt ($\nabla f(x^*) \ne 0$), csak a fal nem enged tovább. A Lagrange-függvény úgy olvasztja össze a célt és a falakat ($\mathcal{L} = f + \sum \lambda_i c_i$), hogy mégis fel tudjunk írni egy „derivált = 0” egyensúlyt.
+
+**Az 5 KKT feltétel emberi nyelven:**
+
+1. **$\nabla_x \mathcal{L}(x^*, \lambda^*) = 0$ (Erőegyensúly):**  
+   Kifejtve: $-\nabla f(x^*) = \sum \lambda_i^* \nabla c_i(x^*)$. A célfüggvény húzóereje (kék nyíl a fenti ábrán) és az aktív fal visszatartó ereje (piros nyíl) **pontosan egy egyenesbe esik és kiegyenlíti egymást** — ezért nem tudsz már egyik irányba sem csúszni a fal mentén.
+2. **$c_i(x^*) = 0$ ($i \in \mathcal{E}$) és $c_i(x^*) \le 0$ ($i \in \mathcal{I}$):**  
+   A megoldás tényleg a **megengedett tartományon belül** van (nem léptünk át a falon).
+3. **$\lambda_i^* \ge 0$ ($i \in \mathcal{I}$):**  
+   A fal csak **visszafelé** nyomhat a megengedett térbe, nem „húzhat ki” a tiltott zónába — ezért nem lehet negatív a multiplikátor.
+4. **$\lambda_i^* c_i(x^*) = 0$ (Komplementaritás – „vagy a falon vagy, vagy $\lambda = 0$”):**  
+   Két szám szorzata csak akkor $0$, ha legalább az egyik $0$:
+   - Ha **távol vagy a faltól** ($c_i(x^*) < 0$, inaktív) $\implies$ a fal nem tart vissza $\implies$ **$\lambda_i^* = 0$** (a példában a fekete egyenes: $\lambda_1^* \approx 5.22 \cdot 10^{-9} \approx 0$).
+   - Ha **a fal visszatart** ($\lambda_i^* > 0$) $\implies$ kötelezően **rajta állsz a falon** ($c_i(x^*) = 0$, aktív; a példában a piros kör: $\lambda_2^* = 0.2004$).
+
+**Mire jó még a $\lambda_i^*$ számszerű értéke?**  
+Megmutatja az adott korlát **érzékenységét (árnyékárát)**: mennyivel javulna $f^*$, ha egy egységgel lazítanánk a korláton. Mivel $\lambda_2^* = 0.2004$, a kör tágítása csökkentené $f^*$-ot, míg a fekete egyenes tologatása $0$-t számít.
+
+:::
+
+## Feladat és órai kód
+
+::: {.callout-note title="Feladat"}
+
+A `scipy.optimize.minimize` függvénye segítségével keresse meg az
+$$f(x) = 4x_1^2 - x_1 - x_2 - 2.5$$
+függvény minimumhelyét a
+$$-1.5x_1^2 + x_2^2 + 2x_1 - 1 \ge 0, \qquad 2x_1^2 + x_2^2 - 2x_1 - 4.25 \le 0$$
+korlátozó feltételek esetén! Rajzoltassa ki a célfüggvény szintvonalait, a megengedett tartományt és a minimumhelyet! Melyik feltétel aktív? Ellenőrizze és értelmezze a megfelelő Lagrange-multiplikátorok értékét!
+
+:::
+
+::: {.callout-tip title="Órai kód: Feltételes optimalizálás (constr_opt.py)" collapse="true"}
+
+**1. Az első példa megoldása lineáris és nemlineáris korláttal (`LinearConstraint`, `NonlinearConstraint`)**
+
+Az első egyenlőtlenség ($x_1 + x_2 \le 2$) lineáris, ezért a `LinearConstraint([1, 1], -np.inf, 2)` objektummal adjuk meg. A kör ($c_1(x) \le 0$) nemlineáris, ezért `NonlinearConstraint`-ot használunk. A `trust-constr` algoritmus visszaadja az optimumot (`res.x`) és a Lagrange-multiplikátorokat (`res.v`).
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.optimize import minimize, NonlinearConstraint, LinearConstraint
+
+# Célfüggvény és nemlineáris feltétel (c1 <= 0)
+def objfun(x, y):
+    return (x - 1) ** 2 + y - 2
+
+objfunb = lambda x: objfun(x[0], x[1])
+
+def c1(x, y):
+    return (x + 1) ** 2 + y ** 2 - 9
+
+constr = lambda x: c1(x[0], x[1])
+
+# Lineáris (x1 + x2 <= 2) és nemlineáris (c1 <= 0) korlátok összeállítása
+linear_constraint = LinearConstraint([1, 1], -np.inf, 2)
+nonlinear_constraint = NonlinearConstraint(constr, -np.inf, 0)
+
+# Optimalizálás trust-constr módszerrel (ez adja vissza a Lagrange-multiplikátorokat res.v-ben)
+res = minimize(objfunb, [0., 0.], method='trust-constr', constraints=[linear_constraint, nonlinear_constraint])
+print(f'A minimumhely: {res.x}')
+print(f'Lagrange-multiplikátorok: lineáris={res.v[0]}, nemlineáris={res.v[1]}')
+```
+
+**2. A feladatának megoldása (két nemlineáris korláttal)**
+
+Mindkét korlátot egyetlen vektoros függvénybe (`cons1b`) csomagoljuk: az első korlát $\ge 0$ (`[0.0, np.inf]`), a második $\le 0$ (`[-np.inf, 0.0]`).
+
+```python
+def c_obj(x, y):
+    return 4 * x ** 2 - x - y - 2.5
+
+def cons1(x, y):
+    return -1.5 * x ** 2 + y ** 2 + 2 * x - 1     # >= 0 feltétel
+
+def cons2(x, y):
+    return 2 * x ** 2 + y ** 2 - 2 * x - 4.25      # <= 0 feltétel
+
+c_obj2 = lambda x: c_obj(x[0], x[1])
+cons1b = lambda x: [cons1(x[0], x[1]), cons2(x[0], x[1])]
+
+# Alsó és felső határok a két korlátra: c1 >= 0, c2 <= 0
+nonlin_c = NonlinearConstraint(cons1b, [0.0, -np.inf], [np.inf, 0.0])
+res2 = minimize(c_obj2, [0., 0.], method='trust-constr', constraints=nonlin_c)
+
+print(f'Minimumhely: {res2.x}')
+print(f'Lagrange-multiplikátorok: {res2.v}')
+```
+
+```{python}
+#| echo: false
+#| message: true
+#| warning: false
+#| cache: true
+#| eval: true
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.optimize import minimize, NonlinearConstraint, LinearConstraint
+
+def objfun(x, y):
+    return (x - 1) ** 2 + y - 2
+
+objfunb = lambda x: objfun(x[0], x[1])
+
+def c1(x, y):
+    return (x + 1) ** 2 + y ** 2 - 9
+
+constr = lambda x: c1(x[0], x[1])
+
+linear_constraint = LinearConstraint([1, 1], -np.inf, 2)
+nonlinear_constraint = NonlinearConstraint(constr, -np.inf, 0)
+res = minimize(objfunb, [0., 0.], method='trust-constr', constraints=[linear_constraint, nonlinear_constraint])
+print('1. Példa minimumhely:', res.x)
+print(f'Lagrange-multiplikátorok: lineáris = {res.v[0]}, nemlineáris = {res.v[1]}')
+
+def c_obj(x, y):
+    return 4 * x ** 2 - x - y - 2.5
+
+def cons1(x, y):
+    return -1.5 * x ** 2 + y ** 2 + 2 * x - 1
+
+def cons2(x, y):
+    return 2 * x ** 2 + y ** 2 - 2 * x - 4.25
+
+c_obj2 = lambda x: c_obj(x[0], x[1])
+cons1b = lambda x: [cons1(x[0], x[1]), cons2(x[0], x[1])]
+nonlin_c = NonlinearConstraint(cons1b, [0.0, -np.inf], [np.inf, 0.0])
+res2 = minimize(c_obj2, [0., 0.], method='trust-constr', constraints=nonlin_c)
+
+print('\n2. Feladat minimumhely:', res2.x)
+print('Lagrange-multiplikátorok:', res2.v)
+
+xx = np.linspace(-3, 3, 150)
+yy = xx.copy()
+X, Y = np.meshgrid(xx, yy)
+feasible2 = (cons1(X, Y) >= 0) & (cons2(X, Y) <= 0)
+
+fig, ax = plt.subplots(figsize=(7.2, 5.0))
+ax.contourf(X, Y, feasible2.astype(float), levels=[0.5, 1.5], colors=["#22c55e"], alpha=0.16)
+ax.contour(X, Y, c_obj(X, Y), levels=15, cmap="Blues", alpha=0.6)
+ax.contour(X, Y, cons1(X, Y), levels=[0.0], colors="red", linewidths=2)
+ax.contour(X, Y, cons2(X, Y), levels=[0.0], colors="black", linewidths=2)
+ax.plot(res2.x[0], res2.x[1], "bo", markersize=8, label=f"Minimum: [{res2.x[0]:.3f}, {res2.x[1]:.3f}]")
+ax.plot([], [], color="red", lw=2, label=r"$c_1(x)=0$ (inaktív)")
+ax.plot([], [], color="black", lw=2, label=r"$c_2(x)=0$ (aktív)")
+ax.plot([], [], color="#22c55e", lw=6, alpha=0.3, label=r"Megengedett tartomány ($\Omega$)")
+ax.set_aspect("equal")
+ax.set_title("Trust-constr megoldás és korlátok")
+ax.legend(loc="lower right", fontsize=8.5)
+ax.grid(True, ls=":", alpha=0.5)
+plt.tight_layout()
+plt.show()
+```
+
+:::
+
+# Legkisebb négyzetes feladatok
+
+## Miről szól ez, és mi az a lineáris legkisebb négyzetek?
+
+::: {.callout-note}
+### Az alapfeladat
+
+Van $m$ darab mérésünk (például $(t_i, y_i)$ pontok), és szeretnénk rájuk fektetni egy görbét, ami valamilyen $w$ paraméterektől függ. Azt nézzük meg, hogy az egyes pontokban **mennyivel lőttünk mellé** — ez a hibavektor (más néven reziduálvektor):
+$$r(w) = \begin{bmatrix} r_1(w) \\ r_2(w) \\ \vdots \\ r_m(w) \end{bmatrix}, \qquad \text{ahol } r_i(w) = F(t_i; w) - y_i.$$
+
+Azt akarjuk, hogy ezeknek a hibáknak a **négyzetösszege** (az $\frac{1}{2}$-es szorzó csak azért van, hogy deriváláskor szép legyen) a lehető legkisebb legyen:
+$$\min_{w \in \mathbb{R}^n} f(w) = \frac{1}{2} \sum_{i=1}^m r_i(w)^2 = \frac{1}{2} \|r(w)\|_2^2.$$
+
+Két eset van:
+
+1. **Lineáris legkisebb négyzetek:** a keresett $w$ paraméterek csak simán szorzóként szerepelnek (azaz $r(w) = Xw - y$).
+2. **Nemlineáris legkisebb négyzetek:** a $w$ paraméterek bonyolultabban vannak benne a képletben (pl. exponenciális kitevőben, szinusz/koszinusz belsejében, tört nevezőjében).
+:::
+
+::: {.callout-note}
+### Bázisfüggvények, $X$ mátrix és a normálegyenlet
+
+Ha a görbénket ismert függvények ($\varphi_1(t), \dots, \varphi_n(t)$) súlyozott összegeként írjuk fel:
+$$F(t; w) = \sum_{j=1}^n w_j \varphi_j(t),$$
+akkor az összes mérési pontban kiszámolt értékeket be tudjuk pakolni egy $X$ mátrixba (ez a tervezési mátrix):
+$$X_{ij} = \varphi_j(t_i) \quad \Longrightarrow \quad X = \begin{bmatrix} \varphi_1(t_1) & \varphi_2(t_1) & \dots & \varphi_n(t_1) \\ \varphi_1(t_2) & \varphi_2(t_2) & \dots & \varphi_n(t_2) \\ \vdots & \vdots & \ddots & \vdots \\ \varphi_1(t_m) & \varphi_2(t_m) & \dots & \varphi_n(t_m) \end{bmatrix}, \qquad y = \begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_m \end{bmatrix}.$$
+
+Így a célfüggvényünk:
+$$f(w) = \frac{1}{2} \|Xw - y\|_2^2.$$
+
+Hol van ennek a minimuma? Ott, ahol a gradiense nulla:
+$$\nabla f(w) = X^T (Xw - y) = X^T X w - X^T y = 0.$$
+
+Ebből jön ki a híres **normálegyenlet**:
+$$X^T X w = X^T y.$$
+
+Ha $X$ oszlopai függetlenek egymástól, akkor $X^T X$ invertálható, és egyetlen lépésben megvan a pontos megoldás:
+$$w^* = (X^T X)^{-1} X^T y.$$
+:::
+
+::: {.callout-caution title="Magyarázat — Mit jelent ez egyszerűen?" collapse="true"}
+- **Miért emeljük négyzetre a hibákat?** Ha csak simán összeadnánk őket, egy $+5$-ös és egy $-5$-ös hiba kiütné egymást, és azt hinnénk, 0 a hiba. A négyzetre emelés minden hibát pozitívvá tesz, simán deriválható marad, és a nagyon nagy mellélövéseket jobban bünteti.
+- **Mi a lényege geometriailag?** Általában sokkal több mérésünk van, mint ismeretlen paraméterünk ($m > n$), ezért nem tudunk olyan görbét húzni, ami *minden* ponton pontosan átmegy. A normálegyenlet azt a görbét találja meg, amelyik a mérési pontoktól összességében a legkisebb négyzetes távolságra van (mintha $y$-t merőlegesen rávetítenénk az $X$ oszlopai által adott síkra/térre).
+- **Mikor akad el a normálegyenlet ($X^T X$ nem invertálható)?**
+  1. **Túl kevés adat ($m < n$):** több paramétert akarunk belőni, mint ahány mérésünk van.
+  2. **Fölösleges/ismétlődő oszlopok az $X$-ben:** két oszlop ugyanazt mondja (egymás többszörösei), vagy nagyon magas fokszámú polinomnál a hatványok már alig különböznek egymástól.
+  3. **Mit csinálunk ilyenkor?** Több adatot gyűjtünk, kidobjuk a felesleges oszlopokat, vagy használunk **regularizációt** (lásd lejjebb).
+- **Tipp kódoláshoz:** Kézzel az `(X.T @ X)^-1` számolása numerikusan pontatlanabb lehet. Pythonban a `np.linalg.lstsq(X, y)` sokkal stabilabb megoldást ad.
+:::
+
+::: {.callout-note}
+### A normálegyenlet ($X^T X w = X^T y$) fontos tulajdonságai
+
+1. **Mindig van megoldása:** Még ha az eredeti $Xw = y$ egyenletrendszer ellentmondásos is (mert több a mérés, mint a paraméter), a normálegyenletnek mindig van legalább egy megoldása.
+2. **Mikor egyértelmű?** Ha $X$ oszlopai függetlenek egymástól, akkor $X^T X$ szimmetrikus, pozitív definit és invertálható. Ilyenkor **pontosan egy** $w^*$ megoldás létezik, és az biztosan globális minimum.
+3. **Kis méret:** $X^T X$ mérete mindig $n \times n$ (csak a paraméterek számától függ, nem a mérésekétől). Hiába van 100\,000 mérésünk, ha 4 paramétert keresünk, csak egy $4 \times 4$-es egyenletrendszert kell megoldani.
+4. **Merőlegességi tulajdonság:** A legjobb $w^*$ esetén a $r = Xw^* - y$ hibavektor merőleges az $X$ minden oszlopára ($X^T r = 0$).
+5. **Numerikus érzékenység:** Az $X^T X$ képzése négyzetre emeli a kondíciószámot (felnagyíthatja a kerekítési hibákat), ezért a gyakorlatban az `np.linalg.lstsq` (QR- vagy SVD-felbontás) stabilabb, mint a közvetlen invertálás.
+:::
+
+---
+
+## Alapfeladatok
+
+::: {.callout-note}
+### Klasszikus bázisfüggvényes illesztések
+
+Adott mérésekre illesszünk:  
+
+1. **Egyenest:** $F(t) = w_0 + w_1 t$
+2. **Másodfokú polinomot:** $F(t) = w_0 + w_1 t + w_2 t^2$
+3. **Harmonikus modellt:** $F(t) = a + b \cos(\pi t) + c \sin(\pi t)$
+
+A 3. feladat tervezési mátrixa:
+$$X = \begin{bmatrix} 1 & \cos(\pi t_1) & \sin(\pi t_1) \\ \vdots & \vdots & \vdots \\ 1 & \cos(\pi t_m) & \sin(\pi t_m) \end{bmatrix}, \qquad w = \begin{bmatrix} a \\ b \\ c \end{bmatrix}.$$
+:::
+
+::: {.callout-tip collapse="true"}
+### Órai kód (1–3. feladat): Polinom és harmonikus illesztés háromféle megoldóval
+
+Az alábbi blokk megmutatja az `np.polyfit`, a kézi normálegyenlet (`np.linalg.solve`), a stabil legkisebb négyzetes megoldó (`np.linalg.lstsq`), valamint a nemlineáris görbeillesztő (`scipy.optimize.curve_fit`) használatát ugyanarra a lineáris feladatra.
+
+```{python}
+#| eval: true
+import numpy as np
+import math
+from scipy import optimize
+import matplotlib.pyplot as plt
+
+# --- 1. feladat: Egyenes illesztése ---
+t = np.array([-2, -1, 0, 1, 2])
+f = np.array([1, 2, 1, 3, 4])
+
+p1 = np.polyfit(t, f, 1)  # [meredekség, tengelymetszet]
+print("1. feladat (egyenes) együtthatók:", np.round(p1, 4))
+
+# --- 2. feladat: Másodfokú polinom illesztése ---
+t2 = np.array([-1, 0, 1, 2, 3])
+f2 = np.array([-2, 1, 2, 1, 0])
+
+p2 = np.polyfit(t2, f2, 2)
+print("2. feladat (parabola) együtthatók:", np.round(p2, 4))
+
+# --- 3. feladat: Harmonikus modell: a + b*cos(pi*t) + c*sin(pi*t) ---
+t3 = np.array([0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75])
+f3 = np.array([1.7, 3.0, 2.7, 1.2, -0.7, -2.1, -1.7, 0.2])
+
+# Tervezési mátrix összeállítása (oszloponként: 1, cos(pi*t), sin(pi*t))
+A = np.vstack((np.ones(len(t3)), np.cos(math.pi * t3), np.sin(math.pi * t3))).T
+
+# 1. módszer: Normálegyenlet közvetlen megoldása (A^T A w = A^T f)
+w_solve = np.linalg.solve(A.T @ A, A.T @ f3[:, np.newaxis]).ravel()
+
+# 2. módszer: Stabil SVD-alapú legkisebb négyzetek (lstsq)
+w_lstsq = np.linalg.lstsq(A, f3, rcond=None)[0]
+
+# 3. módszer: Általános görbeillesztő (curve_fit)
+def func(t_val, a, b, c):
+    return a + b * np.cos(math.pi * t_val) + c * np.sin(math.pi * t_val)
+
+w_curve = optimize.curve_fit(func, xdata=t3, ydata=f3)[0]
+
+print("3. feladat solve    :", np.round(w_solve, 4))
+print("3. feladat lstsq    :", np.round(w_lstsq, 4))
+print("3. feladat curve_fit:", np.round(w_curve, 4))
+
+# Ábrázolás
+fig, axes = plt.subplots(1, 3, figsize=(13, 3.6))
+x_dense1 = np.linspace(-2.2, 2.2, 100)
+axes[0].scatter(t, f, color="tab:red")
+axes[0].plot(x_dense1, np.polyval(p1, x_dense1), lw=2)
+axes[0].set_title("1. Egyenes illesztés")
+axes[0].grid(True, alpha=0.3)
+
+x_dense2 = np.linspace(-1.2, 3.2, 100)
+axes[1].scatter(t2, f2, color="tab:red")
+axes[1].plot(x_dense2, np.polyval(p2, x_dense2), lw=2)
+axes[1].set_title("2. Másodfokú illesztés")
+axes[1].grid(True, alpha=0.3)
+
+x_dense3 = np.linspace(-0.1, 1.85, 200)
+axes[2].scatter(t3, f3, color="tab:red")
+axes[2].plot(x_dense3, func(x_dense3, *w_lstsq), lw=2)
+axes[2].set_title("3. Harmonikus illesztés")
+axes[2].grid(True, alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.callout-note}
+### Idősorok előrejelzése (ezt remélem nem kéri mert tökönszúrom magam)
+
+Sokszor egy idősor következő értékét az előző néhány lépéséből akarjuk megjósolni. Ha az előző 3 értéket használjuk, az az **AR(3)** modell:
+$$y(n) = \alpha_1 y(n-1) + \alpha_2 y(n-2) + \alpha_3 y(n-3) + \varepsilon(n).$$
+
+Ha ismerjük az első 80 adatot ($y(0), \dots, y(79)$), akkor felírunk egy sima lineáris egyenletrendszert az $\alpha_1, \alpha_2, \alpha_3$ súlyokra: minden sorban az előző 3 érték áll, jobbra pedig az aktuális érték. Miután megvan a három $\alpha$ súly, a 80. naptól kezdve már lépésről lépésre meg tudjuk jósolni a jövőt.
+:::
+
+::: {.callout-tip collapse="true"}
+### Órai kód (4. feladat): Idősor-becslés és előrejelzés
+
+```{python}
+#| eval: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Idősor beolvasása (100 pont: 0..79 tanítás, 80..99 teszt/előrejelzés)
+f = np.loadtxt("kodok/idosor.txt")
+
+# Tervezési mátrix: az előző 3 lépés értékei csúszóablakkal
+A = np.hstack((
+    f[2:79, np.newaxis],
+    f[1:78, np.newaxis],
+    f[0:77, np.newaxis]
+))
+y = f[3:80, np.newaxis]
+
+# AR(3) paraméterek becslése
+alfa = np.linalg.lstsq(A, y, rcond=None)[0]
+print("Becsült AR(3) paraméterek (alpha_1, alpha_2, alpha_3):", np.round(alfa.ravel(), 4))
+
+# Rekurzív előrejelzés a 80..99 indexekre
+pred = np.copy(f[:80])
+for i in range(80, 100):
+    kov = alfa[0, 0] * pred[i - 1] + alfa[1, 0] * pred[i - 2] + alfa[2, 0] * pred[i - 3]
+    pred = np.append(pred, kov)
+
+plt.figure(figsize=(10, 3.6))
+plt.plot(range(80), f[:80], label="Múltbeli adatok (tanítás)", color="tab:blue")
+plt.plot(range(79, 100), f[79:100], "--", label="Valódi jövőbeli értékek", color="tab:green")
+plt.plot(range(79, 100), pred[79:100], label="AR(3) előrejelzés", color="tab:red", lw=2)
+plt.axvline(79, color="gray", linestyle=":", alpha=0.8)
+plt.title("AR(3) idősor előrejelzés")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+:::
+
+---
+
+## Regularizáció, Jelpótlás és Jelsimítás (elv nem kéri, de nem árt átnézni)
+
+::: {.callout-note}
+### Tikhonov-regularizáció és Ridge regresszió
+
+Ha az $Ax \approx y$ feladatban túl kevés a mérés vagy túl érzékeny a rendszer a zajra, a kapott $x$ számok nagyon elszállhatnak. Ilyenkor adunk a célfüggvényhez egy **büntetőtagot**, ami kordában tartja a megoldást:
+$$\min_{x \in \mathbb{R}^n} \left( \|Ax - y\|_2^2 + \alpha^2 \|Lx\|_2^2 \right),$$
+ahol $\alpha > 0$ (vagy $\lambda = \alpha^2$) mondja meg, mennyire büntetünk, az $L$ mátrix pedig azt, hogy *mit* büntetünk:
+
+- Ha $L = I$ (egységmátrix), akkor **Ridge regresszióról** beszélünk: azt bünteti, ha maga az $x$ túl nagy számokból áll.
+- Ha $L = D$ (differenciamátrix), akkor azt bünteti, ha a szomszédos értékek között nagy ugrások vannak (**simítás**).
+
+**Egyszerű trükk:** A két tagot össze lehet pakolni egyetlen közönséges legkisebb négyzetes feladatba úgy, hogy egymás alá tesszük a mátrixokat:
+$$\|Ax - y\|_2^2 + \alpha^2 \|Lx\|_2^2 = \left\| \begin{bmatrix} A \\ \alpha L \end{bmatrix} x - \begin{bmatrix} y \\ 0 \end{bmatrix} \right\|_2^2.$$
+:::
+
+::: {.callout-caution title="Magyarázat — Miért működik az egymás alá pakolás?" collapse="true"}
+Egy vektor hosszának a négyzete a számai négyzetösszege. Ha két vektort ($Ax - y$-t és $\alpha L x$-et) egymás alá fűzünk egy nagy vektorba, akkor a nagy vektor hosszának a négyzete pontosan a két kis vektor négyzetösszegének az összege lesz. Így az egész regularizált feladatot meg tudjuk oldani egyetlen `np.linalg.lstsq` hívással!
+:::
+
+### 1. Hiányzó jelminták pótlása (Interpoláció)
+
+::: {.callout-note}
+### Hiányzó pontok kitalálása simasággal
+
+Van egy 201 pontból álló jelünk, de csak a pontok egy részét mértük meg, a többi hiányzik. Azt feltételezzük, hogy az eredeti görbe **sima**, vagyis nincs benne éles törés (a második differencia kicsi). Ehhez felírjuk a $D$ mátrixot, aminek minden sora a szomszédos hármasokra nézi meg a görbületet ($[1, -2, 1]$):
+$$D = \begin{bmatrix}
+1 & -2 & 1 & 0 & \dots & 0 \\
+0 & 1 & -2 & 1 & \dots & 0 \\
+\vdots & & \ddots & \ddots & \ddots & \vdots \\
+0 & \dots & 0 & 1 & -2 & 1
+\end{bmatrix}.$$
+
+Az $S$ mátrix kiválasztja az ismert pontokat, az $S_m$ pedig a hiányzókat ($x = S^T y + S_m^T z$). Ha azt akarjuk, hogy $Dx$ a lehető legkisebb legyen, akkor a hiányzó $z$ pontokra egy sima legkisebb négyzetes feladatot kapunk:
+$$\min_z \| (D S_m^T) z + (D S^T) y \|_2^2.$$
+:::
+
+::: {.callout-tip collapse="true"}
+### Órai kód (5. feladat): Hiányzó jelminták visszaállítása
+
+```{python}
+#| eval: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+data = np.loadtxt("kodok/jel.txt", dtype=float)
+tp = list(range(201))
+
+# Megfigyelt és hiányzó rácspontok indexei (0..200)
+tpobs = np.round((100 * data[:, 0])).astype(int)
+tpmiss = list(set(tp).difference(set(tpobs)))
+
+# Szelekciós mátrixok: S (ismert pontok), Sm (hiányzó pontok)
+egyseg = np.identity(201, dtype=int)
+S = np.delete(egyseg, tpmiss, axis=0)
+Sm = np.delete(egyseg, tpobs, axis=0)
+
+# Másodrendű differenciamátrix D: (199 x 201), [1, -2, 1]
+D = np.zeros((199, 201), int)
+D[range(199), range(1, 200)] = -2
+D[range(199), range(199)] = 1
+D[range(199), range(2, 201)] = 1
+
+# D * (S^T y + Sm^T z) ≈ 0  ==>  (D @ Sm.T) z ≈ -(D @ S.T) y
+m1 = D @ Sm.T
+y = data[:, 1]
+m2 = -np.matmul((D @ S.T), y[:, np.newaxis])
+z = np.linalg.lstsq(m1, m2, rcond=None)[0]
+
+plt.figure(figsize=(10, 3.6))
+plt.plot(tpobs, y, "b*", markersize=4, label="Ismert minták")
+plt.plot(tpmiss, z, "r*", markersize=4, label="Pótolt (hiányzó) minták")
+plt.title("Hiányzó jelminták pótlása másodrendű differenciamátrixszal")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+:::
+
+### 2. Zajos jel simítása (Denoising)
+
+::: {.callout-note}
+### Zajos jel simítása elsőrendű differenciákkal
+
+Adott egy zajjal terhelt $y \in \mathbb{R}^n$ mérés. Olyan $x \in \mathbb{R}^n$ jelet keresünk, amely egyszerre:
+1. közel marad a mért $y$ értékekhez ($\|x - y\|_2^2$ kicsi), és
+2. sima, azaz a szomszédos pontok közti eltérések kicsik ($\sum_{i=2}^n (x_i - x_{i-1})^2 = \|Dx\|_2^2$ kicsi).
+
+A célfüggvény:
+$$\min_{x \in \mathbb{R}^n} \left( \|x - y\|_2^2 + \lambda \|Dx\|_2^2 \right) = \min_{x \in \mathbb{R}^n} \left\| \begin{bmatrix} I \\ \sqrt{\lambda} D \end{bmatrix} x - \begin{bmatrix} y \\ 0 \end{bmatrix} \right\|_2^2,$$
+ahol $D \in \mathbb{R}^{(n-1) \times n}$ az elsőrendű differenciamátrix ($D_{i,i} = 1, D_{i,i+1} = -1$).
+
+- **Kis $\lambda$ ($\lambda \to 0$):** a megoldás rátapad a zajos mérésre ($x \approx y$).
+- **Nagy $\lambda$ ($\lambda \to \infty$):** a megoldás kisimul egészen egy konstans egyenesig (elvesznek a jel valódi részletei).
+:::
+
+::: {.callout-tip collapse="true"}
+### Órai kód (6. feladat): Zajos jel simítása különböző $\lambda$ értékekkel
+
+```{python}
+#| eval: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+data = np.loadtxt("kodok/zajosjel.txt", dtype=float)
+t_z = data[:, 0]
+y = data[:, 1]
+n = len(y)
+
+# Elsőrendű differenciamátrix D: (n-1) x n
+D = np.zeros((n - 1, n), int)
+D[range(n - 1), range(n - 1)] = 1
+D[range(n - 1), range(1, n)] = -1
+
+plt.figure(figsize=(10, 4))
+plt.plot(t_z, y, color="lightgray", lw=1.2, label="Zajos mérés (y)")
+
+for kontrol, col in [(1, "tab:green"), (10, "tab:blue"), (100, "tab:red")]:
+    m1 = np.vstack((np.identity(n), np.sqrt(kontrol) * D))
+    m2 = np.concatenate((y, np.zeros(n - 1)))
+    res = np.linalg.lstsq(m1, m2, rcond=None)[0]
+    plt.plot(t_z, res, color=col, lw=1.8, label=f"Simított (lambda={kontrol})")
+
+plt.title("Jelsimítás hatása a regularizációs paraméter függvényében")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+:::
+
+```{python}
+#| eval: true
+#| echo: false
+import json
+import numpy as np
+from IPython.display import HTML
+
+data_anim = np.loadtxt("kodok/zajosjel.txt", dtype=float)
+t_anim = data_anim[:, 0]
+y_anim = data_anim[:, 1]
+n_anim = len(y_anim)
+
+D_anim = np.zeros((n_anim - 1, n_anim), int)
+D_anim[range(n_anim - 1), range(n_anim - 1)] = 1
+D_anim[range(n_anim - 1), range(1, n_anim)] = -1
+
+lambdas = [0.0, 0.5, 1.0, 2.0, 5.0, 10.0, 25.0, 50.0, 100.0, 250.0, 500.0]
+curves = []
+for lam in lambdas:
+    if lam == 0.0:
+        curves.append(np.round(y_anim, 4).tolist())
+    else:
+        m1_a = np.vstack((np.identity(n_anim), np.sqrt(lam) * D_anim))
+        m2_a = np.concatenate((y_anim, np.zeros(n_anim - 1)))
+        res_a = np.linalg.lstsq(m1_a, m2_a, rcond=None)[0]
+        curves.append(np.round(res_a, 4).tolist())
+
+html_content = f"""<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<style>
+  body {{ font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 14px; background: #fff; color: #1e293b; }}
+  .wrap {{ max-width: 840px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; background: #f8fafc; }}
+  .ctrl {{ display: flex; align-items: center; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }}
+  input[type=range] {{ flex: 1; min-width: 180px; accent-color: #2563eb; }}
+  .badge {{ font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 3px 10px; border-radius: 6px; font-size: 14px; }}
+  button {{ background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-weight: 600; }}
+  button:hover {{ background: #1d4ed8; }}
+  canvas {{ width: 100%; height: 340px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; display: block; }}
+  .hint {{ font-size: 13px; color: #475569; margin-top: 8px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl">
+    <button id="playBtn">Lejátszás</button>
+    <label for="lamSlider"><b>Simítás erőssége (λ):</b></label>
+    <input id="lamSlider" type="range" min="0" max="{len(lambdas)-1}" step="1" value="5">
+    <span class="badge" id="lamVal">λ = 10</span>
+  </div>
+  <canvas id="cv" width="800" height="340"></canvas>
+  <div class="hint">Húzd a csúszkát: kicsi λ-nál rátapad a zajra, nagy λ-nál kisimul a görbe.</div>
+</div>
+<script>
+const t = {json.dumps(np.round(t_anim, 4).tolist())};
+const yRaw = {json.dumps(np.round(y_anim, 4).tolist())};
+const lambdas = {json.dumps(lambdas)};
+const curves = {json.dumps(curves)};
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const slider = document.getElementById('lamSlider');
+const lamVal = document.getElementById('lamVal');
+const playBtn = document.getElementById('playBtn');
+let timer = null;
+
+const minT = Math.min(...t), maxT = Math.max(...t);
+const minY = Math.min(...yRaw) - 0.15, maxY = Math.max(...yRaw) + 0.15;
+
+function sx(v) {{ return 45 + ((v - minT) / (maxT - minT)) * (cv.width - 65); }}
+function sy(v) {{ return cv.height - 30 - ((v - minY) / (maxY - minY)) * (cv.height - 50); }}
+
+function draw(idx) {{
+  lamVal.textContent = 'λ = ' + lambdas[idx];
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {{
+    let yy = 20 + i * (cv.height - 50) / 4;
+    ctx.beginPath(); ctx.moveTo(45, yy); ctx.lineTo(cv.width - 20, yy); ctx.stroke();
+  }}
+  // raw noisy signal
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let i = 0; i < t.length; i++) {{
+    if (i === 0) ctx.moveTo(sx(t[i]), sy(yRaw[i]));
+    else ctx.lineTo(sx(t[i]), sy(yRaw[i]));
+  }}
+  ctx.stroke();
+  // smoothed signal
+  const c = curves[idx];
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let i = 0; i < t.length; i++) {{
+    if (i === 0) ctx.moveTo(sx(t[i]), sy(c[i]));
+    else ctx.lineTo(sx(t[i]), sy(c[i]));
+  }}
+  ctx.stroke();
+}}
+
+slider.addEventListener('input', () => draw(+slider.value));
+playBtn.addEventListener('click', () => {{
+  if (timer) {{ clearInterval(timer); timer = null; playBtn.textContent = 'Lejátszás'; return; }}
+  playBtn.textContent = 'Szünet';
+  timer = setInterval(() => {{
+    let next = (+slider.value + 1) % lambdas.length;
+    slider.value = next;
+    draw(next);
+  }}, 550);
+}});
+draw(+slider.value);
+</script>
+</body>
+</html>"""
+
+with open("animacio_jel_simitas.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+HTML('<iframe src="animacio_jel_simitas.html" width="100%" height="460" scrolling="no" style="border:none; overflow:hidden; display:block; margin:0 auto; max-width:880px;"></iframe>')
+```
+
+---
+
+## Nemlineáris legkisebb négyzetek (Gauss–Newton és alkalmazások)
+
+::: {.callout-note}
+### A Gauss–Newton módszer
+
+Ha a $w$ vagy $x$ paraméterek már nemlineárisan vannak benne a modellben, akkor nem tudjuk egyetlen mátrixszorzással megoldani a feladatot. Ilyenkor lépésről lépésre közelítünk: minden $x_k$ pontban egy egyenessel (Taylor-közelítéssel) helyettesítjük a hibavektort:
+$$r(x_k + p) \approx r(x_k) + J_k p,$$
+ahol $J_k$ a Jacobi-mátrix (az egyes hibák parciális deriváltjai).
+
+Ezzel a trükkel minden egyes lépésben visszakapunk egy sima lineáris legkisebb négyzetes feladatot a $p$ lépésirányra:
+$$\min_{p \in \mathbb{R}^n} \frac{1}{2} \|J_k p + r_k\|_2^2 \quad \Longrightarrow \quad (J_k^T J_k) p = -J_k^T r_k.$$
+
+Ezután lépünk egyet az új pontba: $x_{k+1} = x_k + \alpha_k p_k$.
+:::
+
+::: {.callout-note}
+### Mi az a Jacobi-mátrix? (egyszerű példával)
+
+A **Jacobi-mátrix** ($J$) egyszerűen összegyűjti a hibavektor összes parciális deriváltját egy táblázatba:  
+
+- **Minden sora** egy-egy mérési pont hibájának ($r_i$) a gradiense (milyen gyorsan változik az $i$-edik hiba).
+- **Minden oszlopa** egy-egy paraméter szerinti derivált ($x_1, x_2, \dots$).
+
+Ha $m$ darab mérésünk és $n$ darab paraméterünk van, akkor $J$ egy $m \times n$-es mátrix:
+$$J(x) = \begin{bmatrix}
+\frac{\partial r_1}{\partial x_1} & \frac{\partial r_1}{\partial x_2} & \dots & \frac{\partial r_1}{\partial x_n} \\[4pt]
+\frac{\partial r_2}{\partial x_1} & \frac{\partial r_2}{\partial x_2} & \dots & \frac{\partial r_2}{\partial x_n} \\
+\vdots & \vdots & \ddots & \vdots \\
+\frac{\partial r_m}{\partial x_1} & \frac{\partial r_m}{\partial x_2} & \dots & \frac{\partial r_m}{\partial x_n}
+\end{bmatrix}.$$
+
+**Konkrét példa:** Tegyük fel, hogy két paraméterünk van ($x_1, x_2$), és a modellünk $F(t) = x_1 e^{x_2 t}$. Két mérési pontban ($t_1 = 0, y_1 = 2$ és $t_2 = 1, y_2 = 5$) a hibák:
+$$r_1(x_1, x_2) = x_1 e^{0 \cdot x_2} - 2 = x_1 - 2, \qquad r_2(x_1, x_2) = x_1 e^{x_2} - 5.$$
+
+Deriváljuk le mindkét hibát külön-külön $x_1$ és $x_2$ szerint:
+$$J(x_1, x_2) = \begin{bmatrix}
+\frac{\partial r_1}{\partial x_1} & \frac{\partial r_1}{\partial x_2} \\[4pt]
+\frac{\partial r_2}{\partial x_1} & \frac{\partial r_2}{\partial x_2}
+\end{bmatrix} = \begin{bmatrix}
+1 & 0 \\
+e^{x_2} & x_1 e^{x_2}
+\end{bmatrix}.$$
+
+Ha éppen a $(x_1, x_2) = (2, 0)$ pontban vagyunk, akkor behelyettesítve:
+$$J(2, 0) = \begin{bmatrix} 1 & 0 \\ 1 & 2 \end{bmatrix}.$$
+Ezt a számmátrixot használja a Gauss–Newton lépés az adott iterációban.
+:::
+
+::: {.callout-caution title="Magyarázat — Miért jó ez a Newton-módszerhez képest?" collapse="true"}
+A rendes Newton-módszerhez ki kellene számolni a második deriváltakat (Hesse-mátrix), ami sok változónál és bonyolult függvénynél macera és lassú. A Gauss–Newton egyszerűen elhagyja a második deriváltas részt, és helyette csak a $J_k^T J_k$ szorzatot használja. A megoldás közelében (amikor a hibák már kicsik) ez majdnem ugyanolyan gyorsan konvergál, mint a teljes Newton-módszer, viszont sokkal egyszerűbb!
+:::
+
+::: {.callout-tip title="Órai kód (7–8. feladat): Budapesti hőmérséklet és Műholdpálya" collapse="true"}
+
+1. **Budapesti havi középhőmérséklet:** $F(t) = a + b \cos\!\left(\frac{2\pi(t - c)}{365}\right)$ (a $c$ fáziseltolás miatt nemlineáris).
+2. **Műholdpálya polárkoordinátákban:** $r(\varphi) = \frac{p}{1 - e\cos\varphi}$, ahol $p$ a félparaméter, $e$ az excentricitás.
+
+```{python}
+#| eval: true
+import numpy as np
+import math
+from scipy import optimize
+import matplotlib.pyplot as plt
+
+# --- 7. feladat: Budapesti havi középhőmérséklet ---
+t_bp = np.array([15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349])
+f_bp = np.array([-1.7, 0.1, 5.2, 10.3, 15.8, 18.9, 21.1, 20.3, 16.1, 10.2, 4.2, 0.5])
+
+def homerseklet(t, a, b, c):
+    return a + b * np.cos(2 * math.pi * (t - c) / 365.0)
+
+opt_bp = optimize.curve_fit(homerseklet, xdata=t_bp, ydata=f_bp, p0=[10, 10, 200])[0]
+print("Budapest hőmérséklet (a, b, c):", np.round(opt_bp, 3))
+
+# --- 8. feladat: Műholdpálya (polárkoordinátás illesztés) ---
+fi = np.deg2rad([48.0, 88.0, 150.0, 221.0, 247.0, 311.0, 359.0])
+r = np.array([4.32, 2.05, 1.18, 1.26, 1.52, 4.25, 9.98])
+
+def palya(t, p, e):
+    return p / (1.0 - e * np.cos(t))
+
+opt_sat = optimize.curve_fit(palya, xdata=fi, ydata=r)[0]
+print("Műholdpálya (p, e):", np.round(opt_sat, 4))
+
+# Közös ábrázolás
+fig = plt.figure(figsize=(12, 4.2))
+
+ax1 = fig.add_subplot(1, 2, 1)
+t_grid = np.linspace(0, 365, 365)
+ax1.scatter(t_bp, f_bp, color="tab:red", label="Mért havi átlagok")
+ax1.plot(t_grid, homerseklet(t_grid, *opt_bp), color="tab:blue", lw=2, label="Koszinuszos modell")
+ax1.set_title("Budapesti középhőmérséklet")
+ax1.set_xlabel("Nap (1–365)")
+ax1.set_ylabel("Hőmérséklet (°C)")
+ax1.legend()
+ax1.grid(True, alpha=0.3)
+
+ax2 = fig.add_subplot(1, 2, 2, projection="polar")
+fi_grid = np.linspace(0, 2 * math.pi, 360)
+ax2.scatter(fi, r, color="tab:red", zorder=5, label="Mérések")
+ax2.plot(fi_grid, palya(fi_grid, *opt_sat), color="tab:blue", lw=2, label="Illesztett ellipszis")
+ax2.set_title("Műholdpálya polárkoordinátákban")
+ax2.legend(loc="upper right", bbox_to_anchor=(1.2, 1.1))
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+::: {.callout-tip collapse="true" title="Órai kód (9. feladat): Gyógyszerkoncentráció (Bateman-függvény) és Körillesztés"}
+
+- **Gyógyszerkoncentráció (`drug.txt`):** $c(t) = A\left(e^{-k_e t} - e^{-k_a t}\right)$ Bateman-függvény illesztése.
+- **Körillesztés (`circle.txt`):** Olyan $(c_1, c_2)$ középpontot és $R$ sugarat keresünk, amelyre a pontok távolságának hibája $\sqrt{(x_i - c_1)^2 + (y_i - c_2)^2} - R$ négyzetösszege minimális (`scipy.optimize.least_squares`).
+
+```{python}
+#| eval: true
+import numpy as np
+from scipy import optimize
+import matplotlib.pyplot as plt
+
+# --- 9/a: Gyógyszerkoncentráció (Bateman-függvény) ---
+drug_data = np.loadtxt("kodok/drug.txt", delimiter=",", dtype=float)
+t_drug = drug_data[:, 0]
+y_drug = drug_data[:, 1]
+
+def bateman(t, lambda1, lambda2, C):
+    if lambda1 != lambda2:
+        return C * lambda1 / (lambda2 - lambda1) * (np.exp(-lambda1 * t) - np.exp(-lambda2 * t))
+    return C * lambda1 * np.exp(-lambda1 * t)
+
+opt_drug = optimize.curve_fit(bateman, xdata=t_drug, ydata=y_drug, p0=[0.2, 0.7, 1.0])[0]
+print("Bateman paraméterek (lambda1, lambda2, C):", np.round(opt_drug, 4))
+
+# --- 9/b: Körillesztés (least_squares) ---
+pts = np.loadtxt("kodok/circle.txt", dtype=float)
+px, py = pts[:, 0], pts[:, 1]
+
+def circle(x):
+    return (px - x[0]) ** 2 + (py - x[1]) ** 2 - x[2] ** 2
+
+res_circle = optimize.least_squares(circle, np.ones(3))
+c1, c2, R = res_circle.x
+print(f"Körillesztés: középpont=({c1:.4f}, {c2:.4f}), R={abs(R):.4f}")
+
+# Ábrázolás
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
+
+t_d_grid = np.linspace(t_drug.min(), t_drug.max(), 200)
+axes[0].scatter(t_drug, y_drug, color="tab:red", label="Mért koncentráció")
+axes[0].plot(t_d_grid, bateman(t_d_grid, *opt_drug), color="tab:blue", lw=2, label="Bateman illesztés")
+axes[0].set_title("Gyógyszerkoncentráció a vérben")
+axes[0].set_xlabel("Idő")
+axes[0].set_ylabel("Koncentráció")
+axes[0].legend()
+axes[0].grid(True, alpha=0.3)
+
+theta = np.linspace(0, 2 * np.pi, 300)
+axes[1].scatter(px, py, color="tab:red", label="Mért pontok")
+axes[1].plot(c1 + abs(R) * np.cos(theta), c2 + abs(R) * np.sin(theta), color="tab:blue", lw=2, label="Illesztett kör")
+axes[1].scatter([c1], [c2], color="tab:green", marker="x", s=80, label="Középpont")
+axes[1].set_aspect("equal")
+axes[1].set_title("Nemlineáris körillesztés")
+axes[1].legend()
+axes[1].grid(True, alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
 ```{=html}
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+  const sidebar = document.getElementById("quarto-margin-sidebar");
   const toc = document.getElementById("TOC");
   const title = document.querySelector("#TOC .toc-title");
   const list = document.getElementById("custom-toc-list");
 
-  if (title) {
-    title.addEventListener("click", function () {
+  if (sidebar && sidebar.parentElement !== document.body) {
+    document.body.appendChild(sidebar);
+  }
+
+  if (title && toc) {
+    title.addEventListener("click", function (e) {
+      e.stopPropagation();
       toc.classList.toggle("toc-collapsed");
     });
   }
+
+  document.addEventListener("click", function (e) {
+    if (toc && sidebar && !sidebar.contains(e.target)) {
+      toc.classList.add("toc-collapsed");
+    }
+  });
 
   const headings = document.querySelectorAll("main.content h1:not(.unlisted), main.content h2");
   let currentH1List = null;

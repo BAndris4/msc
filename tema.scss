@@ -195,7 +195,8 @@ hr {
   position: fixed !important;
   top: 14px !important;
   right: 14px !important;
-  z-index: 1050 !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
   margin: 0 !important;
   padding: 0 !important;
   width: auto !important;
@@ -205,6 +206,16 @@ hr {
   border: 1px solid rgba(52, 39, 33, 0.12) !important;
   border-radius: 6px !important;
   box-shadow: 0 2px 6px rgba(52, 39, 33, 0.04) !important;
+}
+
+#quarto-toc-toggle {
+  display: none !important;
+}
+
+#quarto-margin-sidebar > * {
+  opacity: 1 !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
 }
 
 #TOC {
