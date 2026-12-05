@@ -12,6 +12,8 @@ format:
     smooth-scroll: true
     code-copy: true
     html-math-method: mathjax
+resources:
+  - "animacio_kmeans.html"
 ---
 
 <aside id="quarto-margin-sidebar">
@@ -2298,41 +2300,55 @@ X_neg = np.random.randn(8, 2) * 0.7 + np.array([-1.5, -1.5])
 X_demo = np.vstack([X_pos, X_neg])
 y_demo = np.array([1]*8 + [-1]*8)
 
-clf_demo = SVC(kernel="linear", C=1000)
-clf_demo.fit(X_demo, y_demo)
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
-
-# Bal panel: Sok jó egyenes, de némelyik veszélyesen közel van
-ax1.scatter(X_pos[:, 0], X_pos[:, 1], color="#1f77b4", s=65, label="Kék osztály (+1)")
-ax1.scatter(X_neg[:, 0], X_neg[:, 1], color="#ff7f0e", s=65, label="Narancs osztály (-1)")
-x_vals = np.linspace(-3.5, 4.5, 100)
-ax1.plot(x_vals, -0.9 * x_vals + 1.9, "r--", lw=1.6, label="Súroló egyenes (veszélyes)")
-ax1.plot(x_vals, -1.3 * x_vals + 0.1, "g:", lw=1.8, label="Másik lehetséges egyenes")
-ax1.set_xlim(-3.5, 4.5); ax1.set_ylim(-3.5, 4.5)
-ax1.set_title("1. Sok egyenes hibátlan – de melyik a legbiztonságosabb?")
-ax1.legend(loc="lower left", fontsize=8.5); ax1.grid(True, ls=":", alpha=0.5)
-
-# Jobb panel: SVM maximális margó és támaszvektorok
-ax2.scatter(X_pos[:, 0], X_pos[:, 1], color="#1f77b4", s=65, label="Kék (+1)")
-ax2.scatter(X_neg[:, 0], X_neg[:, 1], color="#ff7f0e", s=65, label="Narancs (-1)")
-
-xx, yy = np.meshgrid(np.linspace(-3.5, 4.5, 200), np.linspace(-3.5, 4.5, 200))
-Z = clf_demo.decision_function(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
-
-# Döntési határ (0) és az út két széle (-1, +1)
-ax2.contour(xx, yy, Z, levels=[-1, 0, 1], colors=["#555555", "#000000", "#555555"],
-            linestyles=["--", "-", "--"], linewidths=[1.5, 2.5, 1.5])
-ax2.contourf(xx, yy, Z, levels=[-1, 1], colors=["#e3f2fd"], alpha=0.45)
-
-# Támaszvektorok bekarikázása
+clf_demo = SVC(kernel="linear", C=1000).fit(X_demo, y_demo)
 sv = clf_demo.support_vectors_
-ax2.scatter(sv[:, 0], sv[:, 1], s=210, facecolors="none", edgecolors="#d62728", linewidths=2,
-            label=f"Támaszvektorok ({len(sv)} db)", zorder=5)
+sv_y = y_demo[clf_demo.support_]
 
+# Csak a támaszvektorokon tanított SVM (ugyanazt a határt adja!)
+clf_sv_only = SVC(kernel="linear", C=1000).fit(sv, sv_y)
+
+xx, yy = np.meshgrid(np.linspace(-3.5, 4.5, 180), np.linspace(-3.5, 4.5, 180))
+grid = np.c_[xx.ravel(), yy.ravel()]
+Z_all = clf_demo.decision_function(grid).reshape(xx.shape)
+Z_sv = clf_sv_only.decision_function(grid).reshape(xx.shape)
+
+fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 4.1))
+
+# 1. panel: Rossz (súroló) vs. jó vonal
+ax1.scatter(X_pos[:, 0], X_pos[:, 1], color="#1f77b4", s=55, label="Kék (+1)")
+ax1.scatter(X_neg[:, 0], X_neg[:, 1], color="#ff7f0e", s=55, label="Narancs (-1)")
+x_vals = np.linspace(-3.5, 4.5, 100)
+ax1.plot(x_vals, -0.9 * x_vals + 1.9, "r--", lw=1.8, label="Veszélyes (túl közel)")
+ax1.plot(x_vals, -1.3 * x_vals + 0.1, "g:", lw=2.0, label="Kevésbé biztonságos")
+ax1.set_xlim(-3.5, 4.5); ax1.set_ylim(-3.5, 4.5)
+ax1.set_title("1. Melyik elválasztó vonal a legjobb?", fontsize=10)
+ax1.legend(loc="lower left", fontsize=8); ax1.grid(True, ls=":", alpha=0.5)
+
+# 2. panel: Legszélesebb biztonsági sáv (margó) + támaszvektorok
+ax2.scatter(X_pos[:, 0], X_pos[:, 1], color="#1f77b4", s=55, label="Kék (+1)")
+ax2.scatter(X_neg[:, 0], X_neg[:, 1], color="#ff7f0e", s=55, label="Narancs (-1)")
+ax2.contour(xx, yy, Z_all, levels=[-1, 0, 1], colors=["#555555", "#000000", "#555555"],
+            linestyles=["--", "-", "--"], linewidths=[1.5, 2.5, 1.5])
+ax2.contourf(xx, yy, Z_all, levels=[-1, 1], colors=["#e3f2fd"], alpha=0.45)
+ax2.scatter(sv[:, 0], sv[:, 1], s=200, facecolors="none", edgecolors="#d62728", linewidths=2.2,
+            label=f"Támaszvektorok ({len(sv)} db)", zorder=5)
 ax2.set_xlim(-3.5, 4.5); ax2.set_ylim(-3.5, 4.5)
-ax2.set_title("2. SVM: A legszélesebb út (margó) + támaszvektorok")
-ax2.legend(loc="lower left", fontsize=8.5); ax2.grid(True, ls=":", alpha=0.5)
+ax2.set_title("2. SVM: Legszélesebb sáv + támaszvektorok", fontsize=10)
+ax2.legend(loc="lower left", fontsize=8); ax2.grid(True, ls=":", alpha=0.5)
+
+# 3. panel: A többi pont nélkül is pontosan ugyanott marad a határ!
+ax3.scatter(X_pos[:, 0], X_pos[:, 1], color="#cbd5e1", s=45, label="Törölt többi pont")
+ax3.scatter(X_neg[:, 0], X_neg[:, 1], color="#cbd5e1", s=45)
+ax3.scatter(sv[sv_y==1, 0], sv[sv_y==1, 1], color="#1f77b4", s=65, zorder=4)
+ax3.scatter(sv[sv_y==-1, 0], sv[sv_y==-1, 1], color="#ff7f0e", s=65, zorder=4)
+ax3.scatter(sv[:, 0], sv[:, 1], s=200, facecolors="none", edgecolors="#d62728", linewidths=2.2,
+            label="Csak ezek tartják a falat!", zorder=5)
+ax3.contour(xx, yy, Z_sv, levels=[-1, 0, 1], colors=["#555555", "#000000", "#555555"],
+            linestyles=["--", "-", "--"], linewidths=[1.5, 2.5, 1.5])
+ax3.contourf(xx, yy, Z_sv, levels=[-1, 1], colors=["#e3f2fd"], alpha=0.45)
+ax3.set_xlim(-3.5, 4.5); ax3.set_ylim(-3.5, 4.5)
+ax3.set_title("3. A többi pont nélkül sem változik a határ!", fontsize=10)
+ax3.legend(loc="lower left", fontsize=8); ax3.grid(True, ls=":", alpha=0.5)
 
 plt.tight_layout()
 plt.show()
@@ -2424,36 +2440,26 @@ plt.show()
 
 ## Kernel trükk és Landmarkok
 
-::: {.callout-note title="Dimenzióemelés és Kernel trükk"}
+::: {.callout-note title="Dimenzióemelés és a Kernel trükk"}
 
 Mi van akkor, ha a kék és narancs pontokat **egyetlen egyenessel sem lehet** elválasztani? (Például egy számegyenesen a narancs pontok középen vannak $[-1, 1]$ között, a kékek pedig mindkét szélen!)
 
 1. **Ötlet – Dimenzióemelés ($\varphi(x)$):**  
    Ha egy 1D-s ponthoz hozzáveszünk egy új tulajdonságot, mondjuk $x^2$-et: $\varphi(x) = (x, x^2)$, akkor a széleken lévő kék pontok (nagy $x^2$) **felemelkednek a levegőbe**, a középső narancsok pedig lent maradnak — így a 2D-s térben már **egyetlen vízszintes egyenessel** szétvághatók!
+
 2. **A Kernel trükk – Számolás $\varphi(x)$ nélkül!**  
    Az SVM megoldásában az adatok **csak skaláris szorzatban** ($\langle x_i, x \rangle$) jelennek meg:
    $$f(x) = \sum_{i=1}^{m} \alpha_i y_i K(x_i, x) + b$$
-   Egy **kernel** $K(x, z)$ úgy számolja ki a magasabb dimenziós szorzatot, hogy **közben sosem kell létrehoznunk a sokdimenziós $\varphi(x)$ vektort**!  
-   *Példa:* ha $x = (1, 2)$ és $z = (3, 1)$, akkor $\varphi(x) = (x_1^2, \sqrt{2} x_1 x_2, x_2^2)$ esetén $\varphi(x) \cdot \varphi(z) = 9 + 12 + 4 = \mathbf{25}$. A polinomiális kernellel viszont egyetlen lépés: $K(x, z) = (x \cdot z)^2 = (1\cdot 3 + 2\cdot 1)^2 = 5^2 = \mathbf{25}$!
-
+   Egy **kernel** $K(x, z)$ úgy számolja ki a magasabb dimenziós skaláris szorzatot, hogy **közben sosem kell létrehoznunk a sokdimenziós $\varphi(x)$ vektort**!
 :::
 
-::: {.callout-note title="Gauss (RBF) kernel és γ"}
-
-A legnépszerűbb nemlineáris kernel a **Gauss-féle RBF (*Radial Basis Function*) kernel**, ami úgy működik, mintha **„jelzőoszlopokat” (*landmarkokat*)** állítanánk fel a térben, és megmérnénk, egy $x$ pont mennyire hasonlít egy $l$ landmarkhoz:
-
-$$K(x, l) = \exp\left(-\frac{\|x - l\|^2}{2\sigma^2}\right) = \exp\left(-\gamma \|x - l\|^2\right), \qquad \text{ahol } \gamma = \frac{1}{2\sigma^2}$$
-
-- Ha $x$ **közel** van $l$-hez ($\|x - l\| \approx 0$) $\implies K(x, l) \approx \mathbf{1}$.
-- Ha $x$ **messze** van $l$-től $\implies K(x, l) \approx \mathbf{0}$.
-
-**De hová tegyük a landmarkokat?**  
-Nem kell találgatnunk! **Legyen minden egyes tanítópont ($x^{(1)}, \dots, x^{(m)}$) egy-egy landmark!** Ekkor az SVM kap egy $m \times m$-es hasonlósági táblázatot (kernelmátrix), és az optimalizáló automatikusan kikapcsolja a feleslegeseket ($\alpha_i = 0$), csak a határ melletti **támaszvektorokat** ($\alpha_i > 0$) hagyja meg!
-
-**Hogyan hangoljuk a $\sigma$-t (vagy a `scikit-learn`-ben a $\gamma = \frac{1}{2\sigma^2}$-t)?**
-
-- **Kis $\sigma$ / Nagy $\gamma$** (szűk Gauss-harang): minden landmark csak a közvetlen szomszédját „látja” $\implies$ pontokra szabott kis szigetek, **High Variance / Overfitting**.
-- **Nagy $\sigma$ / Kis $\gamma$** (széles Gauss-harang): mindenki mindent lát $\implies$ túl sima, lapos határ, **High Bias / Underfitting**.
+::: {.callout-caution title="Magyarázat — Miért zseniális a Kernel trükk?" collapse="true"}
+- **Mi a baj a sima dimenzióemeléssel?** Ha van 100 tulajdonságunk, és minden másod- vagy harmadfokú szorzatot létrehozunk, pillanatok alatt **százezres vagy milliós** vektorokat kapunk, ami elképesztően lassú és memóriaigényes lenne.
+- **Mit csinál helyette a kernel?** Közvetlenül az eredeti, kicsi vektorokon számol egy egyszerű műveletet, ami matematikailag **ugyanazt a számot adja**, mintha előbb felemeltük volna őket a magas dimenziós térbe és ott szoroztunk volna!
+- **Konkrét számpélda:** Legyen $x = (1, 2)$ és $z = (3, 1)$:
+  - *Lassú út ($\varphi$ kiszámolásával):* $\varphi(x) = (x_1^2, \sqrt{2} x_1 x_2, x_2^2) = (1, 2\sqrt{2}, 4)$ és $\varphi(z) = (9, 3\sqrt{2}, 1)$. A szorzatuk: $1\cdot 9 + (2\sqrt{2})(3\sqrt{2}) + 4\cdot 1 = 9 + 12 + 4 = \mathbf{25}$.
+  - *Kernel trükk:* $K(x, z) = (x \cdot z)^2 = (1\cdot 3 + 2\cdot 1)^2 = 5^2 = \mathbf{25}$ — egyetlen sorban, $\varphi$ felépítése nélkül!
+:::
 
 ```{python}
 #| echo: false
@@ -2464,41 +2470,116 @@ Nem kell találgatnunk! **Legyen minden egyes tanítópont ($x^{(1)}, \dots, x^{
 
 import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.datasets import make_moons
-from sklearn.svm import SVC
 
-fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.8))
+fig, axes = plt.subplots(1, 2, figsize=(11.2, 3.6))
 
-# 1. panel: Dimenzióemelés 1D -> 2D (x -> x^2)
-x_1d = np.linspace(-3.5, 3.5, 17)
-y_1d = np.where(np.abs(x_1d) < 1.8, 0, 1)
-axes[0].scatter(x_1d[y_1d==1], x_1d[y_1d==1]**2, color="#1f77b4", s=60, label="Szélek (+1)")
-axes[0].scatter(x_1d[y_1d==0], x_1d[y_1d==0]**2, color="#ff7f0e", s=60, label="Közép (-1)")
-axes[0].axhline(3.5, color="black", ls="--", lw=2, label=r"Lineáris vágás: $x^2 = 3.5$")
-axes[0].set_title(r"Dimenzióemelés: $\varphi(x) = (x, x^2)$")
-axes[0].set_xlabel("$x$"); axes[0].set_ylabel("$x^2$")
-axes[0].legend(fontsize=8); axes[0].grid(True, ls=":", alpha=0.5)
+x_1d = np.linspace(-3.2, 3.2, 15)
+y_1d = np.where(np.abs(x_1d) < 1.6, 0, 1)
 
-# 2-3. panel: Gamma hatása a holdacskákon (make_moons)
-X_m, y_m = make_moons(n_samples=70, noise=0.15, random_state=42)
-xx, yy = np.meshgrid(np.linspace(-1.5, 2.5, 160), np.linspace(-1.0, 1.5, 160))
+# 1. panel: Eredeti 1D számegyenes (nem szétvágható egy vágással)
+axes[0].axhline(0, color="gray", lw=1.2, zorder=1)
+axes[0].scatter(x_1d[y_1d==1], np.zeros(np.sum(y_1d==1)), color="#1f77b4", s=70, zorder=3, label="Szélek (+1)")
+axes[0].scatter(x_1d[y_1d==0], np.zeros(np.sum(y_1d==0)), color="#ff7f0e", s=70, zorder=3, label="Közép (-1)")
+axes[0].set_yticks([])
+axes[0].set_ylim(-0.5, 0.5)
+axes[0].set_xlabel("$x$")
+axes[0].set_title("Eredeti 1D tér: egyetlen vágással nem szétválasztható")
+axes[0].legend(fontsize=8.5, loc="upper right")
+axes[0].grid(True, axis="x", ls=":", alpha=0.5)
 
-for ax, gam, t_str in [(axes[1], 0.1, r"Kis $\gamma = 0.1$ (nagy $\sigma$: Underfitting)"),
-                       (axes[2], 15.0, r"Nagy $\gamma = 15$ (kis $\sigma$: Overfitting)")]:
-    clf_g = SVC(kernel="rbf", C=1.0, gamma=gam).fit(X_m, y_m)
-    Z = clf_g.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
-    ax.contourf(xx, yy, Z, alpha=0.25, cmap="coolwarm")
-    ax.contour(xx, yy, Z, levels=[0.5], colors="black", linewidths=1.8)
-    ax.scatter(X_m[y_m==1, 0], X_m[y_m==1, 1], color="#1f77b4", s=35)
-    ax.scatter(X_m[y_m==0, 0], X_m[y_m==0, 1], color="#ff7f0e", s=35)
-    ax.set_title(t_str, fontsize=9.5)
-    ax.grid(True, ls=":", alpha=0.5)
+# 2. panel: Felemelt 2D tér φ(x) = (x, x^2)
+axes[1].scatter(x_1d[y_1d==1], x_1d[y_1d==1]**2, color="#1f77b4", s=70, label="Szélek (+1)")
+axes[1].scatter(x_1d[y_1d==0], x_1d[y_1d==0]**2, color="#ff7f0e", s=70, label="Közép (-1)")
+axes[1].axhline(2.8, color="black", ls="--", lw=2, label=r"Lineáris vágás: $x^2 = 2.8$")
+axes[1].set_xlabel("$x$")
+axes[1].set_ylabel("$x^2$")
+axes[1].set_title(r"Felemelt 2D tér $\varphi(x) = (x, x^2)$: már elválasztható!")
+axes[1].legend(fontsize=8.5, loc="upper center")
+axes[1].grid(True, ls=":", alpha=0.5)
 
 plt.tight_layout()
 plt.show()
 ```
 
+::: {.callout-note title="Gauss (RBF) kernel és γ"}
+
+Ha a két osztály nem választható szét egyetlen egyenessel (pl. az egyik csoport körbeveszi a másikat), a **Gauss-féle RBF kernel** segít. A lényege, hogy nem koordinátákat hasonlítunk össze, hanem **távolság alapú hasonlóságot** mérünk:
+
+$$K(x, l) = \exp\left(-\frac{\|x - l\|^2}{2\sigma^2}\right) = \exp\left(-\gamma \|x - l\|^2\right), \qquad \text{ahol } \gamma = \frac{1}{2\sigma^2}$$
+
+**Mit jelent ez lépésről lépésre?**
+
+1. **Jelzőoszlopok (*landmarkok*):** Képzelj el $l$ pontokat a térben. Minden egyes tanítópontunk ($x^{(1)}, \dots, x^{(m)}$) egy-egy ilyen jelzőoszlop lesz.
+2. **Hasonlóság mérése ($K(x, l)$):** Megnézzük, hogy egy új $x$ pont milyen messze van az $l$ jelzőoszloptól ($\|x - l\|^2$):
+   - Ha **nagyon közel** van ($x \approx l$), a távolság $0 \implies e^0 = \mathbf{1}$ (**teljesen hasonlít**).
+   - Ha **messze** van, a kitevő nagy negatív szám lesz $\implies e^{-\text{nagy}} \approx \mathbf{0}$ (**egyáltalán nem hasonlít**).
+3. **Milyen messzire „lát el” egy jelzőoszlop? ($\gamma$ és $\sigma$):**
+   - **Kis $\gamma$ (nagy $\sigma$):** egy pont hatása nagyon messzire elér (széles harang) $\implies$ az egész határ túl lapos és elmosódott lesz (**Underfitting**).
+   - **Közepes $\gamma$:** pont akkora körben hatnak a pontok, hogy szépen kirajzolják a két osztály közti görbe határt.
+   - **Nagy $\gamma$ (kis $\sigma$):** minden pont csak a közvetlen szomszédjára hat (keskeny harang) $\implies$ a modell kis „szigeteket” rajzol a tanítópontok köré, és nem általánosít (**Overfitting**).
+
 :::
+
+::: {.callout-tip title="Kód: RBF kernel és γ hatása scikit-learn-ben" collapse="true"}
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import numpy as np
+from sklearn.datasets import make_moons
+from sklearn.svm import SVC
+
+# 1. Nemlineáris (holdacskás) adatok generálása
+X_m, y_m = make_moons(n_samples=75, noise=0.16, random_state=42)
+
+# 2. Három különböző gamma érték kipróbálása
+for gam in [0.08, 1.5, 15.0]:
+    # Az SVC automatikusan K(x, l) = exp(-gamma * ||x - l||^2) kernelt használ
+    clf_g = SVC(kernel="rbf", C=1.0, gamma=gam).fit(X_m, y_m)
+    acc = clf_g.score(X_m, y_m)
+    n_sv = len(clf_g.support_)
+    print(f"gamma = {gam:5.2f} | tanítási pontosság = {acc*100:5.1f}% | támaszvektorok száma = {n_sv}")
+```
+:::
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.svm import SVC
+
+# A "szigetek" vizualizálása: kis, közepes és nagy gamma összehasonlítása
+X_m, y_m = make_moons(n_samples=75, noise=0.16, random_state=42)
+xx, yy = np.meshgrid(np.linspace(-1.5, 2.5, 160), np.linspace(-1.0, 1.5, 160))
+
+fig, axes = plt.subplots(1, 3, figsize=(12.6, 3.7))
+configs = [
+    (0.08, r"Kis $\gamma = 0.08$ (Underfitting: túl sima)"),
+    (1.5,  r"Közepes $\gamma = 1.5$ (Ideális görbe)"),
+    (15.0, r"Nagy $\gamma = 15$ (Overfitting: szigetek!)")
+]
+
+for ax, (gam, title_str) in zip(axes, configs):
+    clf_g = SVC(kernel="rbf", C=1.0, gamma=gam).fit(X_m, y_m)
+    Z = clf_g.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
+    ax.contourf(xx, yy, Z, alpha=0.25, cmap="coolwarm")
+    ax.contour(xx, yy, Z, levels=[0.5], colors="black", linewidths=1.8)
+    ax.scatter(X_m[y_m == 1, 0], X_m[y_m == 1, 1], color="#1f77b4", s=32)
+    ax.scatter(X_m[y_m == 0, 0], X_m[y_m == 0, 1], color="#ff7f0e", s=32)
+    ax.set_title(title_str, fontsize=9.8)
+    ax.grid(True, ls=":", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
 
 ## Gyakorlati szabályok és órai kód
 
@@ -2513,14 +2594,1070 @@ plt.show()
 
 :::
 
-::: {.callout-tip title="Kód: SVM és Spam-szűrő (ex6)" collapse="true"}
+::: {.callout-tip title="Kód: SVM és Spam-szűrő (6. notebook – ex6)" collapse="true"}
 
-A 6. notebook (`6_support_vector_machine_empty.ipynb`) négy lépésben mutatja be az SVM használatát:
+#### 1. Segédfüggvények és Lineáris SVM (`ex6data1.mat`)
+Betöltjük az `ex6data1.mat` fájlt, megírjuk a pontokat kirajzoló `plot_data` és a döntési határt kirajzoló `visualize_boundary` segédfüggvényeket, majd betanítunk egy lineáris SVM-et (`C = 1.0`).
 
-1. **Lineáris SVM (`ex6data1.mat`):** egyetlen kilógó pontnál látjuk $C = 1$ (széles margó) és $C = 100$ (szigorú illesztés) különbségét.
-2. **Saját Gauss-kernel (`gaussian_kernel`) és `ex6data2.mat`:** mind 1D vektorpárra (skalár), mind 2D mátrixpárra (`(m1, m2)` kernelmátrix az `SVC` számára) működik.
-3. **Keresztvalidációs paraméterkeresés (`ex6data3.mat`):** `dataset_3_params` végigpróbálja a `C` és `sigma` kombinációkat, és megtalálja az optimális $(C=1, \sigma=0.1)$ párt.
-4. **Spam-szűrő (`ex6spamtrain.mat`, `ex6spamtest.mat`):** 1899 szóból álló szótár alapján `StandardScaler` + `SVC(C=0.1, kernel='linear')` betanítása és a top spam-szavak kiírása.
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import re                                           # Reguláris kifejezésekhez (e-mail szöveg tisztításához)
+import numpy as np                                  # Mátrix- és vektorműveletekhez
+import matplotlib.pyplot as plt                     # Ábrák és döntési határok kirajzolásához
+import scipy.io                                     # MATLAB (.mat) adatfájlok beolvasásához
+from sklearn.svm import SVC                         # Support Vector Classifier (SVM osztályozó)
+from sklearn.pipeline import make_pipeline          # Skálázó + modell összefűzéséhez egyetlen lépésbe
+from sklearn.preprocessing import StandardScaler    # Jellemzők standardizálásához (átlag=0, szórás=1)
+from nltk.stem.porter import PorterStemmer        # Szavak szótövesítéséhez (pl. running -> run)
+
+# A 6. notebook által használt adatfájlok elérési útjai a Files/ mappából
+EX6DATA1 = "Files/ex6data1.mat"                     # 1. lineárisan elválasztható adathalmaz (+1 kilógó pont)
+EX6DATA2 = "Files/ex6data2.mat"                     # 2. erősen nemlineáris adathalmaz (RBF kernelhez)
+EX6DATA3 = "Files/ex6data3.mat"                     # 3. tanító + validációs adathalmaz (C és sigma kereséshez)
+EX6EMAILSAMPLE1 = "Files/ex6emailsample1.txt"       # Minta e-mail szöveg az előfeldolgozás teszteléséhez
+EX6SPAMTRAIN = "Files/ex6spamtrain.mat"             # 4000 előfeldolgozott tanító e-mail (spam/nem spam)
+EX6SPAMTEST = "Files/ex6spamtest.mat"               # 1000 teszt e-mail a végleges pontosság méréséhez
+EX6VOCAB = "Files/ex6vocab.txt"                     # 1899 gyakori angol szót tartalmazó szótár (1..1899)
+
+def plot_data(X, y, ax=None, title="Adatok"):
+    """2D pontok kirajzolása: pozitív (1 -> fekete +) és negatív (0 -> sárga o)."""
+    if ax is None:                                  # Ha nem kaptunk meglévő tengelyt, létrehozunk egy új ábrát
+        fig, ax = plt.subplots(figsize=(6, 4.5))    # 6x4.5 hüvelykes rajzlap létrehozása
+
+    pos = np.where(y.flatten() == 1)[0]             # Megkeressük az összes 1-es (pozitív) minta sorindexét
+    neg = np.where(y.flatten() == 0)[0]             # Megkeressük az összes 0-s (negatív) minta sorindexét
+
+    ax.plot(X[pos, 0], X[pos, 1], "k+", linewidth=1, markersize=7, label="Pozitív (1)")   # Pozitívak fekete '+' jellel
+    ax.plot(X[neg, 0], X[neg, 1], "yo", markerfacecolor="y", markersize=7, label="Negatív (0)")  # Negatívak sárga körrel
+
+    ax.set_xlabel("Feature 1")                      # Vízszintes tengely felirata (1. jellemző)
+    ax.set_ylabel("Feature 2")                      # Függőleges tengely felirata (2. jellemző)
+    ax.set_title(title)                             # Ábra címe
+    ax.legend()                                     # Jelmagyarázat megjelenítése
+    ax.grid(True, ls=":", alpha=0.6)                # Halvány szaggatott rács a jobb olvashatóságért
+    return ax                                       # Visszaadjuk a tengelyt, hogy tovább lehessen rajzolni rá
+
+def visualize_boundary(X, y, model, title="Döntési határ", grid_size=100):
+    """Rácsot fektet az adatokra, és kirajzolja az SVM 0.5-ös döntési határát."""
+    x1min, x1max = X[:, 0].min(), X[:, 0].max()     # 1. jellemző legkisebb és legnagyobb értéke (rajzhatár)
+    x2min, x2max = X[:, 1].min(), X[:, 1].max()     # 2. jellemző legkisebb és legnagyobb értéke (rajzhatár)
+
+    x1 = np.linspace(x1min, x1max, grid_size)       # 100 egyenlő közű pont az x1 tengelyen
+    x2 = np.linspace(x2min, x2max, grid_size)       # 100 egyenlő közű pont az x2 tengelyen
+    X1, X2 = np.meshgrid(x1, x2)                    # 100x100-as 2D rácsháló létrehozása a teljes térre
+
+    grid = np.c_[X1.ravel(), X2.ravel()]            # A 2D rácsot kilapítjuk (10000, 2)-es pontlistává a predict-hez
+    Z = model.predict(grid).reshape(X1.shape)       # Minden rácspontra megjósoljuk a 0/1 osztályt, majd visszahajtjuk 100x100-ra
+
+    plt.figure(figsize=(6.5, 4.5))                  # Új ábra indítása a döntési határnak
+    ax = plt.gca()                                  # Aktuális tengelyobjektum lekérése
+    ax.contour(X1, X2, Z, levels=[0.5], linewidths=1.8, colors="blue")  # A 0 és 1 közötti 0.5-ös határvonal berajzolása kékkel
+    plot_data(X, y, ax=ax, title=title)             # Rátesszük a tanítópontokat is ugyanerre a tengelyre
+    plt.tight_layout()                              # Margók automatikus igazítása, hogy semmi ne lógjon le
+    plt.show()                                      # Ábra megjelenítése
+
+data1 = scipy.io.loadmat(EX6DATA1)                  # Betöltjük az 1. MATLAB fájlt (dict-ként adja vissza X-et és y-t)
+X1, y1 = data1["X"], data1["y"]                     # Kinyerjük a jellemzőmátrixot (51x2) és a címkéket (51x1)
+
+clf_lin = SVC(C=1.0, kernel="linear")               # Lineáris SVM létrehozása C=1.0-val (nem túl szigorú, szélesebb margó)
+clf_lin.fit(X1, y1.ravel())                         # Modell tanítása (ravel() azért kell, mert sklearn 1D címkevektort vár)
+visualize_boundary(X1, y1, clf_lin, title="Dataset 1: Lineáris SVM (C=1.0)")  # Határ kirajzolása (C=1 figyelmen kívül hagyja a kilógót)
+```
+
+#### 2. Saját Gauss (RBF) kernel és `ex6data2.mat`
+Megírjuk a `gaussian_kernel(x1, x2, sigma)` függvényt, amely egyaránt működik 1D vektorpárra (egyetlen skalárt ad vissza) és 2D pontmátrixokra (az `SVC` számára szükséges $m_1 \times m_2$-es kernelmátrixot adja vissza), majd teszteljük a nemlineáris `ex6data2.mat` adathalmazon.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def gaussian_kernel(x1, x2, sigma):
+    """Gauss-féle RBF kernel: működik 1D vektorra (skalár) és 2D tömbre (Gram-mátrix) is."""
+    x1 = np.asarray(x1, dtype=float)                # Biztosítjuk, hogy lebegőpontos NumPy tömb legyen (listából is működjön)
+    x2 = np.asarray(x2, dtype=float)                # Ugyanez a második bemenetre is
+
+    if x1.ndim == 1 and x2.ndim == 1:               # Ha két egyedi pontot (1D vektort) kaptunk:
+        diff = x1 - x2                              # Különbségvektor: (x1 - x2)
+        return float(np.exp(-np.dot(diff, diff) / (2.0 * sigma**2)))  # exp(-||x1-x2||^2 / (2*sigma^2)) skalárként
+
+    x1 = np.atleast_2d(x1)                          # Ha több pontunk van, biztosítjuk a 2D alakot (m1 x n)
+    x2 = np.atleast_2d(x2)                          # Második ponthalmaz alakja: (m2 x n)
+    # Páronkénti négyzetes távolság gyors, ciklusmentes képlettel: ||a-b||^2 = ||a||^2 + ||b||^2 - 2*(a @ b^T)
+    sq_dists = np.sum(x1**2, axis=1, keepdims=True) + np.sum(x2**2, axis=1) - 2.0 * (x1 @ x2.T)
+    return np.exp(-np.maximum(sq_dists, 0.0) / (2.0 * sigma**2))  # Kerekítési hiba miatti negatívokat 0-ra vágjuk, majd exp(...)
+
+print("Gaussian kernel teszt:", round(gaussian_kernel([1, 2, 1], [0, 4, -1], sigma=2), 6))  # Ellenőrzés: elvárt ~0.324652
+
+data2 = scipy.io.loadmat(EX6DATA2)                  # Betöltjük a 2. (erősen hullámos, nemlineáris) adathalmazt
+X2, y2 = data2["X"], data2["y"]                     # Jellemzők és címkék kinyerése
+
+# Saját kernelt adunk át lambda függvénnyel (sigma=0.1 keskeny harang, így pontosan követi a görbe határt)
+clf_rbf2 = SVC(C=1.0, kernel=lambda a, b: gaussian_kernel(a, b, sigma=0.1), max_iter=10000)
+clf_rbf2.fit(X2, y2.ravel())                        # RBF SVM betanítása a 2D adathalmazon
+visualize_boundary(X2, y2, clf_rbf2, title="Dataset 2: RBF SVM (sigma=0.1)")  # Görbe döntési határ kirajzolása
+```
+
+#### 3. Optimális $(C, \sigma)$ keresése validációs halmazon (`ex6data3.mat`)
+A `dataset_3_params` függvény végigpróbálja a `C` és `sigma` lehetséges értékeit (`[0.01, 0.03, ..., 30]`), és kiválasztja azt a párt, amelyik a legnagyobb pontosságot éri el a különálló validációs halmazon (`Xval, yval`).
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def svm_train(X, y, C, sigma):
+    """SVM tanítása adott C és sigma paraméterrel, saját Gauss-kernellel."""
+    # Létrehozzuk az SVC-t a megadott C büntetéssel és sigma szélességű Gauss-kernellel
+    clf = SVC(C=C, kernel=lambda a, b: gaussian_kernel(a, b, sigma), tol=1e-3, max_iter=10000)
+    clf.fit(X, y.ravel())                           # Betanítjuk a tanítóhalmazon
+    return clf                                      # Visszaadjuk a kész modellt
+
+def svm_predict(model, X):
+    """Előrejelzés a betanított modellel."""
+    return model.predict(X)                         # Megjósoljuk a 0/1 osztálycímkéket az X pontokra
+
+def dataset_3_params(X, y, Xval, yval):
+    """Rács-keresés (Grid Search) a legjobb C és sigma megtalálására."""
+    C_values = [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]     # Kipróbálandó C értékek (margó szigorúsága)
+    sigma_values = [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30] # Kipróbálandó sigma értékek (Gauss-harang szélessége)
+
+    best_C, best_sigma, best_acc = None, None, -1.0     # Eddigi legjobb eredmények inicializálása
+    yval_flat = yval.ravel()                            # Validációs címkék kilapítása az összehasonlításhoz
+
+    for C in C_values:                                  # Végigmegyünk az összes C értéken
+        for sigma in sigma_values:                      # Minden C-hez kipróbáljuk az összes sigma értéket (8x8 = 64 modell)
+            model = svm_train(X, y, C, sigma)           # Modell tanítása a tanítóhalmazon (X, y)
+            preds = svm_predict(model, Xval)            # Kiértékelés a különálló validációs halmazon (Xval)
+            acc = np.mean(preds == yval_flat)           # Hány százalékot talált el helyesen a validációs halmazon?
+            if acc > best_acc:                          # Ha ez jobb, mint az eddigi rekord:
+                best_acc = acc                          # Elmentjük az új legjobb pontosságot
+                best_C = C                              # Elmentjük a hozzá tartozó C-t
+                best_sigma = sigma                      # Elmentjük a hozzá tartozó sigma-t
+
+    return best_C, best_sigma, best_acc                 # Visszaadjuk a nyertes (C, sigma) párost
+
+data3 = scipy.io.loadmat(EX6DATA3)                      # Betöltjük a 3. adathalmazt (van benne külön Xval, yval is!)
+X3, X3val, y3, y3val = data3["X"], data3["Xval"], data3["y"], data3["yval"]  # Tanító és validációs adatok szétválasztása
+
+C_best, sigma_best, acc_best = dataset_3_params(X3, y3, X3val, y3val)  # Megkeressük az optimális (C, sigma) párt
+print(f"Best C={C_best}, sigma={sigma_best}, val-acc={acc_best:.3f}")   # Kiírjuk a nyertes paramétereket (C=1, sigma=0.1)
+
+clf3 = svm_train(X3, y3, C_best, sigma_best)            # Újratanítjuk a végső modellt a nyertes paraméterekkel
+visualize_boundary(X3, y3, clf3, title=f"Dataset 3 döntési határ (C={C_best}, sigma={sigma_best})")  # Határ kirajzolása
+```
+
+#### 4. E-mail előfeldolgozás és jellemzővektor készítése (`process_email`, `email_features`)
+A nyers e-mail szöveget kisbetűsítjük, eltávolítjuk a HTML-tageket, a számokat/linkeket/e-mail címeket/dollárjelet egységes kulcsszavakra cseréljük, végül szótövesítjük (`PorterStemmer`) és megnézzük, az `ex6vocab.txt` szótár melyik indexei szerepelnek benne. Ebből egy 1899 elemű `0/1` vektort építünk.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def read_text_file(path):
+    """Beolvassa egy szöveges fájl teljes tartalmát stringként."""
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:  # Hibás karakterek figyelmen kívül hagyása
+        return f.read()                             # Teljes szöveg visszaadása
+
+def get_vocab_list(vocab_path):
+    """Beolvassa a szótárat: {szó: 1-alapú index} szótárként a gyors kereséshez."""
+    vocab = {}                                      # Üres Python dictionary
+    with open(vocab_path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:                              # Soronként végigmegyünk a szótárfájlon (pl. "1 aa")
+            parts = line.strip().split()            # Szétvágjuk indexre és szóra
+            if len(parts) >= 2:                     # Ha érvényes sor (van index és szó is):
+                vocab[parts[1]] = int(parts[0])     # Kulcs: a szó, érték: az 1-alapú sorszáma
+    return vocab                                    # Visszaadjuk a teljes 1899 szavas szótárat
+
+def process_email(email_contents):
+    """Szövegtisztítás, szótövesítés (stemming) és szótár-indexek gyűjtése."""
+    vocab_list = get_vocab_list(EX6VOCAB)           # Betöltjük az 1899 szóból álló szótárat
+    word_indices = []                               # Ebbe gyűjtjük a megtalált szavak szótárindexeit
+
+    email_contents = email_contents.lower()                                 # Mindent kisbetűsítünk (Free == free)
+    email_contents = re.sub(r"<[^<>]+>", " ", email_contents)               # HTML tagek (pl. <b>, <br>) törlése
+    email_contents = re.sub(r"[0-9]+", "number", email_contents)            # Minden számot "number" szóra cserélünk
+    email_contents = re.sub(r"(http|https)://[^\s]+", "httpaddr", email_contents)  # Linkeket "httpaddr"-re cseréljük
+    email_contents = re.sub(r"[^\s]+@[^\s]+", "emailaddr", email_contents)  # E-mail címeket "emailaddr"-re cseréljük
+    email_contents = re.sub(r"[$]+", "dollar", email_contents)              # Dollárjeleket ($) "dollar" szóra cseréljük
+
+    stemmer = PorterStemmer()                       # Porter-szótövesítő példányosítása (pl. "discounting" -> "discount")
+    # Szöveg feldarabolása szavakra az írásjelek és szóközök mentén
+    tokens = re.split(r"[@$/#.-:&\*\+=\[\]?!(){},\'\">_<;%\s\n\r\t]+", email_contents)
+
+    for s in tokens:                                # Végigmegyünk az összes kapott szótöredéken
+        s = re.sub(r"[^a-zA-Z0-9]", "", s)          # Minden nem betű/szám karakter eltávolítása
+        s = stemmer.stem(s.strip())                 # Szótőre vágás (hogy a ragozott alakok egyezzenek a szótárral)
+        if len(s) < 1:                              # Üres szót átugrunk
+            continue
+        if s in vocab_list:                         # Ha a szótő benne van az 1899-es szótárban:
+            word_indices.append(vocab_list[s])      # Hozzáadjuk a szótárbeli sorszámát a listához
+
+    return word_indices                             # Visszaadjuk az e-mailben előforduló szóindexeket
+
+def email_features(word_indices):
+    """1899 elemű 0/1 feature vektor készítése a szóindexekből."""
+    n = 1899                                        # Szótár mérete (ennyi jellemzője lesz minden e-mailnek)
+    x = np.zeros((n, 1))                            # Kezdetben minden elem 0 (egyik szó sem szerepel)
+    for idx in word_indices:                        # Minden megtalált szóindexnél:
+        x[idx - 1] = 1                              # Beállítjuk 1-re (idx - 1, mert Python 0-tól indexel, a szótár 1-től)
+    return x                                        # Visszaadjuk a bináris (0/1) jellemzővektort
+
+sample_text = read_text_file(EX6EMAILSAMPLE1)       # Beolvassuk az 1. minta e-mailt
+word_indices = process_email(sample_text)           # Átalakítjuk szótárindexek listájává
+features = email_features(word_indices)             # Elkészítjük belőle az 1899 elemű 0/1 vektort
+print("Talált szótárszavak száma:", len(word_indices), "| Nemnulla feature-ök:", int(np.sum(features > 0)))
+```
+
+#### 5. Spam-szűrő tanítása és a top spam-szavak (`ex6spamtrain.mat`, `ex6spamtest.mat`)
+Lineáris SVM-et (`C = 0.1`) tanítunk `StandardScaler` segítségével a 4000 tanító e-mailen, kiértékeljük az 1000 teszt e-mailen, végül kiírjuk a legnagyobb pozitív súlyú (leginkább spam-gyanús) szavakat!
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+sp_tr = scipy.io.loadmat(EX6SPAMTRAIN)              # Betöltjük a 4000 előfeldolgozott tanító e-mailt
+X_train, y_train = sp_tr["X"], sp_tr["y"]           # X_train: (4000, 1899), y_train: (4000, 1) (1=spam, 0=nem spam)
+
+sp_te = scipy.io.loadmat(EX6SPAMTEST)               # Betöltjük az 1000 különálló teszt e-mailt
+X_test, y_test = sp_te["Xtest"], sp_te["ytest"]     # X_test: (1000, 1899), y_test: (1000, 1)
+
+# Pipeline: először standardizálja a 0/1 oszlopokat, majd betanít egy lineáris SVM-et (C=0.1 jó általánosítást ad)
+clf_spam = make_pipeline(StandardScaler(), SVC(C=0.1, kernel="linear", max_iter=10000))
+clf_spam.fit(X_train, y_train.ravel())              # Modell tanítása a 4000 tanító e-mailen
+
+train_acc = clf_spam.score(X_train, y_train.ravel()) * 100  # Pontosság mérése a tanítóhalmazon (%)
+test_acc = clf_spam.score(X_test, y_test.ravel()) * 100     # Pontosság mérése a még nem látott teszthalmazon (%)
+print(f"Training Accuracy: {train_acc:.2f}%")       # Kiírjuk a tanító pontosságot (~99.98%)
+print(f"Test Accuracy:     {test_acc:.2f}%")        # Kiírjuk a teszt pontosságot (~97.40%)
+
+sv_step = clf_spam.named_steps["svc"]               # Kivesszük a pipeline-ból a betanított SVC modellt
+weights = sv_step.coef_[0]                          # A lineáris SVM w súlyvektora (melyik szó mennyire nyomja spam irányba)
+vocab_map = {v: k for k, v in get_vocab_list(EX6VOCAB).items()}  # Megfordítjuk a szótárat: {index: szó}
+top_idx = np.argsort(weights)[-10:][::-1]           # Kiválasztjuk a 10 legnagyobb pozitív súly indexét csökkenő sorrendben
+
+print("\nTop 10 spam-jelző szó:")
+for i in top_idx:                                   # Végigmegyünk a 10 legerősebb spam-szó indexén
+    print(f"  {vocab_map.get(i + 1, 'N/A'):15s} (súly: {weights[i]:.4f})")  # i+1 a szótár 1-alapú indexelése miatt
+```
+
+:::
+
+# K-Means Klaszterezés
+
+## Mi az a felügyelet nélküli tanulás?
+
+::: {.callout-note title="Felügyelt vs. Felügyelet nélküli tanulás"}
+
+Eddig **felügyelt tanulással** foglalkoztunk: minden tanítópéldához ($x^{(i)}$) megvolt a helyes válasz ($y^{(i)}$).
+
+**Felügyelet nélküli tanulásnál** viszont **nincs $y$ címke!** Csak magukat az $X = \{x^{(1)}, \dots, x^{(m)}\}$ adatokat kapjuk meg, és a gépnek magának kell felfedeznie az adatokban rejlő szerkezetet — például hasonló pontokból álló csoportokat (**klasztereket**).
+
+**Mire használják?**
+
+- **Vásárlói szegmentálás:** hasonló szokású ügyfelek csoportosítása.
+- **Közösségi hálók elemzése:** összetartozó baráti/érdeklődési körök felismerése.
+- **Képtömörítés:** egy kép több millió színének leszűkítése pl. 16 fő színre.
+- **Csillagászati adatok / szerverklaszterek szervezése.**
+
+:::
+
+---
+
+## A K-Means algoritmus működése
+
+::: {.callout-note title="A K-Means 2 fő lépése (és a képletek magyarul)"}
+
+Adott $m$ darab $n$-dimenziós adatpont ($x^{(1)}, \dots, x^{(m)} \in \mathbb{R}^n$, itt **nincs** $x_0 = 1$ bias!), és megadjuk, hogy **hány csoportot ($K$)** szeretnénk találni.
+
+1. **Kezdés (Véletlen inicializálás):**  
+   Válasszunk ki véletlenszerűen $K$ darab különböző pontot az adatainkból — ezek lesznek a kezdeti **klaszter-középpontok (*centroidok*)**: $\mu_1, \mu_2, \dots, \mu_K \in \mathbb{R}^n$.
+
+2. **Klaszter-hozzárendelés (*Cluster Assignment*):**  
+   Minden egyes $x^{(i)}$ ponthoz megkeressük, melyik $\mu_k$ középpont van hozzá a **legközelebb**, és beírjuk a sorszámát a $c^{(i)}$ változóba:
+   $$c^{(i)} = \arg\min_{k \in \{1, \dots, K\}} \|x^{(i)} - \mu_k\|^2$$
+
+3. **Középpont mozgatása (*Move Centroid*):**  
+   Minden $k$-adik csoportba sorolt pontoknak kiszámoljuk az **átlagát**, és a $\mu_k$ középpontot áttesszük ebbe az átlagpontba:
+   $$\mu_k = \frac{1}{|C_k|} \sum_{i \in C_k} x^{(i)}$$
+
+Ezt a két lépést (2. és 3.) addig ismételjük, amíg a középpontok már nem mozdulnak el.
+
+:::
+
+::: {.callout-caution title="Magyarázat — Mit jelentenek a képletek pontosan?" collapse="true"}
+- **Mi az az $\arg\min_k \|x^{(i)} - \mu_k\|^2$?**
+  - A $\|x^{(i)} - \mu_k\|^2 = (x^{(i)}_1 - \mu_{k,1})^2 + \dots + (x^{(i)}_n - \mu_{k,n})^2$ az $x^{(i)}$ pont és a $k$-adik középpont közötti **távolság négyzete**.
+  - Az $\arg\min_k$ nem magát a távolságot adja vissza, hanem annak a középpontnak a **sorszámát ($k$)**, amelyiknél ez a távolság a legkisebb.
+  - **Miért van rajta négyzet (miért nem vonunk gyököt)?** Két okból: egyrészt így sokkal gyorsabb a számolás (nem kell gyököt vonni minden pontpárra), másrészt a négyzet erősebben bünteti a messzebb lévő pontokat.
+- **Mi történik a 2. lépésben ($\mu_k = \frac{1}{|C_k|} \sum_{i \in C_k} x^{(i)}$)?**
+  - A $|C_k|$ csak azt jelenti, hogy *hány darab* pont került a $k$-adik csoportba. Összeadjuk az oda tartozó pontok koordinátáit és elosztjuk a darabszámmal — vagyis sima számtani átlagot számolunk (a csoport súlypontjába toljuk a zászlót).
+:::
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| eval: true
+
+import json
+import pickle
+import numpy as np
+from IPython.display import HTML
+
+with open("Files/ex7data2.pkl", "rb") as f:
+    X_km_vis = pickle.load(f)
+
+def _vis_closest(X, centroids):
+    dists = np.sum((X[:, None, :] - centroids[None, :, :]) ** 2, axis=2)
+    return np.argmin(dists, axis=1)
+
+def _vis_compute(X, idx, K):
+    return np.array([X[idx == k].mean(axis=0) for k in range(K)])
+
+def _vis_cost(X, centroids, idx):
+    return float(np.mean(np.sum((X - centroids[idx]) ** 2, axis=1)))
+
+cur_c = np.array([[3.0, 3.0], [6.0, 2.0], [8.0, 5.0]])
+c_trail = [cur_c.tolist()]
+
+# 0. képkocka: kezdő középpontok, pontok még szürkék (-1)
+km_frames = [{
+    "step": "0. Kezdő középpontok (nincs besorolás)",
+    "idx": [-1] * len(X_km_vis),
+    "centroids": cur_c.tolist(),
+    "trail": [p for p in c_trail],
+    "cost": None
+}]
+
+for it in range(1, 7):
+    # A) Klaszter-hozzárendelés
+    cur_idx = _vis_closest(X_km_vis, cur_c)
+    km_frames.append({
+        "step": f"{it}. iteráció – 1. lépés: Pontok besorolása",
+        "idx": cur_idx.tolist(),
+        "centroids": cur_c.tolist(),
+        "trail": [p for p in c_trail],
+        "cost": round(_vis_cost(X_km_vis, cur_c, cur_idx), 3)
+    })
+    # B) Középpont mozgatása az átlagba
+    cur_c = _vis_compute(X_km_vis, cur_idx, 3)
+    c_trail.append(cur_c.tolist())
+    km_frames.append({
+        "step": f"{it}. iteráció – 2. lépés: Középpontok átlagba tolása",
+        "idx": cur_idx.tolist(),
+        "centroids": cur_c.tolist(),
+        "trail": [p for p in c_trail],
+        "cost": round(_vis_cost(X_km_vis, cur_c, cur_idx), 3)
+    })
+
+km_json = json.dumps({
+    "X": np.round(X_km_vis, 3).tolist(),
+    "frames": km_frames
+})
+
+html_kmeans = f"""<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<style>
+  body {{ font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 10px; background: #fff; color: #1e293b; }}
+  .wrap {{ max-width: 820px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; background: #f8fafc; }}
+  .ctrl {{ display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }}
+  button {{ background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 6px 13px; cursor: pointer; font-weight: 600; font-size: 13px; }}
+  button:hover {{ background: #1d4ed8; }}
+  input[type=range] {{ flex: 1; min-width: 150px; accent-color: #2563eb; }}
+  .badge {{ font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 3px 10px; border-radius: 6px; font-size: 12.5px; }}
+  canvas {{ width: 100%; height: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; display: block; }}
+  .hint {{ font-size: 12.5px; color: #475569; margin-top: 7px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl">
+    <button id="playBtn">Szünet</button>
+    <label for="kmSlider"><b>Lépés:</b></label>
+    <input id="kmSlider" type="range" min="0" max="{len(km_frames)-1}" step="1" value="0">
+    <span class="badge" id="kmBadge">Kezdet</span>
+  </div>
+  <canvas id="cv" width="780" height="360"></canvas>
+  <div class="hint">Minden iterációban két dolog történik egymás után: először a pontok kapnak színt (legközelebbi X), utána a piros X-ek elmozdulnak a saját csoportjuk átlagába.</div>
+</div>
+<script>
+const data = {km_json};
+const X = data.X;
+const frames = data.frames;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const slider = document.getElementById('kmSlider');
+const badge = document.getElementById('kmBadge');
+const playBtn = document.getElementById('playBtn');
+let playing = true, timer = null;
+
+const minX = -0.5, maxX = 9.0, minY = 0.0, maxY = 6.2;
+const sx = v => 45 + ((v - minX) / (maxX - minX)) * (cv.width - 75);
+const sy = v => cv.height - 32 - ((v - minY) / (maxY - minY)) * (cv.height - 56);
+const cols = ['#2563eb', '#f97316', '#16a34a'];
+
+function draw(idx) {{
+  const f = frames[idx];
+  badge.textContent = f.step + (f.cost !== null ? ' | J = ' + f.cost.toFixed(3) : '');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  // Rács
+  ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+  for (let gx = 0; gx <= 9; gx++) {{
+    ctx.beginPath(); ctx.moveTo(sx(gx), 24); ctx.lineTo(sx(gx), cv.height - 32); ctx.stroke();
+  }}
+  for (let gy = 0; gy <= 6; gy++) {{
+    ctx.beginPath(); ctx.moveTo(45, sy(gy)); ctx.lineTo(cv.width - 30, sy(gy)); ctx.stroke();
+  }}
+
+  // Pontok
+  for (let i = 0; i < X.length; i++) {{
+    const c = f.idx[i];
+    ctx.fillStyle = c === -1 ? '#94a3b8' : cols[c];
+    ctx.globalAlpha = 0.78;
+    ctx.beginPath(); ctx.arc(sx(X[i][0]), sy(X[i][1]), 4.0, 0, Math.PI * 2); ctx.fill();
+  }}
+  ctx.globalAlpha = 1.0;
+
+  // Centroidok nyomvonala + aktuális piros X-ek
+  for (let k = 0; k < 3; k++) {{
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    f.trail.forEach((tr, ti) => {{
+      const px = sx(tr[k][0]), py = sy(tr[k][1]);
+      if (ti === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }});
+    ctx.stroke();
+
+    f.trail.forEach((tr) => {{
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(sx(tr[k][0]), sy(tr[k][1]), 3, 0, Math.PI * 2); ctx.fill();
+    }});
+
+    const cx = sx(f.centroids[k][0]), cy = sy(f.centroids[k][1]);
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 7, cy - 7); ctx.lineTo(cx + 7, cy + 7);
+    ctx.moveTo(cx + 7, cy - 7); ctx.lineTo(cx - 7, cy + 7);
+    ctx.stroke();
+  }}
+}}
+
+function scheduleNext() {{
+  if (!playing) return;
+  const cur = +slider.value;
+  let delay = 850;
+  if (cur === 0) delay = 1800;
+  else if (cur === frames.length - 1) delay = 2200;
+  timer = setTimeout(() => {{
+    if (!playing) return;
+    let next = (cur + 1) % frames.length;
+    slider.value = next;
+    draw(next);
+    scheduleNext();
+  }}, delay);
+}}
+
+function startAnim() {{
+  if (timer) clearTimeout(timer);
+  scheduleNext();
+}}
+
+slider.addEventListener('input', () => draw(+slider.value));
+playBtn.addEventListener('click', () => {{
+  playing = !playing;
+  if (playing) {{ playBtn.textContent = 'Szünet'; startAnim(); }}
+  else {{ playBtn.textContent = 'Lejátszás'; clearTimeout(timer); timer = null; }}
+}});
+
+draw(0);
+startAnim();
+</script>
+</body>
+</html>"""
+
+with open("animacio_kmeans.html", "w", encoding="utf-8") as f:
+    f.write(html_kmeans)
+
+HTML('<iframe src="animacio_kmeans.html" width="100%" height="465" scrolling="no" style="border:none; overflow:hidden; display:block; margin:0 auto; max-width:850px;"></iframe>')
+```
+
+---
+
+## Költségfüggvény, Lokális minimumok és a $K$ megválasztása
+
+::: {.callout-note title="Torzítás (Distortion) és a jó inicializálás"}
+
+A K-Means ezt a **költségfüggvényt** (torzítást) minimalizálja minden egyes iterációban:
+$$J(c^{(1)}, \dots, c^{(m)}, \mu_1, \dots, \mu_K) = \frac{1}{m} \sum_{i=1}^{m} \left\|x^{(i)} - \mu_{c^{(i)}}\right\|^2$$
+
+- Ez egyszerűen a pontok és a saját kijelölt középpontjuk közti **átlagos négyzetes távolság**. Mind a hozzárendelés, mind a középpont-mozgatás garantáltan csökkenti (vagy szinten tartja) $J$-t!
+- **Veszély – Lokális minimum:** Ha szerencsétlenül választjuk a kezdő középpontokat, a K-Means beragadhat egy rosszabb felosztásba.
+- **Megoldás:** Futtassuk le az algoritmust sokszor (pl. 50–100 különböző véletlen kezdőponttal), és tartsuk meg azt a végeredményt, amelyik a **legkisebb $J$ költséget** adta! ($K < 10$ esetén ez különösen ajánlott.)
+
+:::
+
+::: {.callout-note title="Hány klasztert válasszunk? (Elbow-módszer és Silhouette Score)"}
+
+Mivel nincs $y$ címke, sokszor nem tudjuk előre, mi a legjobb $K$ érték. Két fő módszer segít:
+
+1. **Könyök-módszer (*Elbow Method*):**  
+   Lefuttatjuk a K-Meanst több $K$-ra ($K = 2, 3, \dots, 10$), és ábrázoljuk a hibát (SSE / Inertia). A hiba a $K$ növelésével **mindig csökken**, de egy ponton megtörik a görbe (mint egy könyök) és ellaposodik — ott érdemes választani $K$-t! *(Ha nincs éles könyök, akkor a későbbi gyakorlati cél alapján döntünk.)*
+
+2. **Silhouette Score (*Sziluett-érték*):**  
+   Minden pontra megméri $-1$ és $+1$ között, hogy mennyire van közel a saját klasztere pontjaihoz képest a legközelebbi másik klaszterhez. **Minél közelebb van $+1$-hez, annál tisztábban elkülönülnek a klaszterek!**
+
+:::
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| eval: true
+
+import pickle
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+with open("Files/ex7data2.pkl", "rb") as f:
+    X_el = pickle.load(f)
+
+Ks = list(range(2, 10))
+inertias, sils = [], []
+for k in Ks:
+    km = KMeans(n_clusters=k, n_init=10, random_state=42)
+    labs = km.fit_predict(X_el)
+    inertias.append(km.inertia_)
+    sils.append(silhouette_score(X_el, labs))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 3.6))
+
+ax1.plot(Ks, inertias, "o-", color="#1f77b4", lw=2)
+ax1.axvline(3, color="red", ls="--", alpha=0.7, label="Könyök: K = 3")
+ax1.set_title("Könyök-módszer (Elbow Plot)")
+ax1.set_xlabel("Klaszterek száma (K)")
+ax1.set_ylabel("SSE / Inertia")
+ax1.legend(); ax1.grid(True, ls=":", alpha=0.5)
+
+ax2.plot(Ks, sils, "o-", color="#2ca02c", lw=2)
+ax2.axvline(3, color="red", ls="--", alpha=0.7, label=f"Legjobb K = 3 (score={sils[1]:.2f})")
+ax2.set_title("Átlagos Silhouette Score (minél nagyobb, annál jobb)")
+ax2.set_xlabel("Klaszterek száma (K)")
+ax2.set_ylabel("Silhouette Score")
+ax2.legend(); ax2.grid(True, ls=":", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## Órai kód
+
+::: {.callout-tip title="Kód: K-Means klaszterezés, Elbow/Silhouette és Képtömörítés" collapse="true"}
+
+#### 1. Adatok betöltése és Klaszter-hozzárendelés (`find_closest_centroids`)
+Betöltjük az `ex7data2.pkl` 2D adathalmazt, majd megírjuk a `find_closest_centroids` függvényt, ami minden $x^{(i)}$ ponthoz megkeresi a legközelebbi $\mu_k$ középpont indexét.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import pickle                                       # .pkl adatfájlok beolvasásához
+import numpy as np                                  # Mátrix- és vektorműveletekhez
+import matplotlib.pyplot as plt                     # Ábrázoláshoz
+from sklearn.cluster import KMeans                  # Beépített KMeans (Elbow és Silhouette ábrákhoz)
+from sklearn.metrics import silhouette_score, silhouette_samples  # Klaszter-minőség méréséhez
+
+# Adatok betöltése a Files/ mappából (300 db 2D pont)
+with open("Files/ex7data2.pkl", "rb") as f:
+    X = pickle.load(f)                              # X alakja: (300, 2)
+
+def find_closest_centroids(X, centroids):
+    """Minden X[i] ponthoz megkeresi a legközelebbi középpont indexét (0..K-1)."""
+    m = X.shape[0]                                  # Tanítópontok száma (300)
+    idx = np.zeros(m, dtype=int)                    # Ide mentjük minden pont klaszter-indexét
+
+    for i in range(m):                              # Végigmegyünk az összes ponton
+        # Kiszámoljuk az i-edik pont és az összes K középpont közötti négyzetes távolságot
+        dists = np.sum((centroids - X[i]) ** 2, axis=1)
+        idx[i] = np.argmin(dists)                   # A legkisebb távolságú középpont indexét eltároljuk
+
+    return idx                                      # Visszaadjuk a (300,) hosszúságú klasztercímke vektort
+
+# Tesztelés a notebookban megadott 3 kezdő középponttal
+K = 3
+initial_centroids = np.array([[3, 3], [6, 2], [8, 5]])
+idx = find_closest_centroids(X, initial_centroids)
+print("Első 3 pont legközelebbi középpontja (elvárt: [0, 2, 1]):", idx[:3])
+```
+
+#### 2. Középpontok újraszámolása (`compute_centroids`)
+Miután minden pontot besoroltunk valamelyik csoporthoz, kiszámoljuk az egyes csoportokba eső pontok átlagát — ide mozgatjuk át a középpontokat.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def compute_centroids(X, idx, K):
+    """Minden k klaszterhez kiszámítja az oda sorolt pontok átlagát (új középpont)."""
+    n = X.shape[1]                                  # Dimenziók száma (2D-nél 2, RGB képnél 3)
+    centroids = np.zeros((K, n))                    # Üres mátrix a K darab új középpontnak
+
+    for k in range(K):                              # Végigmegyünk az összes klaszteren (0..K-1)
+        points = X[idx == k]                        # Kiválasztjuk azokat a pontokat, amik a k-adik csoporthoz tartoznak
+        if len(points) > 0:                         # Biztonsági ellenőrzés: ha nem üres a klaszter
+            centroids[k] = np.mean(points, axis=0)  # Oszloponkénti átlag -> ez lesz az új középpont
+
+    return centroids                                # Visszaadjuk a (K, n)-es új középpont mátrixot
+
+centroids = compute_centroids(X, idx, K)
+print("Első lépés utáni új középpontok:\n", np.round(centroids, 3))
+```
+
+#### 3. K-Means futtatása és a költség ellenőrzése (`_compute_cost`, `run_kmeans`)
+Összekötjük az 1. és 2. lépést egy ciklusba (`max_iters = 10`), közben elmentjük a középpontok útvonalát és a $J$ költség csökkenését.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def _compute_cost(X, centroids, idx):
+    """Kiszámolja a K-Means torzítási költségét: (1/m) * sum ||x(i) - mu_c(i)||^2."""
+    cost = 0.0
+    for i in range(X.shape[0]):                     # Összegezzük minden pont távolságnégyzetét a saját centroidjától
+        cost += np.sum((X[i] - centroids[idx[i]]) ** 2)
+    return cost / X.shape[0]                        # Elosztjuk m-mel (átlagos négyzetes hiba)
+
+def run_kmeans(X, initial_centroids, max_iters=10):
+    """Futtatja a K-Means algoritmust max_iters lépésen át."""
+    centroids = initial_centroids.copy()            # Másolat, hogy az eredeti kezdőmátrix ne íródjon felül
+    K = centroids.shape[0]                          # Klaszterek száma
+    history = [centroids.copy()]                    # Elmentjük a középpontok helyzetét minden lépésben
+    costs = []                                      # Elmentjük a költséget minden lépésben
+
+    for i in range(max_iters):                      # Iterációs ciklus
+        idx = find_closest_centroids(X, centroids)  # 1. lépés: pontok hozzárendelése a legközelebbi középpontokhoz
+        centroids = compute_centroids(X, idx, K)    # 2. lépés: középpontok áthelyezése a csoportátlagba
+        history.append(centroids.copy())            # Új helyzet mentése
+        costs.append(_compute_cost(X, centroids, idx))  # Aktuális költség mentése
+
+    return centroids, idx, np.array(history), costs
+
+final_centroids, final_idx, hist, costs = run_kmeans(X, initial_centroids, max_iters=10)
+print("Végső költség:", round(costs[-1], 3))
+
+# Végső klaszterek + költség görbe ábrázolása
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.0))
+ax1.scatter(X[:, 0], X[:, 1], c=final_idx, cmap="viridis", s=22)
+for k in range(K):
+    ax1.plot(hist[:, k, 0], hist[:, k, 1], "k-o", lw=1.8, markersize=5)
+ax1.scatter(final_centroids[:, 0], final_centroids[:, 1], c="red", marker="X", s=160, zorder=6)
+ax1.set_title("Végső klaszterek és a középpontok útja")
+ax1.grid(True, ls=":", alpha=0.5)
+
+ax2.plot(range(1, len(costs) + 1), costs, "o-", lw=2)
+ax2.set_title("Költségfüggvény (J) csökkenése")
+ax2.set_xlabel("Iteráció"); ax2.set_ylabel("Torzítás (J)")
+ax2.grid(True, ls=":", alpha=0.5)
+plt.tight_layout(); plt.show()
+```
+
+#### 4. Véletlen inicializálás és Képtömörítés 16 színre (`kmeans_init_centroids`, `ex7smallbird.png`)
+Egy 24 bites PNG képen több ezer különböző szín van. Ha minden képpontot egy 3D-s `(R, G, B)` pontnak tekintünk és lefuttatjuk rajta a K-Meanst $K = 16$-tal, akkor kiválasztja a kép **16 legjellemzőbb színét**, és minden pixelt lecserél a legközelebbi alapszínre!
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+np.random.seed(42)
+
+def kmeans_init_centroids(X, K):
+    """K darab EGYEDI véletlen mintát választ az X adathalmazból kezdő középpontnak."""
+    m = X.shape[0]                                  # Összes minta (pixel) száma
+    indices = np.random.choice(m, size=K, replace=False)  # replace=False -> biztosan különböző pontok legyenek!
+    return X[indices]                               # Visszaadjuk a kiválasztott K darab kezdőpontot
+
+# Kép beolvasása (pl. 128 x 128 x 3) és átalakítása (16384 x 3) táblázattá
+A = plt.imread("Files/ex7smallbird.png")
+img_size = A.shape
+X_img = np.reshape(A, (img_size[0] * img_size[1], 3))  # Minden sor egy pixel [R, G, B] értéke
+
+# K-Means futtatása K=16 színnel (10 iteráció)
+K_img = 16
+init_c = kmeans_init_centroids(X_img, K_img)
+centroids_img, idx_img, _, _ = run_kmeans(X_img, init_c, max_iters=10)
+
+# Tömörítés: minden pixel helyére a saját klasztere (16-ból 1) átlagszínét írjuk vissza
+X_recovered = centroids_img[idx_img, :]
+X_recovered = np.reshape(X_recovered, (img_size[0], img_size[1], 3))
+
+fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(8.5, 4.0))
+ax0.imshow(A); ax0.set_title("Eredeti kép (több ezer szín)"); ax0.axis("off")
+ax1.imshow(X_recovered); ax1.set_title("Tömörített kép (csak 16 szín!)"); ax1.axis("off")
+plt.tight_layout(); plt.show()
+```
+
+#### 5. Klaszterszám ellenőrzése Silhouette Bar Plottal (`simple_silhouette_plot`)
+Az egyes klaszterek „vastagságát” és szétválását mutató sziluett-diagram $K = 3$-ra (a piros szaggatott vonal az átlagos Silhouette Score).
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+def simple_silhouette_plot(X, K):
+    """Kirajzolja minden klaszter pontjainak egyéni Silhouette értékét."""
+    km = KMeans(n_clusters=K, random_state=42, n_init=10)
+    labels = km.fit_predict(X)                      # Klasztercímkék kiszámítása
+    sil_vals = silhouette_samples(X, labels)        # Minden egyes pont saját sziluett-értéke
+    avg_score = silhouette_score(X, labels)         # Az összes pont átlagos sziluett-értéke
+
+    plt.figure(figsize=(7.5, 3.6))
+    y_lower = 10
+    for i in range(K):                              # Klaszterenként növekvő sorrendbe rajzoljuk a sávokat
+        ith_vals = np.sort(sil_vals[labels == i])
+        y_upper = y_lower + ith_vals.shape[0]
+        plt.fill_betweenx(np.arange(y_lower, y_upper), 0, ith_vals, alpha=0.75)
+        plt.text(-0.04, y_lower + 0.5 * ith_vals.shape[0], str(i))
+        y_lower = y_upper + 10                      # Kis rés két klaszter sávja között
+
+    plt.axvline(avg_score, color="red", linestyle="--", label=f"Átlag = {avg_score:.3f}")
+    plt.xlabel("Silhouette együttható"); plt.ylabel("Klaszterek")
+    plt.title(f"Silhouette diagram K = {K} esetén")
+    plt.legend(); plt.xlim([-0.1, 1.0]); plt.tight_layout(); plt.show()
+
+simple_silhouette_plot(X, K=3)
+```
+
+:::
+
+---
+
+# Főkomponens-analízis (PCA)
+
+## Mi az a dimenziócsökkentés, és hogyan működik a PCA?
+
+::: {.callout-note title="A PCA alapötlete – emberi nyelven"}
+
+Gyakran előfordul, hogy egy adathalmazban **túl sok jellemző (oszlop)** van, ráadásul sok közülük ugyanazt méri (erősen korrelálnak — például egy lakás alapterülete $m^2$-ben és négyzetlábban). A **Főkomponens-analízis (*Principal Component Analysis, PCA*)** egy felügyelet nélküli módszer, amely az $n$ eredeti változót **$K < n$ új, egymásra merőleges tengelyre (főirányra)** vetíti úgy, hogy közben **a lehető legkevesebb információ (variancia) vesszen el**.
+
+**Mire használjuk a gyakorlatban?**
+
+- **Adattömörítés és gyorsítás:** 1000 oszlopból elég lehet 50–100 főkomponens, és még így is megmarad az adatok 95–99%-nyi információja.
+- **Vizualizáció:** sokdimenziós adatokat 2D-be vagy 3D-be vetíthetünk, hogy ránézésre is lássuk a klasztereket vagy mintázatokat.
+
+:::
+
+::: {.callout-note title="A PCA 5 lépése (és a képletek magyarul)"}
+
+1. **Standardizálás (kötelező!):** minden oszlopból kivonjuk az átlagát, és elosztjuk a szórásával ($0$ átlag, $1$ szórás). Ha nem skáláznánk, a legnagyobb számértékű oszlop elnyomná a többit!
+2. **Kovarianciamátrix ($\Sigma$):** megméri, mely oszlopok mozognak együtt:
+   $$\Sigma = \frac{1}{m} X_{\text{norm}}^T X_{\text{norm}} \in \mathbb{R}^{n \times n}$$
+3. **Főirányok keresése (SVD):** felbontjuk a kovarianciamátrixot (`U, S, _ = np.linalg.svd(Sigma)`).
+   - Az $U$ oszlopai az egymásra merőleges **főirányok** (az első oszlop az az irány, amerre a legjobban szóródnak az adatok).
+   - Az $S$ értékei megmondják, mekkora **varianciát (információt)** hordoznak az egyes irányok.
+4. **Vetítés ($n \to K$ dimenzió):** kivesszük az első $K$ főirányt ($U_K = U[:, :K]$), és rászórjuk az adatokat:
+   $$Z = X_{\text{norm}} U_K \in \mathbb{R}^{m \times K}$$
+5. **Visszaállítás ($K \to n$ közelítés):** a tömörített $Z$-ből visszaszámoljuk az eredeti térbe eső pontokat:
+   $$X_{\text{rec}} = Z U_K^T \in \mathbb{R}^{m \times n}$$
+
+**Hány komponenst ($K$) válasszunk?** Akkora $K$-t, hogy a **megőrzött variancia** aránya elérjen egy célt (tipikusan 95% vagy 99%):
+$$\text{Megőrzött variancia} = \frac{\sum_{k=1}^{K} S_k}{\sum_{k=1}^{n} S_k} \ge 0.95$$
+
+:::
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| eval: true
+
+import pickle
+import numpy as np
+import matplotlib.pyplot as plt
+
+with open("Files/ex7data1.pkl", "rb") as f:
+    X_pca = pickle.load(f)
+
+mu_p = X_pca.mean(axis=0)
+sig_p = X_pca.std(axis=0, ddof=1)
+Xn_p = (X_pca - mu_p) / sig_p
+
+Sigma_p = (Xn_p.T @ Xn_p) / Xn_p.shape[0]
+U_p, S_p, _ = np.linalg.svd(Sigma_p)
+Z_p = Xn_p @ U_p[:, :1]
+Xrec_p = Z_p @ U_p[:, :1].T
+ret_var = S_p[0] / S_p.sum()
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.0))
+
+# Bal: normalizált adatok + két főirány (sajátvektor)
+ax1.scatter(Xn_p[:, 0], Xn_p[:, 1], facecolors="none", edgecolors="#1f77b4", s=40, label="Normalizált adatok")
+for k, col, lbl in [(0, "#dc2626", f"1. főirány ({ret_var*100:.1f}%)"), (1, "#f59e0b", f"2. főirány ({(1-ret_var)*100:.1f}%)")]:
+    v = U_p[:, k] * np.sqrt(S_p[k]) * 1.5
+    ax1.annotate("", xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle="->", color=col, lw=2.5))
+    ax1.plot([], [], color=col, lw=2.5, label=lbl)
+ax1.set_title("Főirányok a normalizált térben")
+ax1.set_xlabel("x₁ (normalizált)"); ax1.set_ylabel("x₂ (normalizált)")
+ax1.axis("equal"); ax1.legend(fontsize=8.5); ax1.grid(True, ls=":", alpha=0.5)
+
+# Jobb: 2D -> 1D vetítés és a merőleges vetítési hibák
+ax2.scatter(Xn_p[:, 0], Xn_p[:, 1], facecolors="none", edgecolors="#1f77b4", s=40, label="Eredeti (normalizált)")
+ax2.scatter(Xrec_p[:, 0], Xrec_p[:, 1], facecolors="none", edgecolors="#dc2626", s=40, label="Visszaállított (K=1)")
+for i in range(len(Xn_p)):
+    ax2.plot([Xn_p[i, 0], Xrec_p[i, 0]], [Xn_p[i, 1], Xrec_p[i, 1]], "k--", lw=0.7, alpha=0.5)
+ax2.set_title("2D → 1D vetítés és a vetítési hibák")
+ax2.set_xlabel("x₁ (normalizált)"); ax2.set_ylabel("x₂ (normalizált)")
+ax2.axis("equal"); ax2.legend(fontsize=8.5); ax2.grid(True, ls=":", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
+
+## Órai kód
+
+::: {.callout-tip title="Kód: Kézi PCA (ex7data1) és scikit-learn PCA" collapse="true"}
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+import pickle
+import numpy as np
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+with open("Files/ex7data1.pkl", "rb") as f:
+    X_ex7 = pickle.load(f)
+
+def pca_manual(X_norm):
+    """Kovarianciamátrix és SVD-felbontás (U: főirányok, S: sajátértékek)."""
+    m = X_norm.shape[0]
+    Sigma = (X_norm.T @ X_norm) / m
+    U, S, _ = np.linalg.svd(Sigma)
+    return U, S
+
+def project_data(X_norm, U, K):
+    """Adatok vetítése az első K főirányra."""
+    return X_norm @ U[:, :K]
+
+def recover_data(Z, U, K):
+    """Közelítő visszaállítás a normalizált térbe."""
+    return Z @ U[:, :K].T
+
+# 1. Normalizálás (ddof=1 a 7. notebook pontos ellenőrző értékeihez)
+mu = X_ex7.mean(axis=0)
+sigma = X_ex7.std(axis=0, ddof=1)
+X_norm = (X_ex7 - mu) / sigma
+
+# 2. PCA, vetítés K=1 dimenzióba és visszaállítás
+U, S = pca_manual(X_norm)
+Z = project_data(X_norm, U, K=1)
+X_rec = recover_data(Z, U, K=1)
+print(f"Első pont vetülete (K=1): {Z[0, 0]:.4f} | Megőrzött variancia: {S[0] / S.sum() * 100:.2f}%")
+
+# 3. Ugyanez 2 sorban scikit-learnnel (tört n_components -> automatikus K a 95% varianciához)
+pca_pipe = make_pipeline(StandardScaler(), PCA(n_components=0.95))
+Z_sk = pca_pipe.fit_transform(X_ex7)
+print("scikit-learn kiválasztott K (95%):", pca_pipe.named_steps["pca"].n_components_)
+```
+
+:::
+
+---
+
+# Gradient Boosting
+
+## Az alapötlet: Sok gyenge modell összege
+
+::: {.callout-note title="Hogyan épít erős modellt a Gradient Boosting?"}
+
+A **Gradient Boosting** nem egyetlen bonyolult modellt tanít meg egyszerre, hanem **sok egyszerű, sekély döntési fát** (*gyenge tanulót*, pl. 1–8 szint mély fákat) fűz össze egymás után, sorban:
+
+$$F(x) = F_0 + \eta \cdot h_1(x) + \eta \cdot h_2(x) + \dots + \eta \cdot h_M(x) = F_0 + \eta \sum_{m=1}^{M} h_m(x)$$
+
+- **$F_0$:** egy egyszerű kezdő tipp minden pontra (regressziónál a célértékek átlaga, osztályozásnál a log-odds).
+- **$h_m(x)$:** az $m$-edik sekély fa, amely **az előző fák közös hibáját (maradékát) próbálja kijavítani**.
+- **$\eta$ (`learning_rate`):** tanulási ráta (pl. `0.1`), amely visszafogja az egyes fák hatását, így óvatosan, apró lépésekben haladunk, és nehezebben tanulunk túl.
+
+**Golf-analógia:**  
+Képzeld el, hogy golfozol:  
+
+- Az első ütés ($F_0$) elvisz valahova a lyuk felé.
+- A következő ütésnél ($h_1$) már **nem az elejéről indulsz**, hanem csak a **hátralévő távot (a maradék hibát)** célzod meg!
+- Az $\eta$ pedig az óvatos ütés: ha kisebbeket ütsz, több ütés ($M$ fa) kell, de sokkal ritkábban lősz túl a lyukon!
+
+:::
+
+::: {.callout-note title="Bagging (Random Forest) vs. Boosting"}
+
+| Szempont | Bagging (pl. Random Forest) | Boosting (pl. Gradient Boosting) |
+|---|---|---|
+| **Fák viszonya** | Függetlenek, **párhuzamosan** tanulnak | **Egymásra épülnek, sorban** tanulnak |
+| **Tipikus fa** | Mély, „túltanult” fák | Sekély, „gyenge” fák (1–8 szint) |
+| **Kombinálás** | Átlagolás / többségi szavazás | Súlyozott összeg: $F_0 + \eta \sum h_m$ |
+| **Mit csökkent főként?** | A **varianciát** (túlillesztést) | A **torzítást** (*bias*-t) |
+
+:::
+
+---
+
+## A 4 lépéses algoritmus és „Miért Gradiens?”
+
+::: {.callout-note title="Az algoritmus 4 lépése – emberi nyelven"}
+
+Képzeljünk el egy konkrét példát: **lakásár-becslést**. Ha egy lakás valódi ára **80 millió Ft**, a modell jelenlegi tippje pedig **60 millió Ft**, akkor a modell **20 millió Ft-tal alálőtt** (`80 - 60 = +20`). A következő fának pontosan azt kell megtanulnia, hogy ehhez a lakáshoz adjon hozzá még kb. +20 milliót!
+
+A Gradient Boosting pontosan ezt csinálja $M$ körön keresztül, 4 egyszerű lépésben:
+
+1. **Első, legegyszerűbb tipp ($F_0$):**  
+   Még nincs egyetlen fánk sem, ezért minden adatra ugyanazt az egyetlen jó kiinduló számot tippeljük (regressziónál egyszerűen az összes ár **átlagát**, pl. 60 M Ft-ot).
+   $$F_0 = \arg\min_c \sum_{i=1}^n L(y_i, c)$$
+   *(Magyarul: megkeressük azt az egyetlen $c$ konstanst, amivel a legkisebb a kezdő hiba.)*
+
+2. **Megnézzük, mennyit tévedtünk eddig (pszeudo-maradékok, $r_i$):**  
+   Minden egyes adatpontra kiszámoljuk, hogy **merre és mennyit kellene még javítani** az aktuális becslésen:
+   $$r_i = -\frac{\partial L(y_i, F(x_i))}{\partial F(x_i)}$$
+   - Ha a megszokott négyzetes hibát használjuk, akkor ez a képlet egyszerűen csak ennyi: **$r_i = y_i - F(x_i)$**, azaz **(Valódi érték) − (Eddigi tipp)**.
+   - Ha pozitív ($+20$), akkor eddig túl kicsit tippeltünk, **felfelé** kell javítani. Ha negatív ($-10$), akkor túl sokat tippeltünk, **lefelé** kell húzni.
+
+3. **Tanítunk egy kis fát, ami a hibát próbálja megjósolni ($h_m$):**  
+   Fogunk egy új, sekély döntési fát (`max_depth` = 1–8), és **nem a valódi árakra ($y_i$), hanem a 2. lépésben kapott maradék hibákra ($r_i$)** tanítjuk be!  
+   Vagyis a fa azt tanulja meg: *„ha egy lakás ekkora és itt van, akkor az előző fák kb. +20 milliót szoktak tévedni rajta”*.
+
+4. **Óvatosan hozzáadjuk az új fát a közös modellhez:**  
+   $$F_m(x) = F_{m-1}(x) + \eta \cdot h_m(x)$$
+   Nem adjuk hozzá a fa teljes javítását egyszerre, hanem megszorozzuk a kis tanulási rátával ($\eta$, pl. `0.1`), hogy csak egy apró, óvatos lépést tegyünk a jó irányba (pl. a +20 millió helyett először csak +2 milliót javítunk).  
+   Ezután visszaugrunk a **2. lépésre**, újra kiszámoljuk a maradék hibát, és jön a következő fa — egészen addig, amíg el nem érjük az $M$ fát!
+
+:::
+
+::: {.callout-caution title="Magyarázat — Miért hívják Gradiens Boostingnak?"}
+
+Jogos kérdés: hol van itt a „gradiens” (derivált)?
+
+- **Klasszikus módszerek (pl. lineáris regresszió):** ott van egy fix képletünk ($y = \theta_0 + \theta_1 x$), és a **paramétereket** ($\theta_0, \theta_1$) tologatjuk a hiba lejtőjén lefelé (gradienscsökkentés).
+- **Gradient Boosting:** itt nincs előre rögzített képletünk. Ehelyett **közvetlenül magát a becslést ($F(x)$)** javítgatjuk lépésről lépésre, mintha egy domboldalon sétálnánk lefelé a legkisebb hiba felé:
+  $$F_{\text{új}}(x_i) = F_{\text{régi}}(x_i) - \eta \cdot \underbrace{\frac{\partial L(y_i, F(x_i))}{\partial F(x_i)}}_{\text{a hiba lejtője (gradiense)}}$$
+- **És itt jön a trükk:** ha a szokásos négyzetes hibát ($L = \frac{1}{2}(y - F)^2$) deriváljuk $F$ szerint, a negatív derivált pontosan **$y - F$**, vagyis maga a **maradék hiba**!
+- **Miért „pszeudo-maradék” a neve?** Mert más hibafüggvényeknél (pl. osztályozásnál vagy kiugró értékek elleni abszolút hibánál) a negatív derivált már nem sima kivonás ($y - F$), hanem egy másik „irányjelző szám” — de a 4 lépéses recept ettől függetlenül **pontosan ugyanúgy működik**!
+
+| Veszteségfüggvény ($L$) | Mikor használjuk? | Mit tanul meg a következő fa ($r_i$)? |
+|---|---|---|
+| **Négyzetes hiba:** $\frac{1}{2}(y - F)^2$ | Normál regresszió (pl. lakásár) | $y - F$ *(pontosan a maradék Ft/érték)* |
+| **Abszolút hiba:** $\|y - F\|$ | Robusztus regresszió (sok kiugró adat) | $\operatorname{sign}(y - F)$ *(csak az irányt: $+1$ vagy $-1$)* |
+| **Log-loss** | Igen/Nem osztályozás (pl. spam, betegség) | $y - p$ *(valódi 0/1 címke mínusz a becsült valószínűség)* |
+
+:::
+
+```{python}
+#| echo: false
+#| message: false
+#| warning: false
+#| eval: true
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeRegressor
+
+# Szemléltető lakásár-példa a diákról (alapterület -> ár)
+x_apt = np.array([30, 42, 55, 65, 78, 88, 95, 105, 115, 125], dtype=float).reshape(-1, 1)
+y_apt = np.array([28, 35, 42, 48, 52, 74, 80, 82, 91, 94], dtype=float)
+x_grid = np.linspace(25, 130, 300).reshape(-1, 1)
+
+eta = 0.5
+F0 = y_apt.mean()
+F_train = np.full(len(y_apt), F0)
+F_grid = np.full(len(x_grid), F0)
+
+snapshots = [(0, F_grid.copy(), np.mean((y_apt - F_train) ** 2))]
+for m in range(1, 16):
+    res = y_apt - F_train
+    stump = DecisionTreeRegressor(max_depth=1, random_state=42).fit(x_apt, res)
+    F_train = F_train + eta * stump.predict(x_apt)
+    F_grid = F_grid + eta * stump.predict(x_grid)
+    if m in [1, 3, 15]:
+        snapshots.append((m, F_grid.copy(), np.mean((y_apt - F_train) ** 2)))
+
+fig, axes = plt.subplots(1, 4, figsize=(13.6, 3.3))
+for ax, (m_cnt, fg, mse_val) in zip(axes, snapshots):
+    ax.scatter(x_apt.ravel(), y_apt, color="#1f77b4", s=40, zorder=4, label="Valódi árak")
+    ax.plot(x_grid.ravel(), fg, color="#f97316", lw=2.2, label="Modell F(x)")
+    if m_cnt == 0:
+        for xi, yi in zip(x_apt.ravel(), y_apt):
+            ax.plot([xi, xi], [F0, yi], color="#ea580c", ls="--", lw=1.1, alpha=0.7)
+    ax.set_title(f"{m_cnt} fa | MSE = {mse_val:.1f}", fontsize=10)
+    ax.set_xlabel("Alapterület (m²)")
+    if m_cnt == 0:
+        ax.set_ylabel("Ár (M Ft)")
+    ax.set_ylim(20, 105)
+    ax.grid(True, ls=":", alpha=0.5)
+axes[0].legend(fontsize=8, loc="upper left")
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## Túltanulás, Korai leállítás és Hiperparaméterek
+
+::: {.callout-note title="Mikor álljunk meg? Korai leállítás (Early Stopping)"}
+
+Ahogy egyre több fát adunk hozzá, a **tanító hiba mindig csökken**, de egy pont után a fák már a tanítóadatok véletlen **zaját** tanulják meg, így a **validációs / teszt hiba elkezd nőni** (túlillesztés zónája).
+
+**Korai leállítás (*Early Stopping*):** figyeljük a validációs hibát minden iterációban, és automatikusan megállunk (vagy visszalépünk az optimális faszámhoz), ha $N$ körön keresztül már nem javul.
+
+**A legfontosabb hiperparaméterek:**
+
+| Hiperparaméter | Mit szabályoz? | Tipikus érték / ökölszabály |
+|---|---|---|
+| `n_estimators` | Fák száma ($M$) | `100–2000` (több fa $\to$ kisebb tanító hiba, de túltanulhat) |
+| `learning_rate` ($\eta$) | Egy fa lépésköze | `0.01–0.3` (kisebb $\eta$ $\to$ több fa kell, de jobb általánosítás!) |
+| `max_depth` | Egy fa mélysége | `3–8` (hány változó kölcsönhatását tanulhatja meg) |
+| `subsample` | Sorok véletlen része | `0.5–1.0` (`< 1.0` = Stochastic GB, csökkenti a varianciát) |
+| `min_samples_leaf` | Minimális levélméret | `1–50` (túl kicsi $\to$ zajra illeszkedik) |
+| `reg_lambda`, `reg_alpha` | L2 / L1 büntetés | `0–10` (nagy levélértékeket bünteti XGBoost/LightGBM-ben) |
+
+**Ökölszabály:** kis $\eta$ + sok fa + korai leállítás, majd a fa mélységét (`max_depth`) és a mintavételezést (`subsample`) hangoljuk. A gyakorlatban gyors könyvtárak: `HistGradientBoosting`, `XGBoost`, `LightGBM`, `CatBoost`.
+
+:::
+
+---
+
+## Órai kód (`6. gyakorlat` – megoldva, blokkokban)
+
+::: {.callout-tip title="Kód: Gradient Boosting Regresszió, Klasszifikáció és Hiperparaméterek" collapse="true"}
+
+#### 1. Adatok betöltése és kézi Gradient Boosting ciklus (`DecisionTreeRegressor`)
+Lépésről lépésre megépítjük a saját Gradient Boosting ciklusunkat a `make_friedman1` regressziós adathalmazon: indulunk az átlagból (`yr_train.mean()`), majd 50 iteráción át minden körben a maradékra (`yr_train - pred_train`) tanítunk egy `max_depth=2`-es fát `learning_rate = 0.1`-gyel.
 
 ```{python}
 #| echo: true
@@ -2530,70 +3667,219 @@ A 6. notebook (`6_support_vector_machine_empty.ipynb`) négy lépésben mutatja 
 
 import numpy as np
 import matplotlib.pyplot as plt
-import scipy.io
-from sklearn.svm import SVC
-from sklearn.pipeline import make_pipeline
+from sklearn.datasets import make_friedman1, make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import GradientBoostingRegressor, GradientBoostingClassifier
+from sklearn.metrics import mean_squared_error, r2_score, accuracy_score, roc_auc_score, log_loss
+
+RANDOM_STATE = 42
+
+# 1. Nemlineáris Friedman-regressziós adatok generálása és train/test felosztása
+X_reg, y_reg = make_friedman1(n_samples=1200, n_features=10, noise=1.5, random_state=RANDOM_STATE)
+Xr_train, Xr_test, yr_train, yr_test = train_test_split(X_reg, y_reg, test_size=0.25, random_state=RANDOM_STATE)
+
+# 2. Kézi Gradient Boosting ciklus (50 sekély fa, eta = 0.1)
+lr_demo = 0.1
+init_pred = yr_train.mean()                         # F0: a tanító célértékek átlaga
+pred_train = np.full(len(yr_train), init_pred)
+pred_test = np.full(len(yr_test), init_pred)
+
+manual_test_rmse = []
+for m in range(50):
+    residuals = yr_train - pred_train               # Maradék hiba: r_i = y_i - F_{m-1}(x_i)
+    tree = DecisionTreeRegressor(max_depth=2, random_state=RANDOM_STATE + m)
+    tree.fit(Xr_train, residuals)                   # Sekély fa illesztése a maradékokra
+
+    pred_train += lr_demo * tree.predict(Xr_train)  # Frissítés: F_m = F_{m-1} + eta * h_m
+    pred_test += lr_demo * tree.predict(Xr_test)
+    manual_test_rmse.append(mean_squared_error(yr_test, pred_test) ** 0.5)
+
+print(f"Kézi GB (50 fa, depth=2) Test RMSE: {manual_test_rmse[-1]:.3f}")
+```
+
+#### 2. `GradientBoostingRegressor`, `staged_predict` és túlillesztés felismerése
+A `scikit-learn` kész `GradientBoostingRegressor`-ával megnézzük a `staged_predict()` segítségével, hogyan alakul a train és test RMSE minden egyes fánál — és mikor kezd túltanulni egy túl mély (`max_depth=6`), sok fás modell!
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+# Szándékosan nagy kapacitású modell a túlillesztés kimutatásához
+overfit_model = GradientBoostingRegressor(
+    n_estimators=500, learning_rate=0.1, max_depth=6,
+    min_samples_leaf=1, subsample=1.0, random_state=RANDOM_STATE
+)
+overfit_model.fit(Xr_train, yr_train)
+
+train_rmse_hist, test_rmse_hist = [], []
+for tr_p, te_p in zip(overfit_model.staged_predict(Xr_train), overfit_model.staged_predict(Xr_test)):
+    train_rmse_hist.append(mean_squared_error(yr_train, tr_p) ** 0.5)
+    test_rmse_hist.append(mean_squared_error(yr_test, te_p) ** 0.5)
+
+best_iter = int(np.argmin(test_rmse_hist)) + 1
+print(f"Legjobb test iteráció: {best_iter} | Legjobb Test RMSE: {min(test_rmse_hist):.3f} | 500. iteráció: {test_rmse_hist[-1]:.3f}")
+
+plt.figure(figsize=(8.5, 3.6))
+plt.plot(train_rmse_hist, label="Train RMSE (folyamatosan csökken)")
+plt.plot(test_rmse_hist, label="Test RMSE (eléri a minimumot, majd nő)")
+plt.axvline(best_iter - 1, color="red", ls="--", label=f"Optimális megállás: {best_iter}. fa")
+plt.xlabel("Boosting iteráció (fák száma)"); plt.ylabel("RMSE")
+plt.title("Túlillesztés felismerése staged_predict segítségével")
+plt.legend(); plt.grid(True, ls=":", alpha=0.5); plt.tight_layout(); plt.show()
+```
+
+#### 3. `GradientBoostingClassifier` és `staged_predict_proba` (`log_loss`)
+Bináris osztályozási feladaton (`make_classification`) tanítunk egy `GradientBoostingClassifier`-t, és kiértékeljük Accuracy, ROC-AUC és staged `log_loss` alapján.
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+Xc, yc = make_classification(
+    n_samples=1200, n_features=12, n_informative=6, n_redundant=2, random_state=RANDOM_STATE
+)
+Xc_train, Xc_test, yc_train, yc_test = train_test_split(Xc, yc, test_size=0.25, random_state=RANDOM_STATE)
+
+gbc = GradientBoostingClassifier(n_estimators=200, learning_rate=0.08, max_depth=3, random_state=RANDOM_STATE)
+gbc.fit(Xc_train, yc_train)
+
+yc_pred = gbc.predict(Xc_test)
+yc_prob = gbc.predict_proba(Xc_test)[:, 1]
+print(f"Klasszifikáció Test Accuracy: {accuracy_score(yc_test, yc_pred)*100:.2f}% | ROC-AUC: {roc_auc_score(yc_test, yc_prob):.3f}")
+
+# Staged log-loss követése iterációról iterációra
+te_logloss = [log_loss(yc_test, p[:, 1]) for p in gbc.staged_predict_proba(Xc_test)]
+print(f"Legjobb Test Log-Loss: {min(te_logloss):.4f} ({int(np.argmin(te_logloss))+1}. fánál)")
+```
+
+#### 4. A és B gyakorlati feladatok megoldása (Hiperparaméterek + Regularizáció)
+Megoldjuk a notebook végén lévő A (`learning_rate × n_estimators × max_depth`) és B (`subsample × min_samples_leaf`) feladatokat, plusz kiírjuk a legfontosabb jellemzőket (`feature_importances_`).
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+# --- Feladat A: learning_rate x n_estimators x max_depth ---
+results_a = []
+for lr in [0.03, 0.1]:
+    for n_est in [100, 300]:
+        for depth in [1, 3]:
+            m_a = GradientBoostingRegressor(n_estimators=n_est, learning_rate=lr, max_depth=depth, random_state=RANDOM_STATE)
+            m_a.fit(Xr_train, yr_train)
+            tr_rmse = mean_squared_error(yr_train, m_a.predict(Xr_train)) ** 0.5
+            te_rmse = mean_squared_error(yr_test, m_a.predict(Xr_test)) ** 0.5
+            te_r2 = r2_score(yr_test, m_a.predict(Xr_test))
+            results_a.append({"lr": lr, "n_est": n_est, "depth": depth,
+                              "train_rmse": round(tr_rmse, 3), "test_rmse": round(te_rmse, 3),
+                              "test_r2": round(te_r2, 3), "gap": round(te_rmse - tr_rmse, 3)})
+
+print("=== A feladat eredmények (Test RMSE szerint rendezve) ===")
+for r in sorted(results_a, key=lambda d: d["test_rmse"]):
+    print(f"lr={r['lr']:4.2f} | n_est={r['n_est']:3d} | depth={r['depth']} | train={r['train_rmse']:.3f} | test={r['test_rmse']:.3f} | R2={r['test_r2']:.3f} | gap={r['gap']:.3f}")
+
+# --- Feladat B: subsample és min_samples_leaf regularizációs hatása ---
+results_b = []
+for sub in [1.0, 0.7]:
+    for leaf in [1, 10]:
+        m_b = GradientBoostingRegressor(n_estimators=300, learning_rate=0.1, max_depth=3,
+                                        subsample=sub, min_samples_leaf=leaf, random_state=RANDOM_STATE)
+        m_b.fit(Xr_train, yr_train)
+        tr_rmse = mean_squared_error(yr_train, m_b.predict(Xr_train)) ** 0.5
+        te_rmse = mean_squared_error(yr_test, m_b.predict(Xr_test)) ** 0.5
+        results_b.append({"subsample": sub, "min_leaf": leaf,
+                          "train_rmse": round(tr_rmse, 3), "test_rmse": round(te_rmse, 3),
+                          "gap": round(te_rmse - tr_rmse, 3)})
+
+print("\n=== B feladat (Regularizáció) eredmények ===")
+for r in sorted(results_b, key=lambda d: d["test_rmse"]):
+    print(f"subsample={r['subsample']:.1f} | min_leaf={r['min_leaf']:2d} | train={r['train_rmse']:.3f} | test={r['test_rmse']:.3f} | gap={r['gap']:.3f}")
+```
+
+:::
+
+---
+
+# Gyakorlati ML munkafolyamat és Kiértékelés
+
+## Adatszivárgás elkerülése és `Pipeline`
+
+::: {.callout-note title="A 6 lépéses munkafolyamat minden valódi adathalmazra"}
+
+Valódi (és ZH-) feladatoknál a modell tanítása csak egyetlen láncszem. A helyes sorrend mindig ugyanaz:
+
+1. **Adatellenőrzés és szabályalapú tisztítás:** duplikátumok, azonosító (`id`) oszlopok, nyilvánvalóan hibás/lehetetlen értékek (`np.nan`-ra cserélve) és hiányzó célváltozójú sorok eltávolítása.
+2. **Train / Test felosztás (`train_test_split`):** a teszthalmazt félretesszük, és **csak a legvégén, egyszer** használjuk! Osztályozásnál mindig `stratify=y` kell, hogy megmaradjon az osztályarány.
+3. **Előfeldolgozás `Pipeline`-ban:** a hiánypótlást (`SimpleImputer`), a skálázást (`StandardScaler`) és a kategoriális kódolást (`OneHotEncoder`) **kizárólag a tanítóhalmazon** szabad illeszteni (`fit`), a teszten csak alkalmazni (`transform`). Ha a felosztás előtt skáláznánk a teljes adatot, **adatszivárgás (*data leakage*)** történne!
+4. **Alapmodell + több modell összehasonlítása keresztvalidációval (CV):** mindig legyen egy egyszerű `Dummy` alapvonal, hogy lássuk, mennyit ér a modellünk a vak találgatáshoz képest.
+5. **Hiperparaméter-hangolás (`GridSearchCV`):** a legjobb paramétereket (pl. `C`, `alpha`, `max_depth`) a tanítóhalmazon futtatott keresztvalidációval keressük meg.
+6. **Végső kiértékelés a teszten + szakmai értelmezés:** a feladathoz illő metrikák kiszámítása és értelmezése.
+
+:::
+
+## Kiértékelési metrikák (Regresszió és Osztályozás)
+
+::: {.callout-note title="Melyik metrikát mikor használd?"}
+
+| Feladat | Metrika | Mit jelent emberi nyelven? |
+|---|---|---|
+| **Regresszió** | **MAE** | Átlagos abszolút eltérés (kiugró értékekre kevésbé érzékeny). |
+| **Regresszió** | **RMSE** | Négyzetes átlaghiba gyöke (a cél mértékegységében, a nagy tévedéseket erősen bünteti). |
+| **Regresszió** | **$R^2$** | A célváltozó szórásának megmagyarázott hányada (`1.0` = tökéletes, `0.0` = átlagtipp). |
+| **Osztályozás** | **Accuracy** | Összes eltalált eset aránya — **csak kiegyensúlyozott osztályoknál megbízható!** |
+| **Osztályozás** | **Precision** | A pozitívnak jelzett esetek hány százaléka volt *tényleg* pozitív? |
+| **Osztályozás** | **Recall** | A valódi pozitív esetek hány százalékát sikerült *megtalálni*? |
+| **Osztályozás** | **F1-score** | Precision és Recall harmonikus közepe (kiegyensúlyozatlan adatra kiváló). |
+| **Osztályozás** | **ROC-AUC** | Küszöbfüggetlen rangsorolási jóság (`0.5` = véletlen, `1.0` = tökéletes; **valószínűséggel** számolandó!). |
+
+:::
+
+::: {.callout-tip title="Kód: Teljes szivárgásmentes Pipeline + GridSearchCV példa" collapse="true"}
+
+```{python}
+#| echo: true
+#| message: false
+#| warning: false
+#| eval: true
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split, StratifiedKFold, GridSearchCV
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, roc_auc_score
 
-# 1. Saját Gauss (RBF) kernel: működik 1D vektorra (skalár) és 2D mátrixra (Gram-mátrix) is!
-def gaussian_kernel(x1, x2, sigma):
-    x1 = np.asarray(x1, dtype=float)
-    x2 = np.asarray(x2, dtype=float)
-    if x1.ndim == 1 and x2.ndim == 1:
-        diff = x1 - x2
-        return float(np.exp(-np.dot(diff, diff) / (2.0 * sigma ** 2)))
-    x1, x2 = np.atleast_2d(x1), np.atleast_2d(x2)
-    sq_dists = np.sum(x1 ** 2, axis=1, keepdims=True) + np.sum(x2 ** 2, axis=1) - 2.0 * (x1 @ x2.T)
-    return np.exp(-np.maximum(sq_dists, 0.0) / (2.0 * sigma ** 2))
+# 1. Adatbetöltés és rétegzett Train/Test felosztás
+data = load_breast_cancer()
+X_tr, X_te, y_tr, y_te = train_test_split(
+    data.data, data.target, test_size=0.2, stratify=data.target, random_state=42
+)
 
-print("Gauss-kernel teszt (elvárt ~0.324652):", round(gaussian_kernel([1, 2, 1], [0, 4, -1], sigma=2), 6))
+# 2. Szivárgásmentes Pipeline (hiánypótlás -> skálázás -> modell)
+pipe = Pipeline([
+    ("imp", SimpleImputer(strategy="median")),
+    ("sc", StandardScaler()),
+    ("model", LogisticRegression(max_iter=1000)),
+])
 
-# 2. Legjobb (C, sigma) kiválasztása validációs halmazon (ex6data3.mat)
-d3 = scipy.io.loadmat("Files/ex6data3.mat")
-X3, y3, X3val, y3val = d3["X"], d3["y"].ravel(), d3["Xval"], d3["yval"].ravel()
+# 3. Hiperparaméter-hangolás 5-fold keresztvalidációval a tanítóhalmazon
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+grid = GridSearchCV(pipe, {"model__C": [0.01, 0.1, 1, 10, 100]}, scoring="f1", cv=cv)
+grid.fit(X_tr, y_tr)
 
-vals = [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]
-best_C, best_sigma, best_acc = None, None, -1.0
-for C in vals:
-    for sig in vals:
-        clf_cv = SVC(C=C, kernel=lambda a, b, s=sig: gaussian_kernel(a, b, s)).fit(X3, y3)
-        acc = np.mean(clf_cv.predict(X3val) == y3val)
-        if acc > best_acc:
-            best_C, best_sigma, best_acc = C, sig, acc
-
-print(f"Legjobb paraméterek (ex6data3): C={best_C}, sigma={best_sigma}, Val pontosság={best_acc*100:.1f}%")
-
-# Ábrázolás: ex6data1 (Lineáris SVM) és ex6data3 (RBF SVM) döntési határ
-d1 = scipy.io.loadmat("Files/ex6data1.mat")
-X1, y1 = d1["X"], d1["y"].ravel()
-clf_d1 = SVC(C=1.0, kernel="linear").fit(X1, y1)
-clf_d3 = SVC(C=best_C, kernel=lambda a, b: gaussian_kernel(a, b, best_sigma)).fit(X3, y3)
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
-for ax, X_p, y_p, model, title in [
-    (ax1, X1, y1, clf_d1, "Dataset 1: Lineáris SVM (C=1.0)"),
-    (ax2, X3, y3, clf_d3, f"Dataset 3: RBF SVM (C={best_C}, sigma={best_sigma})")
-]:
-    u = np.linspace(X_p[:, 0].min(), X_p[:, 0].max(), 100)
-    v = np.linspace(X_p[:, 1].min(), X_p[:, 1].max(), 100)
-    U, V = np.meshgrid(u, v)
-    Z = model.predict(np.c_[U.ravel(), V.ravel()]).reshape(U.shape)
-    ax.contour(U, V, Z, levels=[0.5], colors="blue", linewidths=2)
-    ax.plot(X_p[y_p==1, 0], X_p[y_p==1, 1], "k+", ms=7, label="Pozitív (1)")
-    ax.plot(X_p[y_p==0, 0], X_p[y_p==0, 1], "yo", ms=6, label="Negatív (0)")
-    ax.set_title(title); ax.legend(); ax.grid(True, ls=":", alpha=0.5)
-
-plt.tight_layout()
-plt.show()
-
-# 3. Spam-szűrő tanítása (StandardScaler + Lineáris SVM)
-sp_tr = scipy.io.loadmat("Files/ex6spamtrain.mat")
-sp_te = scipy.io.loadmat("Files/ex6spamtest.mat")
-clf_spam = make_pipeline(StandardScaler(), SVC(C=0.1, kernel="linear", max_iter=10000))
-clf_spam.fit(sp_tr["X"], sp_tr["y"].ravel())
-
-print(f"Spam tanító pontosság: {clf_spam.score(sp_tr['X'], sp_tr['y'].ravel())*100:.2f}%")
-print(f"Spam teszt pontosság:  {clf_spam.score(sp_te['Xtest'], sp_te['ytest'].ravel())*100:.2f}%")
+# 4. Végső kiértékelés a félretett teszthalmazon (egyszer!)
+best = grid.best_estimator_
+y_pred = best.predict(X_te)
+y_prob = best.predict_proba(X_te)[:, 1]
+print(f"Legjobb C: {grid.best_params_['model__C']} | Test ROC-AUC: {roc_auc_score(y_te, y_prob):.4f}")
+print(classification_report(y_te, y_pred, target_names=data.target_names, digits=3))
 ```
 
 :::
