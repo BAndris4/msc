@@ -22,11 +22,11 @@ resources:
   - "animacio_3d_forgas.html"
   - "animacio_hesse_3d.html"
   - "animacio_linearis_regresszio.html"
-  - "animacio_gradvariansok.html"
   - "animacio_newton_rosenbrock.html"
-  - "animacio_buntetofuggveny.html"
   - "animacio_jel_simitas.html"
   - "animacio_minibatch_sgd.html"
+  - "animacio_allapot_generalas.html"
+  - "animacio_tsp_hutes.html"
 ---
 
 <aside id="quarto-margin-sidebar">
@@ -362,14 +362,14 @@ Egy $x_0$ pontból indulva, $k = 1, 2, 3, \ldots$ esetén
 
 $$x_{k+1} = x_k - \alpha f'(x_k)$$
 
-, ahol $a > 0$ a **lépéshossz** (tanulási paraméter, learning rate).
+ahol $\alpha > 0$ a **lépéshossz** (tanulási paraméter, learning rate).
 
 :::
 
 ::: {.callout-caution title="Magyarul" collapse="true"}
-Úgy keressük meg a minimumhelyet, hogy lederiváljuk az aktuális pontban a függvényt, majd abba az irányba megyünk valamennyit.
+Úgy keressük meg a minimumhelyet, hogy lederiváljuk az aktuális pontban a függvényt, majd a derivált **ellentétes** (csökkenő) irányába lépünk valamennyit.
 
-**Például**: $x^2$ függvény esetén a minimumhely $x = 0$, és ha $x_0 = 1$-ből indulunk, akkor a derivált $f'(1) = 2$, vagyis pozitív irányba megyünk. Ha a lépéshossz $\alpha = 0.1$, akkor $x_1 = 1 - 0.1 \cdot 2 = 0.8$ lesz az új pont, majd onnan folytatjuk a keresést.
+**Például**: $x^2$ függvény esetén a minimumhely $x = 0$, és ha $x_0 = 1$-ből indulunk, akkor a derivált $f'(1) = 2 > 0$, vagyis a függvény jobbra nő, ezért balra (negatív irányba) kell lépnünk. Ha a lépéshossz $\alpha = 0.1$, akkor $x_1 = 1 - 0.1 \cdot 2 = 0.8$ lesz az új pont, majd onnan folytatjuk a keresést.
 :::
 
 ```{python}
@@ -1970,7 +1970,7 @@ plt.show()
 # | message: false
 # | warning: false
 # | cache: true
-# | eval: true
+#| eval: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -2107,7 +2107,7 @@ plt.show()
 # | message: false
 # | warning: false
 # | cache: true
-# | eval: true
+#| eval: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -2244,7 +2244,7 @@ plt.show()
 # | message: false
 # | warning: false
 # | cache: true
-# | eval: true
+#| eval: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -2399,7 +2399,7 @@ plt.show()
 # | message: false
 # | warning: false
 # | cache: true
-# | eval: true
+#| eval: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -2581,7 +2581,7 @@ Előszőr is beolvassuk az adathalmazt, és kirajzoljuk a pontokat:
 # | message: false
 # | warning: false
 # | cache: true
-# | eval: true
+#| eval: true
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -2663,6 +2663,7 @@ print(
     f"A parameterek becslese minibatch SGD eseten: {wopt}, amikor a batch size: {batch_s}"
 )
 
+plt.figure()
 plt.plot(f_matrix)
 plt.title(f"A celfuggveny, mini batch SGD, bs: {batch_s}, epochszam: {n}")
 plt.show()
@@ -2673,7 +2674,7 @@ plt.show()
 # | message: true
 # | warning: false
 # | cache: true
-# | eval: true
+#| eval: true
 import math
 import numpy as np
 import matplotlib.pyplot as plt
@@ -2752,6 +2753,7 @@ print(
     f"A parameterek becslese minibatch SGD eseten: {wopt}, amikor a batch size: {batch_s}"
 )
 
+plt.figure()
 plt.plot(f_matrix)
 plt.title(f"A celfuggveny, mini batch SGD, bs: {batch_s}, epochszam: {n}")
 plt.show()
@@ -2780,7 +2782,7 @@ A **batch size ($B$)** a lépések számát és a számítási időt szabja meg 
 # | message: false
 # | warning: false
 # | cache: true
-# | eval: true
+#| eval: true
 import math
 import time
 import matplotlib.pyplot as plt
@@ -2977,19 +2979,19 @@ plt.show()
 Van olyan, amikor a jellemzők (featureök) különböző mértékegységben vannak, és ez befolyásolja a gradiens módszer konvergenciáját. Például, ha az egyik jellemző méterben van, a másik pedig milliméterben, akkor a gradiens iránya torzulhat, és a konvergencia lassabb lehet. Ennek elkerülésére a jellemzőket skálázni kell, hogy hasonló mértékegységben legyenek. A leggyakoribb módszerek:
 
 - **standardizálás**: minden jellemző esetén vonjuk le az ott szereplő
-érétkek átlagát és osszuk el az értékek tapasztalati szórásával. $z = \frac{x - \mu}{\sigma}$
+értékek átlagát és osszuk el az értékek tapasztalati szórásával: $z = \frac{x - \mu}{\sigma}$.
 
-- **min-max skálázás**: minden jellemző esetén vonjuk le az ott szereplő értékek minimumát és osszuk el az értékek tapasztalati maximumával. $z = \frac{x - x_{min}}{x_{max} - x_{min}}$
+- **min-max skálázás**: minden jellemző esetén vonjuk le az ott szereplő értékek minimumát és osszuk el a tartománnyal (a maximum és minimum különbségével): $z = \frac{x - x_{min}}{x_{max} - x_{min}}$.
 
 :::
 
 ::: {.callout-caution title="Példa standardizálásra" collapse="true"}
 
 ```python
-data = np.loadtxt("pontok200.txt", dtype=float)
+data = np.loadtxt("kodok/pontok200E.txt", dtype=float)
 
-mval = np.mean(data0[:, :2], axis=0)              # Várható érték
-sval = np.std(data0[:, :2], axis=0)               # Szórás
+mval = np.mean(data[:, :2], axis=0)               # Várható érték
+sval = np.std(data[:, :2], axis=0)                # Szórás
 
 data[:, 0] = (data[:, 0] - mval[0]) / sval[0]     # Standardizálás az első jellemzőre
 data[:, 1] = (data[:, 1] - mval[1]) / sval[1]     # Standardizálás a második jellemzőre
@@ -4250,6 +4252,1155 @@ plt.tight_layout()
 plt.show()
 ```
 :::
+
+# Sztochasztikus optimalizálás
+
+## Mi ez az egész, és miért van rá szükség?
+
+::: {.callout-note}
+### Determinisztikus vs. Sztochasztikus optimalizálás
+
+Eddig **determinisztikus** módszereket néztünk: pontosan ismertük a függvény képletét, a deriváltját (gradienst), és minden lépésben egyértelműen kiszámoltuk, merre kell menni.
+
+**Sztochasztikus optimalizálásról** akkor beszélünk, ha:
+
+1. a függvény értékeit csak **zajjal együtt** tudjuk megmérni: $y(x) = f(x) + \varepsilon(x)$, vagy
+2. a keresési irányokat **véletlenszerűen** választjuk ki.
+
+**Miért jó ez a gyakorlatban?**
+
+- **Nem kell derivált:** akkor is működik, ha a függvény nem differenciálható, nincs képlete, vagy csak egy „fekete doboz” szimuláció eredményét látjuk.
+- **Nem ragadunk be a lokális gödrökbe:** egy sima gradiens módszer megáll az első kis völgy alján. A véletlen próbálkozásokkal viszont ki tudunk ugrani a rosszabb völgyekből és megtalálhatjuk a valódi (globális) minimumot.
+- **Kombinatorikus feladatokra is jó:** például útvonaltervezésnél (Utazó ügynök probléma) nincs értelme deriváltat számolni, viszont véletlen cserékkel remekül optimalizálható.
+:::
+
+::: {.callout-note}
+### A legegyszerűbb ötlet: Sztochasztikus felfedezés
+
+Ha a keresési tartomány ($\Omega$) korlátos, egyszerűen dobjunk bele $m$ darab egyenletes eloszlású véletlen pontot ($u_1, \dots, u_m \sim U(\Omega)$), és nézzük meg, melyik adja a legkisebb értéket:
+$$f_m^* = \min \{f(u_1), \dots, f(u_m)\}.$$
+
+Ez előbb-utóbb eltalálja a valódi $f^*$ minimumot, **de nagyon lassan** (ha sok dimenzió van, szinte reménytelenül sok pont kellene).
+:::
+
+::: {.callout-caution title="Magyarázat és számpélda (dia alapján)" collapse="true"}
+Vegyük a $f(x) = -(\cos(10x) - \sin(60x))^2$ függvényt a $[0, 1]$ intervallumon. Ennek rengeteg apró lokális völgye van, a valódi minimuma $f^* = -3.868428$ (a $0.3396$ és $0.6028$ helyeken).
+
+Ha csak véletlen pontokat dobálunk bele, a próbaszám ($m$) növelésével így javul a legjobb talált érték:
+
+| Próbaszám ($m$) | Legjobb talált érték ($f_m^*$) |
+|---|---|
+| $100$ | $-3.8303$ |
+| $500$ | $-3.8667$ |
+| $1000$ | $-3.8680$ |
+| $5000$ | $-3.8684$ |
+
+1 dimenzióban még pár ezer pont elég, de 10 dimenzióban már csillagászati mennyiségű pont kellene ugyanennyi sűrűséghez.
+:::
+
+::: {.callout-tip collapse="true"}
+### Kód: Sztochasztikus felfedezés sok lokális minimumon
+
+```{python}
+#| eval: true
+#| echo: false
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+
+# Órai tesztfüggvény: f(x) = -(cos(10x) - sin(60x))^2 a [0, 1] intervallumon
+def f_sok_godor(x):
+    return -(np.cos(10 * x) - np.sin(60 * x)) ** 2
+
+x_grid = np.linspace(0, 1, 2000)
+m = 1000
+u = np.random.uniform(0, 1, m)
+best_idx = np.argmin(f_sok_godor(u))
+
+plt.figure(figsize=(10, 3.6))
+plt.plot(x_grid, f_sok_godor(x_grid), color="lightgray", lw=1.2, label="Valódi függvény (rengeteg lokális minimum)")
+plt.scatter(u, f_sok_godor(u), s=10, color="tab:blue", alpha=0.5, label=f"{m} véletlen próba")
+plt.scatter(u[best_idx], f_sok_godor(u[best_idx]), s=90, color="tab:red", zorder=5,
+            label=f"Legjobb talált: x={u[best_idx]:.4f}, f={f_sok_godor(u[best_idx]):.4f}")
+plt.title("Sztochasztikus felfedezés sok lokális minimumú függvényen")
+plt.legend(loc="lower right")
+plt.grid(True, alpha=0.25)
+plt.tight_layout()
+plt.show()
+```
+:::
+
+---
+
+## Vakkeresés és Lokalizált véletlen keresés
+
+::: {.callout-note}
+### Vakkeresés (Blind Search)
+
+A **vakkeresés** a legfapadosabb iteratív véletlen keresés. Lépései:
+
+1. Válasszunk egy $x_0 \in \Omega$ kezdőpontot.
+2. Minden lépésben ($x_k \to x_{k+1}$) generáljunk egy **teljesen új, véletlen** $x_n \in \Omega$ pontot.
+3. Ha az új pont jobb ($f(x_n) < f(x_k)$), akkor átlépünk oda ($x_{k+1} = x_n$), különben maradunk a régiben ($x_{k+1} = x_k$).
+4. Addig ismételjük, amíg el nem érjük a maximális lépésszámot.
+
+**Miért hívjuk „vaknak”?**  
+Mert az új pont dobásánál **teljesen figyelmen kívül hagyja**, hol tartunk éppen — nem használja fel az eddigi legjobb pont környékét. Mintha bekötött szemmel dobálnánk a térképre: ha véletlenül jobb helyre esik, odalépünk, ha nem, eldobjuk. Kis dimenzióban biztosan megtalálja a minimumot, de magasabb dimenziókban nagyon lassú.
+:::
+
+::: {.callout-note}
+### Lokalizált véletlen keresés (Localized Random Search)
+
+Itt már okosabbak vagyunk: az új pontot **nem bárhonnan** a térképről dobjuk, hanem az eddigi legjobb $x_k$ pont **közvetlen környezetéből**:
+
+1. Induljunk egy $x_0 \in \Omega$ pontból.
+2. Generáljunk egy kis véletlen elmozdulást $d_k \in \mathbb{R}^n$ (tipikusan $0$ várható értékű normális eloszlásból, az $x_k$ méretéhez igazított szórással).
+3. Ha $x_n = x_k + d_k$ még belül van a megengedett $\Omega$ tartományon, és $f(x_n) < f(x_k)$, akkor átlépünk ($x_{k+1} = x_n$), különben maradunk ($x_{k+1} = x_k$).
+
+**Előnye a vakkereséssel szemben:** Ha már egy jó völgy közelében vagyunk, nem ugrálunk el a világ másik végére, hanem helyben finomítgatjuk a megoldást.
+
+**Hátránya:** Mivel csak a *szigorúan jobb* pontokat fogadja el, ha egy rosszabb lokális völgyből indulunk és kicsi a lépésszórás, könnyen beleragadhat abba a völgybe.
+:::
+
+::: {.callout-caution title="Magyarázat — Példa a lépésszórás és a kezdőpont szerepére" collapse="true"}
+Képzeljük el a lenti 2D függvényt (Styblinski–Tang), aminek mind a négy negyedben van egy-egy völgye, de a **legmélyebb** (globális) minimum a $[-2.90, -2.90]$ pontban van.
+
+- A **vakkeresés** a teljes $[-4, 4]^2$ négyzetre dobál, így előbb-utóbb véletlenül betalál a bal alsó negyedbe is, de nem tud gyorsan lecsúszni a gödör legmélyére.
+- A **lokalizált keresés** sokkal gyorsabban lesétál a gödör aljára, **de** ha a jobb felső negyedből indulna kis lépésekkel, ott maradna a helyi gödörben. Ha viszont jó környékről (pl. $(-0.8, -0.8)$-ból) indul, pillanatok alatt megtalálja a valódi globális minimumot!
+- A $d_k$ lépés szórása is fontos: ha túl kicsi, lassan vánszorog; ha túl nagy, úgy viselkedik, mint a vakkeresés.
+:::
+
+A következő 3D-s ábra a **Styblinski–Tang függvényt** mutatja, amelynek a képlete:
+$$f(x_1, x_2) = \frac{x_1^4 - 16x_1^2 + 5x_1}{2} + \frac{x_2^4 - 16x_2^2 + 5x_2}{2}$$
+
+```{python}
+#| eval: true
+#| echo: false
+import numpy as np
+import matplotlib.pyplot as plt
+
+g3 = np.linspace(-4, 4, 80)
+X1_3d, X2_3d = np.meshgrid(g3, g3)
+Z_3d = (X1_3d**4 - 16*X1_3d**2 + 5*X1_3d)/2 + (X2_3d**4 - 16*X2_3d**2 + 5*X2_3d)/2
+
+fig = plt.figure(figsize=(8.5, 5.2))
+ax = fig.add_subplot(111, projection="3d")
+surf = ax.plot_surface(X1_3d, X2_3d, Z_3d, cmap="viridis", alpha=0.88, edgecolor="none")
+ax.scatter([-2.9035], [-2.9035], [-78.3323], color="red", s=70, zorder=10, label="Globális minimum (-2.90, -2.90)")
+ax.set_title("Styblinski–Tang függvény 3D-ben (4 völgy, 1 legmélyebb)")
+ax.set_xlabel("x1")
+ax.set_ylabel("x2")
+ax.set_zlabel("f(x1, x2)")
+ax.view_init(elev=32, azim=-55)
+fig.colorbar(surf, shrink=0.55, aspect=12)
+ax.legend(loc="upper left")
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-tip collapse="true"}
+### Kód: Vakkeresés és Lokalizált véletlen keresés (lépésről lépésre)
+
+#### 1. Tesztfüggvény és beállítások
+Definiáljuk a 2D Styblinski–Tang függvényt, amelynek a $[-4, 4]^2$ tartományon 4 völgye van, és a globális minimuma a $(-2.9035, -2.9035)$ pontban található.
+
+```{python}
+#| eval: true
+#| echo: false
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(7)
+
+# Tesztfüggvény (Styblinski–Tang): globális minimum [-2.9035, -2.9035]
+def f_2d(x1, x2):
+    return (x1**4 - 16*x1**2 + 5*x1)/2 + (x2**4 - 16*x2**2 + 5*x2)/2
+
+# Maximális próbálkozások száma
+n_iter = 250
+```
+
+#### 2. Vakkeresés (Blind Search)
+Minden iterációban dobunk egy teljesen új, független pontot a teljes $[-4, 4]^2$ tartományból. Nem nézzük, merre jártunk eddig — csak akkor lépünk át az új pontba, ha kisebb függvényértéket ad.
+
+```{python}
+#| eval: true
+# Kezdőpont és az elfogadott lépések naplózása
+x_blind = np.array([3.5, 3.5])
+hist_blind = [x_blind.copy()]
+
+for _ in range(n_iter):
+    # Teljesen új véletlen pont a teljes [-4, 4]^2 tartományból
+    xn_b = np.random.uniform(-4, 4, 2)
+
+    # Csak akkor fogadjuk el, ha szigorúan jobb az eddigi legjobbnál
+    if f_2d(xn_b[0], xn_b[1]) < f_2d(x_blind[0], x_blind[1]):
+        x_blind = xn_b
+        hist_blind.append(x_blind.copy())
+
+hist_blind = np.array(hist_blind)
+print(f"Vakkeresés: {len(hist_blind)-1} elfogadott lépés -> végső pont: {np.round(x_blind, 4)}")
+```
+
+#### 3. Lokalizált véletlen keresés (Localized Random Search)
+Itt az új jelöltet mindig az **aktuális legjobb pont környezetéből** választjuk: hozzáadunk egy $0$ várható értékű, $\sigma = 0.45$ szórású normális eloszlású véletlen elmozdulást ($d_k$). Ha kilépne a $[-4, 4]^2$ tartományból, visszavágjuk a határra (`np.clip`).
+
+```{python}
+#| eval: true
+# Jó völgy pereméről indulunk, hogy ne ragadjon be egy rosszabb negyedbe
+x_local = np.array([-1.5, -1.5])
+hist_local = [x_local.copy()]
+
+for _ in range(n_iter):
+    # Kis véletlen lépés az aktuális x_local pont körül: N(0, 0.45^2)
+    d_k = np.random.normal(0, 0.45, 2)
+    xn_l = np.clip(x_local + d_k, -4, 4)
+
+    # Ha az új pont jobb, átlépünk oda; különben maradunk helyben
+    if f_2d(xn_l[0], xn_l[1]) < f_2d(x_local[0], x_local[1]):
+        x_local = xn_l
+        hist_local.append(x_local.copy())
+
+hist_local = np.array(hist_local)
+print(f"Lokalizált keresés: {len(hist_local)-1} elfogadott lépés -> végső pont: {np.round(x_local, 4)}")
+```
+
+#### 4. Útvonalak összehasonlító ábrázolása
+Kirajzoljuk a szintvonalakat és mindkét módszer elfogadott lépéseit.
+
+```{python}
+#| eval: true
+g = np.linspace(-4, 4, 150)
+X1, X2 = np.meshgrid(g, g)
+Z = f_2d(X1, X2)
+
+fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.3))
+for ax, hist, title in zip(axes, [hist_blind, hist_local], ["Vakkeresés", "Lokalizált véletlen keresés"]):
+    ax.contour(X1, X2, Z, levels=25, cmap="viridis")
+    ax.plot(hist[:, 0], hist[:, 1], "r*-", lw=1.3, markersize=6, label="Elfogadott lépések")
+    ax.scatter([-2.9035], [-2.9035], color="red", marker="X", s=90, zorder=6, label="Globális min.")
+    ax.set_title(f"{title}\nVégső: ({hist[-1,0]:.2f}, {hist[-1,1]:.2f})")
+    ax.legend(loc="upper left", fontsize=8)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+---
+
+## Sztochasztikus gradiens (ha nincs derivált vagy zajos az adat)
+
+::: {.callout-note}
+### Gradiens közelítése véletlen iránnyal és SGD
+
+Ha nem tudjuk (vagy nem lehet) kiszámolni a pontos $\nabla f(x_k)$ gradienst, két dolgot tehetünk:
+
+1. **Véges differencia véletlen irányban:** egy $\zeta_k$ véletlen egységvektor mentén két közeli pontban mérjük meg $f$-et:
+   $$x_{k+1} = x_k - \alpha_k \frac{f(x_k + \beta_k \zeta_k) - f(x_k - \beta_k \zeta_k)}{2\beta_k} \zeta_k.$$
+   Így elég mindössze 2 függvénykiértékelés lépésenként, akkor is, ha $x$ nagyon sokdimenziós!
+2. **Sztochasztikus gradiens módszer (SGD):** a pontos $\nabla f(x_k)$ helyett egy gyors, zajos $g(x_k, \xi_k)$ becslést használunk (amelynek a várható értéke megegyezik a valódi gradienssel: $\mathbb{E}[g(x_k, \xi_k)] = \nabla f(x_k)$):
+   $$x_{k+1} = x_k - \alpha_k g(x_k, \xi_k).$$
+   (Pontosan így tanulnak a neurális hálók is mini-batchekkel!)
+:::
+
+::: {.callout-caution title="Magyarázat — Miért spórol rengeteget a véletlen irányú becslés?" collapse="true"}
+Ha egy függvénynek $n = 1000$ változója van, a hagyományos véges differenciához **minden tengely mentén** külön mérni kellene ($2 \times 1000 = 2000$ függvénykiértékelés egyetlen lépéshez!).
+
+Ezzel szemben a véletlen $\zeta_k$ irányú módszer csak **egyetlen véletlen irányt** húz, és csak abban a két végpontban ($x_k + \beta_k \zeta_k$ és $x_k - \beta_k \zeta_k$) méri meg a függvényt — tehát **mindössze 2 kiértékelés** elég, mégis átlagosan a jó irányba visz! (Ha $\|g\| > 1$, azaz túl nagyot ugrana, a gyakorlatban új $\zeta_k$ irányt húzunk.)
+:::
+
+---
+
+## Szimulált hűtés (Simulated Annealing) és az Utazó ügynök
+
+::: {.callout-note}
+### 1. Fizikai háttér, Metropolis-kritérium és Boltzmann-eloszlás
+
+A módszer a fémek lassú lehűtéséről (**annealing**) kapta a nevét:  
+
+1. A fémet felmelegítjük (megolvad, az atomok szabadon mozognak).
+2. Nagyon lassan hűtjük le, így az atomok minden $T$ hőmérsékleten egyensúlyba kerülnek, és végül elérik a minimális energiájú kristályrácsot.
+
+Optimalizálásban az $X$ a lehetséges állapotok halmaza, $h : X \to \mathbb{R}$ az energia- (költség-) függvény, $T$ pedig a hőmérséklet.
+
+**Metropolis-kritérium:**  
+Ha az aktuális $x$ állapotból generálunk egy új $y$ állapotot:  
+
+- Ha $h(y) - h(x) \le 0$ (jobb vagy ugyanolyan), akkor $y$-t **biztosan elfogadjuk**.
+- Ha $h(y) - h(x) > 0$ (rosszabb), akkor $y$-t
+  $$p = \exp\!\left(\frac{h(x) - h(y)}{k_B T}\right) \quad \text{(optimalizálásnál } k_B = 1 \text{, azaz } p = e^{-\frac{\Delta h}{T}}\text{)}$$
+  valószínűséggel **mégis elfogadjuk**.
+
+**Boltzmann-eloszlás:**  
+Ha elég lassan hűtünk, akkor minden $T$ hőmérsékleten beáll a termodinamikai egyensúly, ahol az $x$ állapot előfordulási valószínűsége:
+$$P(X = x) = \frac{1}{Z(T)} \exp\!\left(-\frac{h(x)}{T}\right), \qquad \text{ahol } Z(T) = \sum_{x \in X} \exp\!\left(-\frac{h(x)}{T}\right).$$
+:::
+
+::: {.callout-caution title="Magyarázat — Mit jelent a két képlet lépésről lépésre?" collapse="true"}
+**1. A Metropolis-képlet:** $p = \exp\!\left(\frac{h(x) - h(y)}{k_B T}\right)$
+
+- **Mi van a számlálóban?** $h(x) - h(y)$ a két állapot energiájának (költségének) különbsége. Ha az új $y$ **rosszabb**, akkor $h(y) > h(x)$, tehát a számláló **negatív** ($-\Delta h < 0$). Mivel $e^{\text{negatív}} < 1$, egy 0 és 1 közötti valószínűséget kapunk!
+- **Miért van $T$ a nevezőben?** Ha $T$ nagy, a tört értéke közel lesz $0$-hoz $\implies e^0 = 1$ (szinte mindent elfogadunk). Ha $T$ kicsi, a tört nagy negatív szám lesz $\implies e^{-\text{nagy}} \approx 0$ (szinte semmilyen romlást nem fogadunk el).
+- **Mi az a $k_B$?** A fizikából jövő Boltzmann-állandó, ami a hőmérsékletet energiává váltja át. Optimalizálásnál nincs fizikai mértékegység, ezért simán $k_B = 1$-nek vesszük.
+
+**2. A Boltzmann-eloszlás:** $P(X = x) = \frac{1}{Z(T)} e^{-h(x)/T}$, ahol $Z(T) = \sum_{x \in X} e^{-h(x)/T}$
+
+- **Hogyan működik egy 2 állapotú példán?** Tegyük fel, hogy csak két állapot van: $A$ ($h(A) = 1$) és $B$ ($h(B) = 3$).
+  - Ha **$T = 10$ (meleg):** $e^{-1/10} \approx 0.905$ és $e^{-3/10} \approx 0.741$. A nevező $Z(10) = 0.905 + 0.741 = 1.646$. Így $P(A) \approx 55\%$, $P(B) \approx 45\%$ — majdnem egyformán járkál a két állapot között.
+  - Ha **$T = 0.5$ (hideg):** $e^{-1/0.5} \approx 0.135$ és $e^{-3/0.5} \approx 0.0025$. Így $P(A) \approx \mathbf{98.2\%}$, $P(B) \approx \mathbf{1.8\%}$ — szinte biztosan a jobb ($A$) állapotban köt ki!
+- **A $Z(T)$ szerepe:** Csak összeadja az összes állapot súlyát, hogy a valószínűségek összege pontosan $100\%$ legyen.
+:::
+
+::: {.callout-note}
+### 2. A folytonos szimulált hűtés algoritmusa és a hűtési ütemterv
+
+Adott kezdőállapot $x_0$, kezdeti hőmérséklet $T$, megállási küszöb $T_{\min}$, belső lépésszám $N$ és hűtési lépésköz.
+
+1. **Külső ciklus:** amíg $T > T_{\min}$:
+   - **Belső ciklus ($n = 1 \dots N$):**
+     - Generáljunk véletlenszerűen egy új $x_{\text{new}}$ állapotot.
+     - Számoljuk ki a változást: $\Delta h = h(x_{\text{new}}) - h(x_k)$.
+     - Ha $\Delta h < 0$: elfogadjuk ($x_{k+1} = x_{\text{new}}$).
+     - Különben: $p = e^{-\Delta h / T}$ valószínűséggel elfogadjuk, egyébként marad $x_k$.
+   - **Lehűtés:** csökkentsük $T$-t (pl. $T \leftarrow T - \Delta T$ vagy $T \leftarrow c \cdot T$).
+
+**Hűtési stratégiák (hogyan csökkentsük $T$-t?):**  
+
+- **Elméleti feltétel:** a globális optimumhoz való biztos konvergenciához
+  $$T(t) \ge \frac{T_0}{\ln(1 + t)}, \qquad t = 1, 2, \dots$$
+  szükséges, viszont ez a logaritmikus hűtés a gyakorlatban túl lassú.  
+
+- **Gyakorlati hűtés:** $T(t) = c \cdot T(t-1)$, ahol $0.85 \le c \le 0.99$ (vagy pl. $T_k = (0.95)^k$, $T_k = \frac{1}{10(k+1)}$, $T_k = \frac{1}{\log(k+1)}$).
+:::
+
+```{python}
+#| eval: true
+#| echo: false
+import numpy as np
+import matplotlib.pyplot as plt
+
+dh = np.linspace(0, 50, 300)
+plt.figure(figsize=(8.5, 3.3))
+for T_val, col in [(10, "tab:red"), (5, "tab:orange"), (1, "tab:blue")]:
+    plt.plot(dh, np.exp(-dh / T_val), color=col, lw=2, label=f"T = {T_val}")
+plt.title("Rosszabb állapot elfogadási valószínűsége: p(Δh) = exp(-Δh / T)")
+plt.xlabel("Romlás mértéke (Δh)")
+plt.ylabel("Elfogadási valószínűség (p)")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-caution title="Magyarázat — Konkrét számpélda a $p = e^{-\Delta h / T}$ képletre" collapse="true"}
+Tegyük fel, hogy az új lépés **rosszabb** $\Delta h = 1$-gyel:
+
+- **Elején ($T = 10$, meleg):** $p = e^{-1/10} = e^{-0.1} \approx \mathbf{90.5\%}$ — bátran elfogadja a rosszabb lépést is, így kimászik a lokális gödrökből.
+- **Közben ($T = 1$, langyos):** $p = e^{-1/1} = e^{-1} \approx \mathbf{36.8\%}$ — már óvatosabb.
+- **Végén ($T = 0.1$, hideg):** $p = e^{-1/0.1} = e^{-10} \approx \mathbf{0.0045\%}$ — gyakorlatilag már csak a javuló lépéseket fogadja el.
+
+A fenti ábrán is jól látszik: **nagyobb $T$** $\to$ nagyobb elfogadási valószínűség, **nagyobb $\Delta h$** $\to$ kisebb elfogadási valószínűség.
+:::
+
+::: {.callout-note}
+### 3. Hogyan generálunk új állapotot folytonos esetben?
+
+Az új $x_{\text{new}}$ pontot valamilyen $x_k$ középpontú (0 várható értékű eltolással kapott) eloszlásból húzzuk:
+
+1. **1D intervallumon** (pl. $[0, 1]$):
+   - Az aktuális $x_k$ pontunk köré rakunk egy $\rho_k = \sqrt{T_k}$ sugarú „keresési ablakot”, és ebből húzunk egyenletesen új pontot: $U(a_k, b_k)$.
+   - A logikája: amíg magas a $T_k$ hőmérséklet, az ablak széles, így bárhova el tudunk ugrani; ahogy hűl a rendszer, $\sqrt{T_k}$ zsugorodik, és egyre szűkebb körben keresgélünk.
+   - Hogy ne lógjunk ki a $[0, 1]$ intervallumból, az ablak két szélét egyszerűen levágjuk a határoknál: $a_k = \max\{0, x_k - \rho_k\}$ és $b_k = \min\{1, x_k + \rho_k\}$.
+2. **Több dimenzióban (normális perturbáció):**
+   - $0$ várható értékű normális eloszlásból húzunk véletlen lépést (így legtöbbször $x_k$ közelébe lépünk, de néha belefér egy nagyobb ugrás is), $\sigma_k = \varrho_k \sqrt{T_k}$ szórással.
+   - Itt a $\sqrt{T_k}$ a hűléssel automatikusan csökkenti a lépésnagyságot, a $\varrho_k$ pedig egy **önbeálló fék/gázpedál** az elfogadási arány alapján: ha túl sok lépést fogadunk el, túl aprókat lépegetünk $\to$ növeljük $\varrho_k$-t, hogy gyorsabban haladjunk; ha szinte mindent elutasítunk, túl nagyokat ugrunk $\to$ csökkentjük $\varrho_k$-t.
+3. **Koordinátánkénti perturbáció:**
+   - Adott egy $v_k = (v_{k,1}, \dots, v_{k,n})$ lépéshossz vektor.
+   - Véletlenszerűen kiválasztunk egy $\kappa \in \{1, \dots, n\}$ koordinátát, és generálunk egy $u \sim U(-1, 1)$ számot.
+   - Csak a $\kappa$-adik koordinátát mozdítjuk el: $z_\kappa = x_{k,\kappa} + v_{k,\kappa} u$ (a többi marad változatlan).
+   - A $v_k$ lépéshosszokat folyamatosan úgy állítjuk, hogy az elfogadási arány **50% körül** maradjon.
+:::
+
+::: {.callout-caution title="Magyarázat — Miért így választjuk az új pontokat?" collapse="true"}
+- **Miért szűkül a keresési ablak ($\sqrt{T_k}$)?** Az elején, amikor még meleg van, nagyokat akarunk ugrálni, hogy bejárjuk a teljes tartományt. A végén, amikor már hideg van és valószínűleg a jó völgyben vagyunk, felesleges messzire ugrani — kis lépésekkel finomítjuk a pontot.
+- **Miért pont 50% körüli elfogadási arányt célzunk?** Ha a lépések túl kicsik, majdnem mindent elfogadunk (90%+), de alig haladunk. Ha túl nagyok, majdnem mindent elutasítunk (5%), és egy helyben toporgunk. Az ~50%-os elfogadás az arany középút.
+- **Miért jó a koordinátánkénti mozgatás?** Sok dimenzióban ha egyszerre minden koordinátát eltolunk véletlenszerűen, nagy eséllyel elrontjuk az összértéket. Ha egyszerre csak *egy* koordinátán állítunk, sokkal könnyebb jó irányba lépni.
+:::
+
+```{python}
+#| eval: true
+#| echo: false
+#| warning: false
+#| message: false
+import json
+import math
+import numpy as np
+from IPython.display import HTML
+
+rng = np.random.default_rng(2)
+
+def f1d(x):
+    return (x**4 - 16 * x**2 + 5 * x) / 2.0
+
+def f2d(x, y):
+    return (x**4 - 16 * x**2 + 5 * x) / 2.0 + (y**4 - 16 * y**2 + 5 * y) / 2.0
+
+N_STEPS = 38
+Ts = [4.0 * (0.89**i) for i in range(N_STEPS)]
+
+cur1d = 2.75
+cur2dN = [0.0, 0.0]
+cur2dC = [0.0, 0.0]
+trail1d = [cur1d]
+trail2dN = [list(cur2dN)]
+trail2dC = [list(cur2dC)]
+
+raw_frames = []
+for _ in range(3):
+    raw_frames.append({
+        "T": 4.0, "rho": 4.5, "xk1d": cur1d, "a": -1.75, "b": 4.0,
+        "pts1d": [], "t1d": list(trail1d),
+        "sigma": 2.4, "pts2d": [], "xk2N": list(cur2dN), "t2dN": [list(p) for p in trail2dN],
+        "kappa": 0, "v": [3.5, 3.5], "xk2C": list(cur2dC), "coordPt": list(cur2dC),
+        "t2dC": [list(p) for p in trail2dC], "zoomHalf": 4.0, "isPause": True
+    })
+
+for idx, T in enumerate(Ts):
+    # 1D: nagy kezdő ablakkal átugrik a globális völgybe, majd beszűkül
+    rho = min(5.5, math.sqrt(T) * 2.6)
+    a = max(-4.0, cur1d - rho)
+    b = min(4.0, cur1d + rho)
+    pts1d = rng.uniform(a, b, 10).tolist()
+    best1 = min(pts1d, key=f1d)
+    if f1d(best1) < f1d(cur1d) or rng.random() < math.exp((f1d(cur1d) - f1d(best1)) / (T * 4.0)):
+        cur1d = best1
+    trail1d.append(cur1d)
+
+    # 2D normális: magas T-n át tud ugrani a legjobb völgybe (-2.90, -2.90)
+    sigma = min(2.6, 1.15 * math.sqrt(T))
+    pts2d = np.clip(np.array(cur2dN) + rng.normal(0.0, sigma, (28, 2)), -3.95, 3.95).tolist()
+    best2N = min(pts2d, key=lambda p: f2d(p[0], p[1]))
+    if f2d(best2N[0], best2N[1]) < f2d(cur2dN[0], cur2dN[1]) or rng.random() < math.exp((f2d(cur2dN[0], cur2dN[1]) - f2d(best2N[0], best2N[1])) / (T * 6.0)):
+        cur2dN = list(best2N)
+    trail2dN.append(list(cur2dN))
+
+    # 2D koordinátánkénti: felváltva x1 és x2 mentén lépked
+    kappa = idx % 2
+    v = [min(3.8, 1.8 * math.sqrt(T) + 0.15), min(3.8, 1.8 * math.sqrt(T) + 0.15)]
+    candC = list(cur2dC)
+    for _ in range(8):
+        u = rng.uniform(-1.0, 1.0) * v[kappa]
+        testC = list(cur2dC)
+        testC[kappa] = max(-3.95, min(3.95, cur2dC[kappa] + u))
+        candC = testC
+        if f2d(testC[0], testC[1]) < f2d(cur2dC[0], cur2dC[1]):
+            break
+    xk2C_before = list(cur2dC)
+    if f2d(candC[0], candC[1]) < f2d(cur2dC[0], cur2dC[1]) or rng.random() < math.exp((f2d(cur2dC[0], cur2dC[1]) - f2d(candC[0], candC[1])) / (T * 6.0)):
+        cur2dC = list(candC)
+    trail2dC.append(list(cur2dC))
+
+    progress = idx / (N_STEPS - 1)
+    zoomHalf = 4.0 - 2.9 * (progress ** 1.25)
+
+    raw_frames.append({
+        "T": round(T, 4), "rho": round(rho, 4), "xk1d": round(cur1d, 4),
+        "a": round(a, 4), "b": round(b, 4),
+        "pts1d": [round(p, 4) for p in pts1d], "t1d": [round(p, 4) for p in trail1d],
+        "sigma": round(sigma, 4),
+        "pts2d": [[round(p[0], 4), round(p[1], 4)] for p in pts2d],
+        "xk2N": [round(cur2dN[0], 4), round(cur2dN[1], 4)],
+        "t2dN": [[round(p[0], 4), round(p[1], 4)] for p in trail2dN],
+        "kappa": kappa, "v": [round(v[0], 4), round(v[1], 4)],
+        "xk2C": [round(xk2C_before[0], 4), round(xk2C_before[1], 4)],
+        "coordPt": [round(candC[0], 4), round(candC[1], 4)],
+        "t2dC": [[round(p[0], 4), round(p[1], 4)] for p in trail2dC],
+        "zoomHalf": round(zoomHalf, 4), "isPause": False
+    })
+
+frames_json = json.dumps(raw_frames)
+
+html_state_anim = f"""<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<style>
+  body {{ font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 10px; background: #fff; color: #1e293b; }}
+  .wrap {{ max-width: 880px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; background: #f8fafc; }}
+  .ctrl {{ display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }}
+  button {{ background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 6px 13px; cursor: pointer; font-weight: 600; font-size: 13px; }}
+  button:hover {{ background: #1d4ed8; }}
+  input[type=range] {{ flex: 1; min-width: 160px; accent-color: #2563eb; }}
+  .badge {{ font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 3px 10px; border-radius: 6px; font-size: 13px; }}
+  canvas {{ width: 100%; height: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; display: block; }}
+  .hint {{ font-size: 12.5px; color: #475569; margin-top: 7px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl">
+    <button id="playBtn">Szünet</button>
+    <label for="stepSlider"><b>Hűtés (T):</b></label>
+    <input id="stepSlider" type="range" min="0" max="{len(raw_frames)-1}" step="1" value="0">
+    <span class="badge" id="tBadge">T = 4.00</span>
+  </div>
+  <canvas id="cv" width="860" height="310"></canvas>
+  <div class="hint">Nagyobb kezdő hőmérsékletről (T = 4.00) indulva átugrik a globális völgybe (-2.90, -2.90), és a kamera mindig az aktuális x_k pontra zoomol rá.</div>
+</div>
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const slider = document.getElementById('stepSlider');
+const tBadge = document.getElementById('tBadge');
+const playBtn = document.getElementById('playBtn');
+const frames = {frames_json};
+
+function f1d(x) {{
+  return (Math.pow(x, 4) - 16 * x * x + 5 * x) / 2;
+}}
+function f2d(x, y) {{
+  return (Math.pow(x, 4) - 16 * x * x + 5 * x) / 2 + (Math.pow(y, 4) - 16 * y * y + 5 * y) / 2;
+}}
+
+const bgSize = 180;
+const offCanvas = document.createElement('canvas');
+offCanvas.width = bgSize; offCanvas.height = bgSize;
+const offCtx = offCanvas.getContext('2d');
+const levels = [-77, -75, -72, -68, -62, -55, -45, -35, -20, -5, 15, 45];
+
+function renderContours(cx, cy, halfW) {{
+  const img = offCtx.createImageData(bgSize, bgSize);
+  const grid = [];
+  for (let py = 0; py < bgSize; py++) {{
+    const y = (cy + halfW) - (py / (bgSize - 1)) * (2 * halfW);
+    const row = [];
+    for (let px = 0; px < bgSize; px++) {{
+      const x = (cx - halfW) + (px / (bgSize - 1)) * (2 * halfW);
+      row.push(f2d(x, y));
+    }}
+    grid.push(row);
+  }}
+  for (let py = 0; py < bgSize; py++) {{
+    for (let px = 0; px < bgSize; px++) {{
+      const val = grid[py][px];
+      let isLine = false;
+      if (px < bgSize - 1 && py < bgSize - 1) {{
+        const vr = grid[py][px + 1], vb = grid[py + 1][px];
+        for (const lv of levels) {{
+          if ((val - lv) * (vr - lv) <= 0 || (val - lv) * (vb - lv) <= 0) {{
+            isLine = true; break;
+          }}
+        }}
+      }}
+      const idx = (py * bgSize + px) * 4;
+      img.data[idx] = isLine ? 148 : 255;
+      img.data[idx + 1] = isLine ? 163 : 255;
+      img.data[idx + 2] = isLine ? 184 : 255;
+      img.data[idx + 3] = 255;
+    }}
+  }}
+  offCtx.putImageData(img, 0, 0);
+}}
+
+let playing = true;
+let timer = null;
+
+function drawPanelBox(x, y, w, h, title) {{
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 12.5px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title, x + w / 2, y + 19);
+}}
+
+function drawFrame(idx) {{
+  const f = frames[idx];
+  tBadge.textContent = (f.isPause ? 'Kezdőállapot | ' : '') + 'T = ' + f.T.toFixed(2) + ' (√T = ' + Math.sqrt(f.T).toFixed(2) + ')';
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  const pw = 272, ph = 286, py = 12;
+  const xs = [12, 294, 576];
+
+  // --- 1. PANEL: 1D Styblinski-Tang (x_k-ra zoomolva!) ---
+  drawPanelBox(xs[0], py, pw, ph, '1. 1D ablak Styblinski-Tangon');
+  const gx0 = xs[0] + 20, gx1 = xs[0] + pw - 20;
+  const gyTop = py + 36, gyBot = py + ph - 46;
+  const zt = (4.0 - f.zoomHalf) / 2.9;
+  const cx1 = f.xk1d * zt;
+  const xMin1 = Math.max(-4.2, cx1 - f.zoomHalf * (1.0 + (1.0 - zt) * 0.1));
+  const xMax1 = Math.min(4.2, cx1 + f.zoomHalf * (1.0 + (1.0 - zt) * 0.1));
+  const mx1 = v => gx0 + ((v - xMin1) / (xMax1 - xMin1)) * (gx1 - gx0);
+  const my1 = fv => gyBot - ((fv + 42) / 62) * (gyBot - gyTop);
+
+  const aVis = Math.max(xMin1, f.a), bVis = Math.min(xMax1, f.b);
+  ctx.fillStyle = 'rgba(37, 99, 235, 0.10)';
+  ctx.fillRect(mx1(aVis), gyTop, mx1(bVis) - mx1(aVis), gyBot - gyTop);
+
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  for (let i = 0; i <= 140; i++) {{
+    const xv = xMin1 + (i / 140) * (xMax1 - xMin1);
+    const sx = mx1(xv), sy = my1(f1d(xv));
+    if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }}
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)'; ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  f.t1d.forEach((p, i) => {{
+    const sx = mx1(p), sy = my1(f1d(p));
+    if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }});
+  ctx.stroke();
+
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(mx1(aVis), gyBot + 6); ctx.lineTo(mx1(bVis), gyBot + 6); ctx.stroke();
+
+  ctx.fillStyle = '#ef4444';
+  for (const p of f.pts1d) {{
+    if (p >= xMin1 && p <= xMax1) {{
+      ctx.beginPath(); ctx.arc(mx1(p), my1(f1d(p)), 3.3, 0, Math.PI * 2); ctx.fill();
+    }}
+  }}
+
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(mx1(f.xk1d), my1(f1d(f.xk1d)), 5.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#1d4ed8'; ctx.font = '11.5px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('x_k = ' + f.xk1d.toFixed(2) + ' | ablak: [' + f.a.toFixed(1) + ', ' + f.b.toFixed(1) + ']', xs[0] + pw / 2, py + ph - 12);
+
+  // --- 2. PANEL: 2D normális (saját x_k-ra zoomolva!) ---
+  const cx2 = f.xk2N[0] * zt, cy2 = f.xk2N[1] * zt;
+  renderContours(cx2, cy2, f.zoomHalf);
+  drawPanelBox(xs[1], py, pw, ph, '2. 2D normális: σ_k=ϱ√T');
+  const boxX2 = xs[1] + 26, boxY2 = py + 34, boxS = 220;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(boxX2, boxY2, boxS, boxS); ctx.clip();
+  ctx.drawImage(offCanvas, boxX2, boxY2, boxS, boxS);
+
+  const mx2 = vx => boxX2 + ((vx - (cx2 - f.zoomHalf)) / (2 * f.zoomHalf)) * boxS;
+  const my2 = vy => boxY2 + (((cy2 + f.zoomHalf) - vy) / (2 * f.zoomHalf)) * boxS;
+  const sc2 = boxS / (2 * f.zoomHalf);
+
+  ctx.fillStyle = '#16a34a';
+  ctx.beginPath(); ctx.arc(mx2(-2.9035), my2(-2.9035), 4.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  f.t2dN.forEach((p, i) => {{ if (i === 0) ctx.moveTo(mx2(p[0]), my2(p[1])); else ctx.lineTo(mx2(p[0]), my2(p[1])); }});
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(37, 99, 235, 0.6)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(mx2(f.xk2N[0]), my2(f.xk2N[1]), f.sigma * sc2, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = 'rgba(220, 38, 38, 0.72)';
+  for (const [px, py2] of f.pts2d) {{
+    ctx.beginPath(); ctx.arc(mx2(px), my2(py2), 2.6, 0, Math.PI * 2); ctx.fill();
+  }}
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(mx2(f.xk2N[0]), my2(f.xk2N[1]), 5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.strokeRect(boxX2, boxY2, boxS, boxS);
+
+  ctx.fillStyle = '#334155'; ctx.font = '11.5px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('x_k=(' + f.xk2N[0].toFixed(2) + ', ' + f.xk2N[1].toFixed(2) + ') | σ=' + f.sigma.toFixed(2), xs[1] + pw / 2, py + ph - 12);
+
+  // --- 3. PANEL: Koordinátánkénti (saját x_k-ra zoomolva!) ---
+  const cx3 = f.xk2C[0] * zt, cy3 = f.xk2C[1] * zt;
+  renderContours(cx3, cy3, f.zoomHalf);
+  drawPanelBox(xs[2], py, pw, ph, '3. Koordinátánkénti lépés');
+  const boxX3 = xs[2] + 26, boxY3 = py + 34;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(boxX3, boxY3, boxS, boxS); ctx.clip();
+  ctx.drawImage(offCanvas, boxX3, boxY3, boxS, boxS);
+
+  const mx3 = vx => boxX3 + ((vx - (cx3 - f.zoomHalf)) / (2 * f.zoomHalf)) * boxS;
+  const my3 = vy => boxY3 + (((cy3 + f.zoomHalf) - vy) / (2 * f.zoomHalf)) * boxS;
+
+  ctx.fillStyle = '#16a34a';
+  ctx.beginPath(); ctx.arc(mx3(-2.9035), my3(-2.9035), 4.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  f.t2dC.forEach((p, i) => {{ if (i === 0) ctx.moveTo(mx3(p[0]), my3(p[1])); else ctx.lineTo(mx3(p[0]), my3(p[1])); }});
+  ctx.stroke();
+
+  const x1L = f.xk2C[0] - f.v[0], x1R = f.xk2C[0] + f.v[0];
+  const y1B = f.xk2C[1] - f.v[1], y1T = f.xk2C[1] + f.v[1];
+
+  ctx.strokeStyle = f.kappa === 0 ? '#ea580c' : '#94a3b8';
+  ctx.lineWidth = f.kappa === 0 ? 3.2 : 1.1;
+  ctx.beginPath(); ctx.moveTo(mx3(x1L), my3(f.xk2C[1])); ctx.lineTo(mx3(x1R), my3(f.xk2C[1])); ctx.stroke();
+
+  ctx.strokeStyle = f.kappa === 1 ? '#16a34a' : '#94a3b8';
+  ctx.lineWidth = f.kappa === 1 ? 3.2 : 1.1;
+  ctx.beginPath(); ctx.moveTo(mx3(f.xk2C[0]), my3(y1B)); ctx.lineTo(mx3(f.xk2C[0]), my3(y1T)); ctx.stroke();
+
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.arc(mx3(f.xk2C[0]), my3(f.xk2C[1]), 4.8, 0, Math.PI * 2); ctx.fill();
+
+  if (!f.isPause) {{
+    ctx.fillStyle = f.kappa === 0 ? '#ea580c' : '#15803d';
+    ctx.beginPath(); ctx.arc(mx3(f.coordPt[0]), my3(f.coordPt[1]), 5.5, 0, Math.PI * 2); ctx.fill();
+  }}
+  ctx.restore();
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.strokeRect(boxX3, boxY3, boxS, boxS);
+
+  ctx.font = 'bold 11.5px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = f.isPause ? '#334155' : (f.kappa === 0 ? '#ea580c' : '#15803d');
+  ctx.fillText(f.isPause ? 'Kezdőállapot: (0, 0)' : (f.kappa === 0 ? 'κ = 1 | x_k=(' + f.xk2C[0].toFixed(2) + ',' + f.xk2C[1].toFixed(2) + ')' : 'κ = 2 | x_k=(' + f.xk2C[0].toFixed(2) + ',' + f.xk2C[1].toFixed(2) + ')'), xs[2] + pw / 2, py + ph - 12);
+}}
+
+function startAnim() {{
+  if (timer) clearInterval(timer);
+  timer = setInterval(() => {{
+    let next = (+slider.value + 1) % frames.length;
+    slider.value = next;
+    drawFrame(next);
+  }}, 450);
+}}
+
+slider.addEventListener('input', () => drawFrame(+slider.value));
+playBtn.addEventListener('click', () => {{
+  playing = !playing;
+  if (playing) {{ playBtn.textContent = 'Szünet'; startAnim(); }}
+  else {{ playBtn.textContent = 'Lejátszás'; clearInterval(timer); timer = null; }}
+}});
+
+drawFrame(0);
+startAnim();
+</script>
+</body>
+</html>"""
+
+with open("animacio_allapot_generalas.html", "w", encoding="utf-8") as f:
+    f.write(html_state_anim)
+
+HTML('<iframe src="animacio_allapot_generalas.html" width="100%" height="425" scrolling="no" style="border:none; overflow:hidden; display:block; margin:0 auto; max-width:900px;"></iframe>')
+```
+
+::: {.callout-note}
+### 4. Kombinatorikus feladatok, Szomszédsági struktúra és Diszkrét szimulált hűtés
+
+Ha az $X$ keresési halmaz **véges** (pl. útvonalak, beosztások, permutációk), akkor nem tudunk deriválni, hanem szomszédságokra van szükségünk:
+
+- **Szomszédsági struktúra:** egy $N : X \to 2^X$ leképezés, amely minden $x \in X$ megoldáshoz hozzárendeli a hozzá „közeli” megoldások $X_x \subset X$ halmazát (szimmetrikus: $y \in X_x \iff x \in X_y$).
+- **Diszkrét szimulált hűtés algoritmusa:**
+  1. Generáljunk egy $y$ szomszédot $X_x$-ből.
+  2. Legyen $x = y$ új állapot $\exp\!\left(-\frac{(h(y) - h(x))^+}{T_k}\right)$ valószínűséggel (ahol $a^+ = a$, ha $a > 0$, és $0$ egyébként).
+  3. $L$ lépés után módosítsuk $T_k$-t $T_{k+1}$-re.
+
+**Példa — Utazó ügynök probléma (TSP):**  
+Adott $n$ város és egy $n \times n$-es távolságmátrix $(d_{pq})$. Keressük a legrövidebb zárt körutat, ami minden várost pontosan egyszer érint:
+- Egy megoldás egy $\pi = (\pi(1), \dots, \pi(n))$ ciklikus permutáció; az összes lehetséges körút száma $(n - 1)!$.
+- Költségfüggvény: $h(\pi) = \sum_{k=1}^n d_{k, \pi(k)}$.
+- **2-lépéses szomszédság ($N_2$):** kitörlünk 2 élt (vagy felcserélünk 2 várost) az útvonalból és összekötjük másképp. Egy útnak $|X_x| = \frac{(n-1)(n-2)}{2}$ szomszédja van, és bármely két körút összeköthető 2-lépéses változtatásokkal.
+:::
+
+::: {.callout-caution title="Magyarázat — Példa az Utazó ügynökre és a $(h(y)-h(x))^+$ jelölésre" collapse="true"}
+- **Miért nem próbáljuk ki az összes útvonalat?** 30 városnál $(30-1)! = 29! \approx 8.8 \cdot 10^{30}$ darab különböző körút létezik — a világ összes számítógépe sem érne a végére. A szimulált hűtés viszont pár ezer cserével nagyon jó (gyakran optimális közeli) utat talál.
+- **Mit jelent a $(h(y) - h(x))^+$ jelölés?** Csak egy rövid írásmód arra, amit a Metropolis-kritérium mond:
+  - ha az új út **rövidebb** ($h(y) - h(x) \le 0$), akkor a pozitív része $0$, vagyis $e^{-0 / T_k} = e^0 = 1$ (**100%**, hogy elfogadjuk);
+  - ha **hosszabb** ($h(y) - h(x) > 0$), akkor marad a pozitív különbség, és $e^{-\Delta h / T_k}$ eséllyel fogadjuk el.
+- **Miért pont 2 város/él cseréje?** Mert egyszerű, gyors, és bármilyen sorrendből bármilyen másik sorrendbe el lehet jutni több ilyen apró cserével (nem ragadunk be egy szigetbe).
+:::
+
+::: {.callout-tip collapse="true"}
+### Órai kód: Utazó ügynök probléma szimulált hűtéssel
+
+#### 1. Paraméterek, városok és a távolságmátrix
+Felveszünk `num_of_cities = 15` véletlen várost a $[0, 1]^2$ négyzetben, majd kiszámítjuk minden várospár között az euklideszi távolságot egy szimmetrikus `D` mátrixba. A `N = 200` és `TMIN = 0.001` beállítással elég sok próbát teszünk minden hőmérsékleten ahhoz, hogy szép, kereszteződésmentes körutat találjunk.
+
+```{python}
+#| eval: true
+import matplotlib.pyplot as plt
+import numpy as np
+import random
+import math
+
+np.random.seed(42)
+random.seed(42)
+
+# Paraméterek: 15 város (mint a diákon), T=1 kezdő hőmérséklet, N=200 próba/szint
+num_of_cities = 15
+T = 1.0
+N = 200
+TMIN = 0.001
+
+# Városok koordinátái a [0, 1]^2 négyzetben
+locations = np.random.rand(2, num_of_cities)
+
+# Távolságmátrix felépítése (szimmetrikus: D[i, j] == D[j, i])
+D = np.zeros((num_of_cities, num_of_cities))
+for i in range(num_of_cities):
+    for j in range(i):
+        D[i, j] = np.linalg.norm(locations[:, i] - locations[:, j])
+        D[j, i] = D[i, j]
+```
+
+#### 2. Költségfüggvény és a kiinduló útvonal
+A `cost` függvény összeadja a körút összes szakaszának hosszát (az utolsó városból visszatérve az elsőhöz). A `bestroute` és `bestcost` mindig az **eddigi legjobb** megoldást őrzi meg (mivel a szimulált hűtés közben néha rosszabb állapotba is átléphetünk!).
+
+```{python}
+#| eval: true
+def cost(route, distances):
+    c = distances[route[0], route[-1]]  # Visszatérés az utolsó városból az elsőbe
+    for k in range(num_of_cities - 1):
+        c += distances[route[k], route[k + 1]]
+    return c
+
+# Kiinduló állapot: 0, 1, 2, ..., 14 sorrend
+route0 = list(range(num_of_cities))
+c0 = cost(route0, D)
+
+k = 0            # Elfogadott lépések száma
+sum_n = 0        # Összes próbálkozás száma
+bestroute = route0.copy()
+bestcost = c0
+c_list = [c0]
+```
+
+#### 3. A szimulált hűtés fő ciklusa
+Minden $T$ hőmérsékleten `N`-szer kiválasztunk két véletlen várost (`random.sample`), és felcseréljük őket:
+- Ha az új körút rövidebb (`c1 < c0`), **biztosan elfogadjuk**.
+- Ha hosszabb, akkor $p = e^{(c_0 - c_1)/T}$ **Metropolis-valószínűséggel** mégis elfogadjuk.
+- A belső ciklus végén lehűtjük a hőmérsékletet: `T = 0.99 * T`.
+
+```{python}
+#| eval: true
+while T > TMIN:
+    for n in range(N):
+        # Két véletlen város felcserélése (2-városos szomszédság)
+        ind = random.sample(range(num_of_cities), 2)
+        route1 = route0.copy()
+        route1[ind[0]] = route0[ind[1]]
+        route1[ind[1]] = route0[ind[0]]
+        c1 = cost(route1, D)
+
+        if c1 < c0:
+            # Rövidebb út -> mindig elfogadjuk
+            route0 = route1
+            c0 = c1
+            c_list.append(c0)
+            k += 1
+            if c0 < bestcost:
+                bestroute = route0.copy()
+                bestcost = c0
+        else:
+            # Hosszabb út -> p valószínűséggel mégis elfogadjuk
+            p = math.exp((c0 - c1) / T)
+            r = random.random()
+            if r < p:
+                route0 = route1
+                c0 = c1
+                k += 1
+        sum_n += 1
+
+    # Hőmérséklet csökkentése
+    T = 0.99 * T
+
+print(f"{k / sum_n * 100:.2f}% elfogadás | Kezdeti hossz: {c_list[0]:.2f} -> Legjobb hossz: {bestcost:.2f}")
+```
+
+#### 4. Ábrázolás: kezdeti útvonal, optimalizált körút és a költség csökkenése
+
+```{python}
+#| eval: true
+fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.0))
+
+axes[0].plot(locations[0, :], locations[1, :], "r*-")
+axes[0].plot([locations[0, -1], locations[0, 0]], [locations[1, -1], locations[1, 0]], "b")
+axes[0].set_title(f"Kezdeti útvonal (hossz: {c_list[0]:.2f})")
+axes[0].grid(True, alpha=0.25)
+
+axes[1].plot(locations[0, bestroute], locations[1, bestroute], "r*-")
+axes[1].plot([locations[0, bestroute[-1]], locations[0, bestroute[0]]],
+             [locations[1, bestroute[-1]], locations[1, bestroute[0]]], "b")
+axes[1].set_title(f"Szimulált hűtéssel (hossz: {bestcost:.2f})")
+axes[1].grid(True, alpha=0.25)
+
+axes[2].plot(c_list, color="tab:blue")
+axes[2].set_title("Útvonalhossz csökkenése")
+axes[2].set_xlabel("Javuló lépések")
+axes[2].set_ylabel("Teljes hossz")
+axes[2].grid(True, alpha=0.25)
+
+plt.tight_layout()
+plt.show()
+```
+:::
+
+```{python}
+#| eval: true
+#| echo: false
+#| warning: false
+#| message: false
+import json
+import math
+import random
+import numpy as np
+from IPython.display import HTML
+
+np.random.seed(42)
+random.seed(42)
+
+_nc = 15
+_T = 1.0
+_N = 200
+_TMIN = 0.001
+_locs = np.random.rand(2, _nc)
+_D = np.zeros((_nc, _nc))
+for _i in range(_nc):
+    for _j in range(_i):
+        _D[_i, _j] = np.linalg.norm(_locs[:, _i] - _locs[:, _j])
+        _D[_j, _i] = _D[_i, _j]
+
+def _cost(rt):
+    c = _D[rt[0], rt[-1]]
+    for _k in range(_nc - 1):
+        c += _D[rt[_k], rt[_k + 1]]
+    return c
+
+_r0 = list(range(_nc))
+_c0 = _cost(_r0)
+_br = _r0.copy()
+_bc = _c0
+tsp_snapshots = [{
+    "T": _T, "route": _r0.copy(), "best": _br.copy(),
+    "c": round(_c0, 3), "best_c": round(_bc, 3),
+    "swap": [], "status": "Kezdő útvonal (0 → 1 → ... → 14)"
+}]
+
+# Különböző hőmérsékleti szinteken rögzítjük az elfogadott javításokat / lépéseket
+_step = 0
+while _T > _TMIN:
+    _improved_here = False
+    for _ in range(_N):
+        _ind = random.sample(range(_nc), 2)
+        _r1 = _r0.copy()
+        _r1[_ind[0]] = _r0[_ind[1]]
+        _r1[_ind[1]] = _r0[_ind[0]]
+        _c1 = _cost(_r1)
+        if _c1 < _c0:
+            _r0, _c0 = _r1, _c1
+            if _c0 < _bc:
+                _br, _bc = _r0.copy(), _c0
+                if len(tsp_snapshots) < 38 and (not _improved_here or _T < 0.15):
+                    tsp_snapshots.append({
+                        "T": round(_T, 4),
+                        "route": _r0.copy(),
+                        "best": _br.copy(),
+                        "c": round(_c0, 3),
+                        "best_c": round(_bc, 3),
+                        "swap": _ind,
+                        "status": f"T = {_T:.3f} | Költségfüggvény: h(π) = {_c0:.2f} (új legjobb!)"
+                    })
+                    _improved_here = True
+        else:
+            if random.random() < math.exp((_c0 - _c1) / _T):
+                _r0, _c0 = _r1, _c1
+                if _T > 0.2 and not _improved_here and len(tsp_snapshots) < 16:
+                    tsp_snapshots.append({
+                        "T": round(_T, 4),
+                        "route": _r0.copy(),
+                        "best": _br.copy(),
+                        "c": round(_c0, 3),
+                        "best_c": round(_bc, 3),
+                        "swap": _ind,
+                        "status": f"T = {_T:.3f} | Költségfüggvény: h(π) = {_c0:.2f} (Metropolis-lépés)"
+                    })
+                    _improved_here = True
+    _T = 0.99 * _T
+    _step += 1
+
+# Végső legjobb állapot biztosan szerepeljen a végén
+tsp_snapshots.append({
+    "T": round(_T, 4),
+    "route": _br.copy(),
+    "best": _br.copy(),
+    "c": round(_bc, 3),
+    "best_c": round(_bc, 3),
+    "swap": [],
+    "status": f"T = {_T:.3f} | Végső optimum: h(π) = {_bc:.2f}"
+})
+
+tsp_data_json = json.dumps({
+    "locs": np.round(_locs, 4).tolist(),
+    "frames": tsp_snapshots
+})
+
+html_tsp = f"""<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<style>
+  body {{ font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 10px; background: #fff; color: #1e293b; }}
+  .wrap {{ max-width: 880px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; background: #f8fafc; }}
+  .ctrl {{ display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }}
+  button {{ background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 6px 13px; cursor: pointer; font-weight: 600; font-size: 13px; }}
+  button:hover {{ background: #1d4ed8; }}
+  input[type=range] {{ flex: 1; min-width: 150px; accent-color: #2563eb; }}
+  .badge {{ font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 3px 10px; border-radius: 6px; font-size: 12.5px; }}
+  .status {{ font-weight: 600; font-size: 13px; color: #0f172a; background: #e2e8f0; padding: 5px 10px; border-radius: 6px; margin-bottom: 8px; }}
+  canvas {{ width: 100%; height: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; display: block; }}
+  .legend {{ display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #334155; margin-top: 8px; align-items: center; }}
+  .leg-item {{ display: flex; align-items: center; gap: 5px; }}
+  .dot {{ width: 10px; height: 10px; border-radius: 50%; display: inline-block; }}
+  .line {{ width: 18px; height: 3px; display: inline-block; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl">
+    <button id="playBtn">Szünet</button>
+    <label for="fSlider"><b>Hűtési folyamat:</b></label>
+    <input id="fSlider" type="range" min="0" max="{len(tsp_snapshots)-1}" step="1" value="0">
+    <span class="badge" id="infoBadge">T = 1.000</span>
+  </div>
+  <canvas id="cv" width="840" height="330"></canvas>
+  <div class="legend">
+    <span class="leg-item"><span class="line" style="background:#2563eb;"></span> Aktuális útvonal</span>
+    <span class="leg-item"><span class="line" style="background:rgba(22,163,74,0.45); height:4px;"></span> Eddigi legjobb útvonal</span>
+    <span class="leg-item"><span class="dot" style="background:#dc2626;"></span> Városok</span>
+  </div>
+</div>
+<script>
+const data = {tsp_data_json};
+const locs = data.locs;
+const frames = data.frames;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const slider = document.getElementById('fSlider');
+const badge = document.getElementById('infoBadge');
+const playBtn = document.getElementById('playBtn');
+let playing = true, timer = null;
+
+function draw(idx) {{
+  const f = frames[idx];
+  badge.textContent = 'T = ' + f.T.toFixed(3) + ' | Aktuális: ' + f.c.toFixed(2) + ' | Legjobb: ' + f.best_c.toFixed(2);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  // Bal panel: aktuális útvonal + legjobb útvonal
+  const bx = 20, by = 34, bw = 380, bh = 276;
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  ctx.fillRect(bx, by, bw, bh); ctx.strokeRect(bx, by, bw, bh);
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Városok és a körút (h(π) = ' + f.c.toFixed(2) + ')', bx + bw / 2, 22);
+
+  const sx = v => bx + 26 + v * (bw - 52);
+  const sy = v => by + bh - 24 - v * (bh - 48);
+
+  // Halványan az eddigi legjobb út
+  ctx.strokeStyle = 'rgba(22, 163, 74, 0.32)'; ctx.lineWidth = 4;
+  ctx.beginPath();
+  f.best.forEach((cIdx, i) => {{
+    const x = sx(locs[0][cIdx]), y = sy(locs[1][cIdx]);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }});
+  ctx.closePath(); ctx.stroke();
+
+  // Aktuális út kékkel
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2;
+  ctx.beginPath();
+  f.route.forEach((cIdx, i) => {{
+    const x = sx(locs[0][cIdx]), y = sy(locs[1][cIdx]);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }});
+  ctx.closePath(); ctx.stroke();
+
+  // Városok
+  for (let i = 0; i < locs[0].length; i++) {{
+    const px = sx(locs[0][i]), py = sy(locs[1][i]);
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+  }}
+
+  // Jobb panel: költség görbe idáig
+  const rx = 430, ry = 34, rw = 390, rh = 276;
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+  ctx.fillRect(rx, ry, rw, rh); ctx.strokeRect(rx, ry, rw, rh);
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Útvonalhossz alakulása (zöld: legjobb, szürke: aktuális)', rx + rw / 2, 22);
+
+  const allC = frames.map(fr => fr.c);
+  const minC = Math.min(...frames.map(fr => fr.best_c)) - 0.3;
+  const maxC = Math.max(...allC) + 0.3;
+  const gx = i => rx + 36 + (i / (frames.length - 1)) * (rw - 54);
+  const gy = c => ry + rh - 26 - ((c - minC) / (maxC - minC)) * (rh - 46);
+
+  ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+  for (let g = 0; g <= 4; g++) {{
+    const yy = ry + 20 + g * (rh - 46) / 4;
+    ctx.beginPath(); ctx.moveTo(rx + 36, yy); ctx.lineTo(rx + rw - 18, yy); ctx.stroke();
+  }}
+
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  for (let i = 0; i <= idx; i++) {{
+    const x = gx(i), y = gy(frames[i].c);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }}
+  ctx.stroke();
+
+  ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let i = 0; i <= idx; i++) {{
+    const x = gx(i), y = gy(frames[i].best_c);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }}
+  ctx.stroke();
+
+  ctx.fillStyle = '#2563eb';
+  ctx.beginPath(); ctx.arc(gx(idx), gy(f.c), 4.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#16a34a';
+  ctx.beginPath(); ctx.arc(gx(idx), gy(f.best_c), 4.5, 0, Math.PI * 2); ctx.fill();
+}}
+
+function scheduleNext() {{
+  if (!playing) return;
+  const cur = +slider.value;
+  let delay = 700;
+  if (cur === 0) delay = 2000;
+  else if (cur === frames.length - 1) delay = 2400;
+  timer = setTimeout(() => {{
+    if (!playing) return;
+    let next = (cur + 1) % frames.length;
+    slider.value = next;
+    draw(next);
+    scheduleNext();
+  }}, delay);
+}}
+
+function startAnim() {{
+  if (timer) clearTimeout(timer);
+  scheduleNext();
+}}
+
+slider.addEventListener('input', () => draw(+slider.value));
+playBtn.addEventListener('click', () => {{
+  playing = !playing;
+  if (playing) {{ playBtn.textContent = 'Szünet'; startAnim(); }}
+  else {{ playBtn.textContent = 'Lejátszás'; clearTimeout(timer); timer = null; }}
+}});
+
+draw(0);
+startAnim();
+</script>
+</body>
+</html>"""
+
+with open("animacio_tsp_hutes.html", "w", encoding="utf-8") as f:
+    f.write(html_tsp)
+
+HTML('<iframe src="animacio_tsp_hutes.html" width="100%" height="470" scrolling="no" style="border:none; overflow:hidden; display:block; margin:0 auto; max-width:900px;"></iframe>')
+```
 
 ```{=html}
 <script>

@@ -11,11 +11,11 @@ anchor-sections: false
 ## [Görög betűk kiejtése [Done]{.badge-done}](segedletek/gorog-betuk/gorog-betuk.qmd)
 ## [NumPy alapok [In Progress]{.badge-ip}](segedletek/numpy/numpy.qmd)
 ## [Matplotlib alapok [In Progress]{.badge-ip}](segedletek/matplotlib/matplotlib.qmd)
-## [Gépi tanulás – ZH Kódolási Segédlet [Done]{.badge-done}](segedletek/gepi-tanulas-zh/gepi-tanulas-zh.qmd)
+## [Gépi tanulás – ZH Kódolási Segédlet [In Progress]{.badge-ip}](segedletek/gepi-tanulas-zh/gepi-tanulas-zh.qmd)
 
 # 1. félév
 
-## [Haladó optimalizációs módszerek [In Progress]{.badge-ip}](targyak/optimalizalas/optimalizalas.qmd)
+## [Haladó optimalizációs módszerek [Done]{.badge-done}](targyak/optimalizalas/optimalizalas.qmd)
 ## [Fejlett gépi tanuló modellek [TODO]{.badge-todo}](targyak/fejlett-gepi-tanulas/fejlett-gepi-tanulas.qmd)
 ## [Gépi tanulás [In Progress]{.badge-ip}](targyak/gepi-tanulas/gepi-tanulas.qmd)
 ## [Mesterséges intelligencia statisztikai analízise [TODO]{.badge-todo}](targyak/statisztikai-analizis/statisztikai-analizis.qmd)
