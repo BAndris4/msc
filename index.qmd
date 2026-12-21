@@ -19,7 +19,7 @@ anchor-sections: false
 ## [Fejlett gépi tanuló modellek [TODO]{.badge-todo}](targyak/fejlett-gepi-tanulas/fejlett-gepi-tanulas.qmd)
 ## [Gépi tanulás [Done]{.badge-done}](targyak/gepi-tanulas/gepi-tanulas.qmd)
 ## [Mesterséges intelligencia statisztikai analízise [TODO]{.badge-todo}](targyak/statisztikai-analizis/statisztikai-analizis.qmd)
-## [Neurális hálók elmélete [TODO]{.badge-todo}](targyak/neuralis-halok/neuralis-halok.qmd)
+## [Neurális hálók elmélete [In Progress]{.badge-ip}](targyak/neuralis-halok/neuralis-halok.qmd)
 ## [A mesterséges intelligencia matematikai alapjai [TODO]{.badge-todo}](targyak/ai-matek/ai-matek.qmd)
 
 :::
