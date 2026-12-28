@@ -6047,7 +6047,19 @@ html.dark-theme .nh-svg path[stroke="#8e5a23"] { stroke: #f59e0b; }
 </section>
 <section id="softmax-vagy-sigmoid" class="level3">
 <h3 data-anchor-id="softmax-vagy-sigmoid">Softmax vagy Sigmoid?</h3>
-<p>Osztályozáskor a kimeneti rétegben leggyakrabban ez a két függvény kerül szembe egymással — <strong>mindkettő <span class="math inline">\(0\)</span> és <span class="math inline">\(1\)</span> közötti valószínűséget ad</strong>, de más típusú feladatra való attól függően, hogy egy mintának <strong>egyetlen</strong> vagy <strong>több</strong> címkéje is lehet-e egyszerre:</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Mikor melyiket használjuk?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Mikor melyiket használjuk?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Osztályozáskor a kimeneti rétegben leggyakrabban ez a két függvény kerül szembe egymással — <strong>mindkettő <span class="math inline">\(0\)</span> és <span class="math inline">\(1\)</span> közötti valószínűséget ad</strong>, de más típusú feladatra való attól függően, hogy egy mintának <strong>egyetlen</strong> vagy <strong>több</strong> címkéje is lehet-e egyszerre.</p>
+</div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -6080,7 +6092,7 @@ html.dark-theme .nh-svg path[stroke="#8e5a23"] { stroke: #f59e0b; }
 </tbody>
 </table>
 <div class="callout callout-style-default callout-caution callout-titled" title="Példa: Kézzel írt számjegy vs Film műfaja">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6089,7 +6101,7 @@ html.dark-theme .nh-svg path[stroke="#8e5a23"] { stroke: #f59e0b; }
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><strong>Kézzel írt számjegy felismerése (<code>0</code>–<code>9</code>) → <code>Softmax</code></strong><br>
@@ -6649,7 +6661,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 })();
 </script>
 <div class="callout callout-style-default callout-caution callout-titled" title="Példa végigszámolva: Miért nőtt pont így a súly?">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6658,7 +6670,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>A fenti 2 → 2 → 1 hálóban (szigmoid aktiváció, bias nélkül, <span class="math inline">\(x = [1.0,\; 0.5]\)</span>, cél <span class="math inline">\(d = 1.0\)</span>, <span class="math inline">\(\eta = 0.5\)</span>):</p>
 <ol type="1">
@@ -6708,7 +6720,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout callout-style-default callout-caution callout-titled" title="Miért pont ezek jönnek ki a parciális deriváltakból? (és miért ezeket deriváljuk?)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6717,7 +6729,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><strong><span class="math inline">\(\frac{\partial E}{\partial e_j} = e_j\)</span></strong> — mert <span class="math inline">\(E = \frac{1}{2}e_j^2\)</span> deriváltja <span class="math inline">\(\frac{1}{2}\cdot 2e_j = e_j\)</span>. Azért <span class="math inline">\(e_j\)</span> szerint deriváljuk, mert <strong>a hiba nagysága közvetlenül <span class="math inline">\(e_j\)</span>-től függ</strong>.</li>
@@ -6747,7 +6759,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout callout-style-default callout-caution callout-titled" title="Megállási szabályok és kezdeti értékekre való érzékenység">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6756,7 +6768,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>A hibát általában nem tudjuk (és túltanítás miatt nem is érdemes) pontosan <span class="math inline">\(0\)</span>-ra csökkenteni. Három tipikus <strong>megállási szabály</strong>:</p>
 <ol type="1">
@@ -6833,7 +6845,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Gyakorlati tippek (heurisztikák)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6842,7 +6854,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li>Nagy és sok ismétlődést tartalmazó adathalmazon a <strong>soros / mini-batch</strong> tanítás gyorsabb, mint a teljes kötegelt.</li>
@@ -7453,7 +7465,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout callout-style-default callout-caution callout-titled" title="Ismétlés: Mi a Cross-Entropy, és mire jó?">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -7462,7 +7474,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Mi ez?</strong> Egy veszteségfüggvény, amely megméri, <strong>mennyire tér el a hálózat által jósolt valószínűség a helyes választól</strong>: <span class="math display">\[L = -\log p_{\text{helyes}}\]</span> (Ha a helyes osztályra <span class="math inline">\(100\%\)</span>-ot tippel, a hiba <span class="math inline">\(0\)</span>; ha nagyon magabiztosan rossz választ ad, óriási büntetést kap.)</li>
@@ -7486,8 +7498,8 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </section>
 </section>
 </section>
-<section id="a-transzformer-ai-slop" class="level1">
-<h1>A transzformer (ai slop)</h1>
+<section id="a-transzformer" class="level1">
+<h1>A transzformer</h1>
 <section id="miért-váltotta-le-a-transzformer-a-korábbi-modelleket" class="level2">
 <h2 data-anchor-id="miért-váltotta-le-a-transzformer-a-korábbi-modelleket">Miért váltotta le a transzformer a korábbi modelleket?</h2>
 <div class="callout callout-style-default callout-note callout-titled" title="Az „Attention is All You Need” (2017) áttörése">
@@ -7501,7 +7513,51 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-body-container callout-body">
 <p>A <strong>transzformert</strong> 2017-ben mutatta be a Google kutatócsoportja (<em>Vaswani et al.</em>). Az volt a nagy újítása, hogy <strong>teljesen elhagyta az RNN/LSTM és CNN rétegeket</strong>, és kizárólag a <strong>figyelmi mechanizmusra (<em>attention</em>)</strong> épített.</p>
-<p><strong>Miért ennyire népszerű? (5 fő előny):</strong> 1. <strong>Univerzális:</strong> ugyanaz a szerkezet használható szövegre, képre és hangra is. 2. <strong>Transfer learning:</strong> egy hatalmas adathalmazon előtanított modellt könnyű ráhangolni (<em>fine-tuning</em>) konkrét feladatokra. 3. <strong>Önfelügyelt tanítás (<em>self-supervised</em>):</strong> nem kell kézzel címkézni az adatokat — elég hatalmas szövegkorpusz. 4. <strong>Skálázható:</strong> ha ugyanazt az architektúrát nagyobbra építjük, folyamatosan pontosabb lesz. 5. <strong>Párhuzamosítható:</strong> az RNN-nel ellentétben GPU-n <strong>egyszerre</strong> feldolgozza a teljes mondatot.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="RNN / LSTM és CNN röviden">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>RNN / LSTM és CNN röviden
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em>Később külön ki lesznek dolgozva:</em></p>
+<ul>
+<li><strong>RNN / LSTM (<em>rekurrens hálók</em>):</strong> olyan hálózatok, amelyek <strong>egymás után, szóról szóra</strong> dolgozzák fel a szöveget egy belső „memória” segítségével <em>(az LSTM ennek egy jobb, hosszabb memóriájú változata)</em>.</li>
+<li><strong>CNN (<em>konvolúciós hálók</em>):</strong> kis <strong>csúszó ablakokkal (szűrőkkel)</strong> vizsgálják a bemenet szomszédos részeit — főleg képfelismerésben erősek, de szövegben csak helyi mintákat látnak egyszerre.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Előnyök">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Előnyök
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Miért ennyire népszerű? (5 fő előny):</strong></p>
+<ol type="1">
+<li><strong>Univerzális:</strong> ugyanaz a szerkezet használható <strong>szövegre</strong> (pl. GPT, BERT), <strong>képre</strong> (Vision Transformer — a képet kis négyzetekre vágva) és <strong>hangra</strong> (pl. beszédfelismerés) is.</li>
+<li><strong>Transfer learning (<em>tudásátvitel</em>):</strong> egy hatalmas adathalmazon előtanított modellt könnyű ráhangolni (<em>fine-tuning</em>) egy szűkebb feladatra — pl. az általános nyelvet már ismerő BERT-et elég egy kisebb orvosi vagy spam-adathalmazon továbbtanítani.</li>
+<li><strong>Önfelügyelt tanítás (<em>self-supervised</em>):</strong> nem kell embereknek kézzel címkézni több millió mondatot. Maga a szöveg a tanító adat: pl. kitakarunk egy szót és megjósoljuk (<code>BERT</code>), vagy mindig a következő szót tippeljük (<code>GPT</code>).</li>
+<li><strong>Skálázható:</strong> ha ugyanazt a felépítést nagyobb rétegszámmal, több adattal és több paraméterrel építjük meg, folyamatosan pontosabb és okosabb lesz (így születtek a nagy nyelvi modellek).</li>
+<li><strong>Párhuzamosítható:</strong> az RNN-nel ellentétben GPU-n <strong>egyszerre</strong> dolgozza fel a mondat összes szavát, így óriási szövegkorpuszokon is belátható idő alatt betanítható.</li>
+</ol>
+<p><strong>Mit jelent az <span class="math inline">\(n\)</span> és a <span class="math inline">\(d\)</span> az alábbi táblázatban?</strong></p>
+<ul>
+<li><strong><span class="math inline">\(n\)</span> (szekvenciahossz):</strong> hány elemből (szóból / tokenből) áll a bemenet <em>(pl. egy 20 szavas mondatnál <span class="math inline">\(n = 20\)</span>)</em>.</li>
+<li><strong><span class="math inline">\(d\)</span> (reprezentációs dimenzió):</strong> hány számból áll egyetlen szó vektora <em>(pl. a BERT-nél/GPT-nél <span class="math inline">\(d = 512\)</span> vagy <span class="math inline">\(768\)</span>)</em>.</li>
+</ul>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -7510,7 +7566,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </colgroup>
 <thead>
 <tr class="header">
-<th>Szempont (<span class="math inline">\(n\)</span> = szekvenciahossz, <span class="math inline">\(d\)</span> = dimenzió)</th>
+<th>Szempont</th>
 <th><strong>RNN / LSTM</strong></th>
 <th><strong>Self-Attention (Transzformer)</strong></th>
 </tr>
@@ -7519,63 +7575,194 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 <tr class="odd">
 <td>Számítási költség rétegenként</td>
 <td><span class="math inline">\(O(n \cdot d^2)\)</span></td>
-<td><span class="math inline">\(O(n^2 \cdot d)\)</span> <em>(gyakran gyorsabb, mert <span class="math inline">\(n &lt; d\)</span>)</em></td>
+<td><span class="math inline">\(O(n^2 \cdot d)\)</span> <em>(gyorsabb, ha <span class="math inline">\(n &lt; d\)</span>)</em></td>
 </tr>
 <tr class="even">
 <td>Szekvenciális lépések száma</td>
-<td><span class="math inline">\(O(n)\)</span> <em>(egymás után vár)</em></td>
-<td><strong><span class="math inline">\(O(1)\)</span></strong> <em>(teljesen párhuzamos!)</em></td>
+<td><span class="math inline">\(O(n)\)</span> <em>(a 20. szónál vár az első 19-re)</em></td>
+<td><strong><span class="math inline">\(O(1)\)</span></strong> <em>(mind a 20 szót egyszerre számolja!)</em></td>
 </tr>
 <tr class="odd">
 <td>Max. távolság két szó között</td>
-<td><span class="math inline">\(O(n)\)</span> <em>(gyengül a jel)</em></td>
-<td><strong><span class="math inline">\(O(1)\)</span></strong> <em>(közvetlen kapcsolat)</em></td>
+<td><span class="math inline">\(O(n)\)</span> <em>(19 lépésen át gyengülhet a jel)</em></td>
+<td><strong><span class="math inline">\(O(1)\)</span></strong> <em>(minden szó közvetlenül látja a másikat)</em></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="callout callout-style-default callout-caution callout-titled" title="Példa: Mit csinál valójában a transzformer? (a „halunk” példa)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Caution</span>Példa: Mit csinál valójában a transzformer? (a „halunk” példa)
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-44" class="callout-44-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Képzeljük el ezt a két mondatot: - <em>„Addig élünk, míg meg nem <strong>halunk</strong>.”</em> - <em>„A legszebb <strong>halunk</strong> a középső akváriumban úszkált.”</em></p>
+<p>Képzeljük el ezt a két mondatot:</p>
+<ul>
+<li><em>„Addig élünk, míg meg nem <strong>halunk</strong>.”</em></li>
+<li><em>„A legszebb <strong>halunk</strong> a középső akváriumban úszkált.”</em></li>
+</ul>
 <p>Egy egyszerű szótár-vektorizálásban a <strong>„halunk”</strong> szó mindkét mondatban <strong>ugyanazt a vektort</strong> kapja. A transzformer feladata, hogy a környező szavak alapján <strong>átalakítsa</strong> a vektorát: az elsőben az <em>„élünk”</em> miatt az elmúlás felé, a másodikban az <em>„úszkált”</em> és <em>„akvárium”</em> miatt az állat felé tolja el.</p>
-</div>
 </div>
 </div>
 </section>
 <section id="a-figyelmi-mechanizmus-self-attention" class="level2">
 <h2 data-anchor-id="a-figyelmi-mechanizmus-self-attention">A figyelmi mechanizmus (Self-Attention)</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="A naív ötlet — és miért kell a Query, Key, Value">
+<div class="callout callout-style-default callout-note callout-titled" title="1. Az alapötlet: minden szó figyeljen a környezetére">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>A naív ötlet — és miért kell a Query, Key, Value
+<span class="screen-reader-only">Note</span>Az alapötlet: minden szó figyeljen a környezetére
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Jelölje <span class="math inline">\(X\)</span> (<span class="math inline">\(N \times D\)</span> méretű) az input mátrixot, amelynek sorai a szavakat kódoló vektorok (<span class="math inline">\(x_n^\top\)</span>). Minden <span class="math inline">\(x_n\)</span> szót egy <strong>környezetével súlyozott új vektorral</strong> akarunk lecserélni: <span class="math display">\[y_n = \sum_{m=1}^{N} a_{nm}\,x_m \qquad\Longleftrightarrow\qquad Y = AX\]</span> ahol a súlyokra <span class="math inline">\(a_{nm} \ge 0\)</span> és <span class="math inline">\(\sum_m a_{nm} = 1\)</span> (mint egy valószínűségi eloszlás).</p>
-<p><strong>Naív megoldás:</strong> sima belső szorzattal és softmax-szal: <span class="math inline">\(Y = \operatorname{Softmax}(XX^\top)X\)</span>.<br>
-<em>Baj vele:</em> <strong>szimmetrikus</strong> (pedig a nyelvben a szavak kapcsolata nem szimmetrikus), és <strong>nincsenek benne tanulható súlyok</strong>.</p>
-<p><strong>A megoldás: Query (Q), Key (K), Value (V)</strong> — gondolj egy <strong>filmkölcsönzőre</strong>:</p>
+<p>Vegyük az <strong><span class="math inline">\(X\)</span></strong> bemeneti mátrixot (<span class="math inline">\(N \times D\)</span> méretű), ahol <span class="math inline">\(N\)</span> a szavak száma és minden sor egy szó vektora (<span class="math inline">\(x_n^\top\)</span>). Például egy 3 szavas mondatnál <span class="math inline">\(X\)</span>-nek 3 sora van: <code>[„szép”, „halunk”, „úszkált”]</code>.</p>
+<p>Ahelyett, hogy egy szó magában maradna, minden <span class="math inline">\(x_n\)</span> szót lecserélünk a mondat összes szavának <strong>súlyozott átlagára</strong>: <span class="math display">\[y_n = \sum_{m=1}^{N} a_{nm}\,x_m \qquad\Longleftrightarrow\qquad Y = AX\]</span> ahol <span class="math inline">\(a_{nm} \ge 0\)</span> és <span class="math inline">\(\sum_m a_{nm} = 1\)</span> (tehát százalékok!). <em>Például</em> a <strong>„halunk”</strong> szó új vektora lehet: <span class="math inline">\(10\%\)</span> <em>„szép”</em> + <span class="math inline">\(30\%\)</span> <em>„halunk”</em> + <strong><span class="math inline">\(60\%\)</span> <em>„úszkált”</em></strong> — máris benne van a környezete!</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="2. A naív megoldás — és miért nem elég">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A naív megoldás — és miért nem elég
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Honnan tudjuk, mekkora legyen az <span class="math inline">\(a_{nm}\)</span> súly? A legegyszerűbb ötlet a két szóvektor <strong>belső szorzata</strong> (hasonló irányú vektorokra nagy pozitív szám, ellentétesekre negatív), majd egy <strong>Softmax</strong>, hogy százalékok legyenek: <span class="math display">\[Y = \operatorname{Softmax}(XX^\top)X\]</span></p>
+<p><strong>Két nagy baj van vele:</strong></p>
+<ol type="1">
+<li><strong>Szimmetrikus:</strong> az <span class="math inline">\(x_n^\top x_m\)</span> ugyanannyi, mint az <span class="math inline">\(x_m^\top x_n\)</span>. A nyelvben viszont a figyelem <strong>nem szimmetrikus</strong> — pl. a <em>„maga”</em> névmás nagyon erősen figyel a <em>„Péter”</em> névre, de <em>„Péter”</em> nem feltétlenül figyel ugyanannyira vissza rá.</li>
+<li><strong>Nincsenek benne tanulható súlyok:</strong> a modell semmit nem tud finomítani a tanító adatok alapján.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa végigszámolva: Softmax(XXᵀ)X két szóval">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa végigszámolva: Softmax(XXᵀ)X két szóval
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-50" class="callout-50-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Képzelj el egy 2 szavas mondatot: <strong>„halunk úszkált”</strong>. Mindkét szót egy-egy 2 számból álló sorvektor írja le, ezek alkotják az <strong><span class="math inline">\(X\)</span> mátrixot</strong>: <span class="math display">\[X = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{bmatrix} \quad\begin{matrix}\leftarrow \text{halunk } (x_1) \\ \leftarrow \text{úszkált } (x_2)\end{matrix}\]</span></p>
+<ol type="1">
+<li><p><strong>Hasonlóság (<span class="math inline">\(XX^\top\)</span>):</strong> minden szópárra kiszámoljuk a belső szorzatot: <span class="math display">\[XX^\top = \begin{bmatrix} 1 &amp; \mathbf{1} \\ \mathbf{1} &amp; 2 \end{bmatrix}\]</span> <em>(Látszik a <strong>szimmetria</strong>: „halunk · úszkált” = „úszkált · halunk” = <strong><code>1</code></strong>.)</em></p></li>
+<li><p><strong>Százalékok (soronkénti Softmax eredménye):</strong></p>
 <ul>
-<li><strong>Value (<span class="math inline">\(V\)</span>):</strong> maga a <strong>film</strong> (az információ, amit átadunk).</li>
-<li><strong>Key (<span class="math inline">\(K\)</span>):</strong> a filmről tárolt <strong>jellemzők / címkék</strong> (műfaj, szereplők).</li>
-<li><strong>Query (<span class="math inline">\(Q\)</span>):</strong> a néző <strong>kérése</strong> (<em>mit keres éppen</em>).</li>
+<li><em>halunk</em> sora (<code>[1, 1]</code>) <span class="math inline">\(\to\)</span> <strong><code>[0.50, 0.50]</code></strong> <em>(50% halunk, 50% úszkált)</em></li>
+<li><em>úszkált</em> sora (<code>[1, 2]</code>) <span class="math inline">\(\to\)</span> <strong><code>[0.27, 0.73]</code></strong> <em>(27% halunk, 73% úszkált)</em></li>
+</ul></li>
+<li><p><strong>Új, környezettel kevert szóvektorok (<span class="math inline">\(Y = AX\)</span>):</strong> a fenti százalékokkal összekeverjük a két eredeti vektort:</p>
+<ul>
+<li><em>halunk</em> új vektora: <span class="math inline">\(0.50\cdot[1, 0] + 0.50\cdot[1, 1] = \mathbf{[1.00,\; 0.50]}\)</span></li>
+<li><em>úszkált</em> új vektora: <span class="math inline">\(0.27\cdot[1, 0] + 0.73\cdot[1, 1] = \mathbf{[1.00,\; 0.73]}\)</span></li>
+</ul></li>
+</ol>
+<p><strong>Miért rossz mégis ez a megoldás?</strong></p>
+<ol type="1">
+<li><strong>Kényszerű szimmetria:</strong> a <code>halunk → úszkált</code> és az <code>úszkált → halunk</code> pontszám <strong>kötelezően ugyanaz az <code>1</code></strong>. Ha a feladat szerint az egyik szónak erősen kéne figyelnie a másikra, de fordítva nem, azt ez a képlet <strong>nem tudja kifejezni</strong>.</li>
+<li><strong>Nem tud tanulni:</strong> látod, hogy itt a <code>50%–50%</code> keverés kizárólag a két rögzített szóvektorból jött ki — <strong>nincs benne egyetlen állítható súly sem</strong>. Még 1 millió mondat után sem tudja a hálózat megtanulni, hogy mondjuk a <em>„halunk”</em> inkább <code>80%</code>-ban figyeljen az <em>„úszkált”</em>-ra, és ne csak <code>50%</code>-ban!</li>
+</ol>
+<p><em>(Pont ez a két ok, amiért a következő lépésben bevezetjük a 3 tanulható mátrixot: <span class="math inline">\(Q\)</span>, <span class="math inline">\(K\)</span> és <span class="math inline">\(V\)</span>.)</em></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="3. A megoldás: Query (Q), Key (K), Value (V)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A megoldás: Query (Q), Key (K), Value (V)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A két hibát úgy oldjuk meg, hogy <strong>három különböző szerepre</strong> bontjuk ugyanazt a szót. Képzelj el egy <strong>filmkölcsönzőt</strong>:</p>
+<ul>
+<li><strong>Value (<span class="math inline">\(V\)</span>):</strong> maga a <strong>film</strong> (az átadandó tartalom).</li>
+<li><strong>Key (<span class="math inline">\(K\)</span>):</strong> a filmről tárolt <strong>címkék / jellemzők</strong> (pl. <em>sci-fi, akció</em>).</li>
+<li><strong>Query (<span class="math inline">\(Q\)</span>):</strong> a néző <strong>kérése</strong> (<em>„egy jó sci-fit keresek!”</em>).</li>
 </ul>
-<p>A rendszer összehasonlítja a <code>Query</code>-t minden <code>Key</code>-vel, majd a legjobban illő <code>Value</code>-k súlyozott összegét adja vissza! Ehhez három <strong>tanulható súlymátrixot</strong> vezetünk be: <span class="math display">\[Q = XW^{(q)}, \qquad K = XW^{(k)}, \qquad V = XW^{(v)}\]</span></p>
-<p><strong>Skálázott önfigyelem (<em>Scaled Dot-Product Attention</em>):</strong> <span class="math display">\[\operatorname{Attention}(Q, K, V) = \operatorname{Softmax}\!\left(\frac{QK^\top}{\sqrt{D_k}}\right)V\]</span> <em>(A <span class="math inline">\(\sqrt{D_k}\)</span>-val való osztás azért kell, hogy nagy dimenziónál ne szálljanak el a belső szorzatok, és <strong>stabil maradjon a tanítás</strong>.)</em></p>
+<p>A rendszer összehasonlítja a <code>Query</code>-t minden <code>Key</code>-vel, és a legjobban illő <code>Value</code>-k keverékét adja vissza!<br>
+<em>Egy mondatban ugyanez:</em> minden szónak van egy <strong>kérdése</strong> (<span class="math inline">\(Q\)</span>: <em>mit keresek a környezetben?</em>), egy <strong>címkéje</strong> (<span class="math inline">\(K\)</span>: <em>miben vagyok releváns másoknak?</em>), és egy <strong>tartalma</strong> (<span class="math inline">\(V\)</span>: <em>mit adok át, ha rám figyelnek?</em>).</p>
+<p>Ehhez 3 <strong>tanulható súlymátrixot</strong> vezetünk be: <span class="math display">\[Q = XW^{(q)}, \qquad K = XW^{(k)}, \qquad V = XW^{(v)}\]</span> Vagyis <strong>ugyanazt a szómátrixot (<span class="math inline">\(X\)</span>)</strong> három különböző súlymátrixszal szorozzuk meg — így minden szóból 3 külön „nézőpont” (egy <code>Query</code>, egy <code>Key</code> és egy <code>Value</code> vektor) készül. <em>(Mivel <span class="math inline">\(Q\)</span> és <span class="math inline">\(K\)</span> két <strong>eltérő</strong> mátrixból jön, a figyelem már <strong>nem szimmetrikus</strong>, és mindhárom mátrix <strong>tanulható</strong>!)</em></p>
+<p><strong>Honnan jönnek a <span class="math inline">\(W^{(q)}, W^{(k)}, W^{(v)}\)</span> számai? (Nem kézzel adjuk meg őket!)</strong></p>
+<ol type="1">
+<li><strong>Kezdetben véletlenek</strong> (kis véletlen számokkal indulnak, mint egy MLP réteg súlyai).</li>
+<li><strong>A hálózat megpróbálja megoldani a feladatot</strong> (pl. hiányzó szó kitalálása vagy következő szó tippelése), és megmérjük a hibáját (veszteségét).</li>
+<li><strong>A backpropagation (pl. AdamW-vel) automatikusan módosítja</strong> a <span class="math inline">\(W^{(q)}, W^{(k)}, W^{(v)}\)</span> elemeit a hiba csökkentésének irányába — így sok-sok példa után <em>maguktól megtanulják</em>, mely szavakra érdemes figyelni!</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="4. A végső képlet: Scaled Dot-Product Attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A végső képlet: Scaled Dot-Product Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[\operatorname{Attention}(Q, K, V) = \operatorname{Softmax}\!\left(\frac{QK^\top}{\sqrt{D_k}}\right)V\]</span></p>
+<p><strong>Lépésről lépésre mi történik?</strong></p>
+<ol type="1">
+<li><strong><span class="math inline">\(QK^\top\)</span>:</strong> minden szó <em>Query</em>-jét összemérjük minden szó <em>Key</em>-jével → megkapjuk a nyers figyelmi pontszámokat.</li>
+<li><strong><span class="math inline">\(/ \sqrt{D_k}\)</span>:</strong> leosztjuk a <code>Key</code>-vektorok dimenziójának gyökével (<span class="math inline">\(D_k\)</span> = egy <code>Key</code> vektor hossza). <em>Miért?</em> Nagy dimenziónál a belső szorzatok hatalmasra nőnének, a Softmax pedig szinte csak <code>0</code>-kat és <code>1</code>-et adna — ettől elhalna a gradiens. A leosztás <strong>stabilan tartja a tanítást</strong>.</li>
+<li><strong><span class="math inline">\(\operatorname{Softmax}(\dots)\)</span>:</strong> a pontszámokat <strong>0 és 1 közötti százalékokká</strong> alakítja (minden sor összege <span class="math inline">\(= 1\)</span>).</li>
+<li><strong><span class="math inline">\(\cdot V\)</span>:</strong> ezekkel a százalékokkal súlyozva összeadjuk a szavak <strong>Value</strong> vektorait → ez lesz az új, kontextusfüggő reprezentáció!</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa végigszámolva: Scaled Dot-Product Attention (halunk úszkált)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa végigszámolva: Scaled Dot-Product Attention (halunk úszkált)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-53" class="callout-53-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ugyanaz az <span class="math inline">\(X = \begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\)</span> mondat (<strong>„halunk úszkált”</strong>). A 3 tanult súlymátrixszal (<span class="math inline">\(W^{(q)}, W^{(k)}, W^{(v)}\)</span>) való szorzásból állnak elő a <code>Q</code>, <code>K</code>, <code>V</code> mátrixok (<span class="math inline">\(D_k = 2\)</span>, így <span class="math inline">\(\sqrt{D_k} = \sqrt{2} \approx 1.41\)</span>):</p>
+<ul>
+<li><span class="math inline">\(Q = XW^{(q)} = \begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\begin{bmatrix}1&amp;2\\-1&amp;-1\end{bmatrix} = \begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\)</span></li>
+<li><span class="math inline">\(K = XW^{(k)} = \begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\begin{bmatrix}0&amp;1\\2&amp;0\end{bmatrix} = \begin{bmatrix}0&amp;1\\2&amp;1\end{bmatrix}\)</span></li>
+<li><span class="math inline">\(V = XW^{(v)} = \begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0\\-1&amp;2\end{bmatrix} = \begin{bmatrix}1&amp;0\\0&amp;2\end{bmatrix}\)</span></li>
+</ul>
+<p><em>(Mindháromban az 1. sor <strong>halunk</strong>, a 2. sor <strong>úszkált</strong>.)</em></p>
+<ol type="1">
+<li><p><strong>Nyers figyelmi pontszámok (<span class="math inline">\(QK^\top\)</span>):</strong> <span class="math display">\[QK^\top = \begin{bmatrix} 2 &amp; \mathbf{4} \\ \mathbf{1} &amp; 1 \end{bmatrix}\]</span> <em>(Máris látszik a nagy különbség a naívhoz képest: <strong>nem szimmetrikus!</strong> A „halunk → úszkált” <strong><code>4</code></strong>, míg az „úszkált → halunk” csak <strong><code>1</code></strong>.)</em></p></li>
+<li><p><strong>Skálázás (<span class="math inline">\(/ \sqrt{2} \approx 1.41\)</span>):</strong><br>
+Leosztjuk a számokat, hogy ne legyenek túl nagyok a Softmax előtt: <span class="math display">\[\frac{QK^\top}{\sqrt{2}} \approx \begin{bmatrix} 1.41 &amp; 2.83 \\ 0.71 &amp; 0.71 \end{bmatrix}\]</span></p></li>
+<li><p><strong>Százalékok (soronkénti Softmax eredménye):</strong></p>
+<ul>
+<li><em>halunk</em> sora (<code>[1.41, 2.83]</code>) <span class="math inline">\(\to\)</span> <strong><code>[0.20, 0.80]</code></strong> <em>(<strong>80%-ban</strong> az „úszkált”-ra figyel!)</em></li>
+<li><em>úszkált</em> sora (<code>[0.71, 0.71]</code>) <span class="math inline">\(\to\)</span> <strong><code>[0.50, 0.50]</code></strong> <em>(50%–50%)</em></li>
+</ul></li>
+<li><p><strong>Új szóvektorok (<span class="math inline">\(A \cdot V\)</span>):</strong> a fenti százalékokkal összekeverjük a <code>V</code> (Value) sorokat:</p>
+<ul>
+<li><em>halunk</em> új vektora: <span class="math inline">\(0.20\cdot[1, 0] + 0.80\cdot[0, 2] = \mathbf{[0.20,\; 1.60]}\)</span></li>
+<li><em>úszkált</em> új vektora: <span class="math inline">\(0.50\cdot[1, 0] + 0.50\cdot[0, 2] = \mathbf{[0.50,\; 1.00]}\)</span></li>
+</ul></li>
+</ol>
+<p><strong>Miért jobb ez, mint a naív megoldás?</strong><br>
+Mert itt <strong>„halunk” 80%-ban tud figyelni az „úszkált”-ra</strong> anélkül, hogy „úszkált”-nak is ugyanennyire kéne visszafigyelnie — és a <span class="math inline">\(W^{(q)}, W^{(k)}, W^{(v)}\)</span> mátrixokon keresztül a hálózat <strong>megtanulja</strong>, pontosan milyen arányt állítson be!</p>
+</div>
 </div>
 </div>
 <div class="nh-card" style="max-width:740px;">
@@ -7691,211 +7878,879 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </section>
 </section>
-<section id="a-transzformer-blokk-felépítése" class="level2">
-<h2 data-anchor-id="a-transzformer-blokk-felépítése">A transzformer blokk felépítése</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="Egy teljes Encoder-blokk 4 építőköve">
+<section id="a-transzformer-felépítése" class="level2">
+<h2 data-anchor-id="a-transzformer-felépítése">A transzformer felépítése</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Mi az Encoder és mi a Decoder?">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Egy teljes Encoder-blokk 4 építőköve
+<span class="screen-reader-only">Note</span>Mi az Encoder és mi a Decoder?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A bemenetből indulva minden blokk ugyanezen a 4 lépésen halad át:</p>
+<p>Az eredeti transzformer két fő félből áll — <strong>angol → német fordításon</strong> a legkönnyebb megérteni őket:</p>
+<ul>
+<li><strong>Encoder (<em>kódoló — „megértő”</em>):</strong> <strong>6 azonos blokk</strong> egymás után. Elolvassa a <strong>teljes angol mondatot</strong>, és kontextusfüggő vektorokká alakítja úgy, hogy minden szó ismeri a környezetét.</li>
+<li><strong>Decoder (<em>dekódoló — „író / generáló”</em>):</strong> szintén <strong>6 azonos blokk</strong>. Az encoder által készített vektorokból <strong>egyesével, szóról szóra</strong> állítja elő a német fordítást.</li>
+</ul>
+</div>
+</div>
+<section id="az-encoder-blokk-4-építőköve-lépésről-lépésre" class="level3">
+<h3 data-anchor-id="az-encoder-blokk-4-építőköve-lépésről-lépésre">Az Encoder-blokk 4 építőköve (lépésről lépésre)</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="1. Pozíciós kódolás (Positional Encoding) — hol áll a szó?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pozíciós kódolás (Positional Encoding) — hol áll a szó?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mivel a transzformer <strong>egyszerre</strong> dolgozza fel az összes szót, magától nem tudná a sorrendet — neki <em>„A <strong>kutya</strong> megharapta a <strong>postást</strong>.”</em> és <em>„A <strong>postás</strong> megharapta a <strong>kutyát</strong>.”</em> ugyanaz lenne.<br>
+Ezért minden <span class="math inline">\(x_n\)</span> szóvektorhoz hozzáadunk egy <strong>„sorszám-vektort” (<span class="math inline">\(r_n\)</span>)</strong>: <span class="math display">\[\tilde{x}_n = x_n + r_n\]</span> (A Vaswani-cikkben eltérő frekvenciájú <span class="math inline">\(\sin / \cos\)</span> függvények adják meg)</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa (1/4): „I love cats” pozícióval">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa (1/4): „I love cats” pozícióval
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-57" class="callout-57-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Legyen a 3 angol szó vektora: <strong><code>I</code></strong> <span class="math inline">\(= [1.0,\; 0.0]\)</span>, <strong><code>love</code></strong> <span class="math inline">\(= [0.5,\; 1.0]\)</span>, <strong><code>cats</code></strong> <span class="math inline">\(= [0.0,\; 1.0]\)</span>. Hozzáadunk egy egyszerű sorszám-vektort (pl. 1. szó <span class="math inline">\(+[0.1, 0.0]\)</span>, 2. szó <span class="math inline">\(+[0.2, 0.1]\)</span>, 3. szó <span class="math inline">\(+[0.3, 0.2]\)</span>):</p>
+<ul>
+<li><strong><code>I</code></strong> <span class="math inline">\(\to [1.0, 0.0] + [0.1, 0.0] = \mathbf{[1.1,\; 0.0]}\)</span></li>
+<li><strong><code>love</code></strong> <span class="math inline">\(\to [0.5, 1.0] + [0.2, 0.1] = \mathbf{[0.7,\; 1.1]}\)</span></li>
+<li><strong><code>cats</code></strong> <span class="math inline">\(\to [0.0, 1.0] + [0.3, 0.2] = \mathbf{[0.3,\; 1.2]}\)</span></li>
+</ul>
+<p>Most már minden szó „emlékszik”, hanyadik helyen áll a mondatban!</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="2. Multi-Head Self-Attention — beszélgetnek a szavak">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Multi-Head Self-Attention — beszélgetnek a szavak
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A szavak több <strong>párhuzamos fejjel (<em>multi-head</em>)</strong> figyelik egymást: pl. az 1. fej azt keresi, <strong>ki csinálta a cselekvést</strong> (<em>„kutya” ↔︎ „megharapta”</em>), a 2. fej pedig azt, <strong>mire utal egy névmás</strong> (<em>„ő” ↔︎ „Péter”</em>). A fejek kimeneteit összeragasztjuk → ez lesz az <span class="math inline">\(Y(X)\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa (2/4): Mit figyel meg a 2 fej az „I love cats” mondaton?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa (2/4): Mit figyel meg a 2 fej az „I love cats” mondaton?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-59" class="callout-59-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>1. fej (alany–ige):</strong> a <strong><code>love</code></strong> szó erősen figyel az <strong><code>I</code></strong> szóra (<code>65%</code>), hogy tudja, <em>ki</em> szeret.</li>
+<li><strong>2. fej (ige–tárgy):</strong> a <strong><code>love</code></strong> szó erősen figyel a <strong><code>cats</code></strong> szóra (<code>70%</code>), hogy tudja, <em>mit</em> szeret.</li>
+</ul>
+<p>A két fej kimenetét összefűzzük, így a <strong><code>love</code></strong> új vektora már hordozza, hogy <em>„én szeretem a macskákat”</em> — ez az <span class="math inline">\(Y(X)\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="3. Add &amp; Norm — ne vesszen el semmi, és maradjon stabil">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Add &amp; Norm — ne vesszen el semmi, és maradjon stabil
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[Z = \operatorname{LayerNorm}\bigl(\underbrace{Y(X) + X}_{\text{Add}}\bigr)\]</span></p>
+<ul>
+<li><strong>Add (reziduális kapcsolat):</strong> az új eredményhez hozzáadjuk az <strong>eredeti bemenetet (<span class="math inline">\(X\)</span>)</strong> — mintha a tankönyvre ceruzával jegyzetelnél ahelyett, hogy kidobnád. Így nem felejti el az eredeti jelentést, és a tanítás is stabilabb.</li>
+<li><strong>Norm (<code>LayerNorm</code>):</strong> normalizálja a számokat, hogy ne szálljanak el se túl nagyra, se túl kicsire.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa (3/4): Add &amp; Norm a „love” szóra">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa (3/4): Add &amp; Norm a „love” szóra
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-61" class="callout-61-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Eredeti pozíciós vektor: <code>x = [0.7, 1.1]</code></li>
+<li>Attention által kiszámolt új infó: <code>y = [0.5, 0.9]</code></li>
+<li><strong>Add:</strong> <code>[0.7 + 0.5, 1.1 + 0.9] = [1.2, 2.0]</code> <em>(megmaradt az eredeti is, plusz rárakódott a kontextus!)</em></li>
+<li><strong>Norm (<code>LayerNorm</code>):</strong> a számokat átlag <span class="math inline">\(0\)</span>, szórás <span class="math inline">\(1\)</span> körüli tartományba skálázza → <strong><code>[-1.0, +1.0]</code></strong>. Így egyik réteg után sem robbannak fel a számok.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="4. Feed-Forward háló (MLP) + Add &amp; Norm — feldolgozás">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Feed-Forward háló (MLP) + Add &amp; Norm — feldolgozás
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Az attention főleg összekeverte a szavak információját; utána <strong>minden szó külön-külön</strong> átmegy egy kis 2 rétegű MLP-n (ReLU aktivációval), hogy nemlineárisan „megeméssze” azt (pl. <em>halunk + akvárium + úszkált</em> → <em>állat / vízi élőlény</em>): <span class="math display">\[\operatorname{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2, \qquad \tilde{X} = \operatorname{LayerNorm}\bigl(\operatorname{MLP}(Z) + Z\bigr)\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa (4/4): MLP feldolgozás az Encoder végén">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa (4/4): MLP feldolgozás az Encoder végén
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-63" class="callout-63-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Az <strong><code>I</code></strong>, <strong><code>love</code></strong> és <strong><code>cats</code></strong> vektorai <strong>egymástól függetlenül</strong> átmennek ugyanazon a kis 2 rétegű MLP-n. Például a <strong><code>cats</code></strong> vektor ekkor már nemcsak azt tudja, hogy „macskák”, hanem azt is, hogy <em>tárgyesetű többesszám</em> a <em>love</em> ige után — ez a kész reprezentáció megy tovább a következő Encoder-blokkba (vagy a Decoderbe <strong>K, V</strong>-ként)!</p>
+</div>
+</div>
+</div>
+<div class="nh-card" style="max-width:780px;">
+  <div class="nh-top">
+    <div class="nh-title">Encoder felépítése és működése („I love cats”)</div>
+    <div id="enc_badge" class="nh-badge">1 / 5</div>
+  </div>
+  <canvas id="enc_cv" class="nh-cv" width="740" height="430"></canvas>
+  <div class="nh-step-bar" style="flex-direction:column; align-items:stretch; gap:2px; padding:7px 12px; margin-top:7px;">
+    <strong id="enc_lbl" style="font-size:12px;"></strong>
+    <span id="enc_sub" class="nh-mono" style="font-size:10.8px; opacity:0.9;"></span>
+  </div>
+  <div class="nh-controls">
+    <button id="enc_play" class="nh-btn" type="button">Szünet</button>
+    <button id="enc_prev" class="nh-btn-sec" type="button">◀</button>
+    <button id="enc_next" class="nh-btn-sec" type="button">▶</button>
+    <button id="enc_reset" class="nh-btn-sec" type="button">Újra</button>
+    <input id="enc_slider" type="range" min="0" max="4" value="0">
+    <span id="enc_step" class="nh-mono">1 / 5</span>
+  </div>
+</div>
+<script>
+(function () {
+  const cv = document.getElementById("enc_cv"), ctx = cv.getContext("2d");
+  const badge = document.getElementById("enc_badge"), lbl = document.getElementById("enc_lbl");
+  const subEl = document.getElementById("enc_sub"), playBtn = document.getElementById("enc_play");
+  const slider = document.getElementById("enc_slider"), stepLbl = document.getElementById("enc_step");
+
+  const W = cv.width, H = cv.height;
+  const stages = [
+    {
+      badge: "1. Embedding", dur: 2700,
+      lbl: "1. Inputs → Input Embedding",
+      sub: "A 3 szóból vektorok készülnek: [I, love, cats] → 3 db D-dimenziós vektor",
+      sideTitle: "1. Input Embedding",
+      sideLines: ["„I”    →  [1.0, 0.0]", "„love” →  [0.5, 1.0]", "„cats” →  [0.0, 1.0]"]
+    },
+    {
+      badge: "2. Pozíció ⊕", dur: 2800,
+      lbl: "2. Positional Encoding (szinusz/koszinusz) hozzáadása (⊕)",
+      sub: "Minden szóvektorhoz hozzáadjuk a sorszámát: x̃ₙ = xₙ + rₙ",
+      sideTitle: "2. + Pozíció (⊕)",
+      sideLines: ["„I”    + #1 → [1.1, 0.0]", "„love” + #2 → [0.7, 1.1]", "„cats” + #3 → [0.3, 1.2]"]
+    },
+    {
+      badge: "3. Attention", dur: 3200,
+      lbl: "3. Multi-Head Attention (Q, K, V szétágazás) + Add & Norm",
+      sub: "A 3 ág (Q, K, V) összeveti a szavakat, a bal reziduális ág (+X) megőrzi az eredetit",
+      sideTitle: "3. Multi-Head + Add & Norm",
+      sideLines: ["1. fej: love ↔ I (alany)", "2. fej: love ↔ cats (tárgy)", "Add & Norm: LayerNorm(Y + X)"]
+    },
+    {
+      badge: "4. Feed Forward", dur: 3000,
+      lbl: "4. Feed Forward (MLP) + Add & Norm",
+      sub: "Minden szóvektor külön átmegy a 2 rétegű MLP-n, majd jön a 2. reziduális ág + Norm",
+      sideTitle: "4. Feed Forward + Add & Norm",
+      sideLines: ["Minden szó külön MLP-n:", "FFN(x) = max(0, xW₁+b₁)W₂+b₂", "Add & Norm: LayerNorm(MLP(Z)+Z)"]
+    },
+    {
+      badge: "5. Kimenet ✓", dur: 3200,
+      lbl: "5. N× blokk után kész az Encoder kimenete (H_enc) ✓",
+      sub: "3 kontextusfüggő „okos” vektor: [h(I), h(love), h(cats)] → kész a Decoderhez / BERT-hez!",
+      sideTitle: "5. Kész kimenet (N× után)",
+      sideLines: ["h(I)    ✓  (alany kontextus)", "h(love) ✓  (I + cats infóval)", "h(cats) ✓  (tárgy kontextus)"]
+    }
+  ];
+  let cur = 0, playing = true, t0 = performance.now();
+  const isDark = () => document.documentElement.classList.contains("dark-theme");
+  const ease = p => p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2;
+
+  function rr(x, y, w, h, r, fill, stroke, lw = 1.6) {
+    ctx.beginPath(); ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h); ctx.lineTo(x+r, y+h);
+    ctx.quadraticCurveTo(x, y+h, x, y+h-r); ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  }
+  function arrowHead(x, y, dir, col) {
+    ctx.fillStyle = col; ctx.beginPath();
+    if (dir === "up") { ctx.moveTo(x, y); ctx.lineTo(x-4.5, y+7); ctx.lineTo(x+4.5, y+7); }
+    else if (dir === "right") { ctx.moveTo(x, y); ctx.lineTo(x-7, y-4.5); ctx.lineTo(x-7, y+4.5); }
+    ctx.closePath(); ctx.fill();
+  }
+  function orb(x, y, r, col) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r*2.7);
+    g.addColorStop(0, col); g.addColorStop(0.45, col+"88"); g.addColorStop(1, col+"00");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r*2.7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, r*0.5, 0, Math.PI*2); ctx.fill();
+  }
+  function polyPt(pts, t) {
+    let lens = [], tot = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const d = Math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]);
+      lens.push(d); tot += d;
+    }
+    let target = t * tot;
+    for (let i = 0; i < lens.length; i++) {
+      if (target <= lens[i] || i === lens.length - 1) {
+        const f = lens[i] > 0 ? target / lens[i] : 0;
+        return [pts[i][0] + (pts[i+1][0]-pts[i][0])*f, pts[i][1] + (pts[i+1][1]-pts[i][1])*f];
+      }
+      target -= lens[i];
+    }
+    return pts[pts.length - 1];
+  }
+  function ui() {
+    const s = stages[cur]; badge.textContent = s.badge; lbl.textContent = s.lbl;
+    subEl.textContent = s.sub; slider.value = cur; stepLbl.textContent = `${cur+1} / 5`;
+    badge.className = "nh-badge" + (cur === 4 ? " ok" : "");
+  }
+
+  function draw(now) {
+    const dk = isDark(), p = ease(Math.min(1, (now - t0) / 1450));
+    const bg = dk ? "#0f151d" : "#fbf8f3", pan = dk ? "#161e29" : "#f3efe8";
+    const bd = dk ? "#334155" : "#4b3e36", txt = dk ? "#e6edf3" : "#261c17", sub = dk ? "#94a3b8" : "#6b5a50";
+    const lineCol = dk ? "#94a3b8" : "#3a2e28";
+
+    // Vaswani ihletésű színek (világos és sötét módban is harmonikusak)
+    const cEmb = dk ? "#3b2329" : "#f9dcdc", cEmbBd = dk ? "#f87171" : "#c25959";
+    const cAtt = dk ? "#3d2c1b" : "#fde3c2", cAttBd = dk ? "#fb923c" : "#c97422";
+    const cAN  = dk ? "#35361d" : "#f2f1c2", cANBd  = dk ? "#eab308" : "#9c9422";
+    const cFFN = dk ? "#1b3142" : "#cdeefd", cFFNBd = dk ? "#58a6ff" : "#2b7cb3";
+    const cOk  = dk ? "#4ade80" : "#16a34a";
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    const cx = 248; // A Vaswani Encoder diagram középtengelye
+
+    // --- N× KÜLSŐ KERET ---
+    rr(122, 34, 218, 224, 18, pan, bd, 1.8);
+    ctx.fillStyle = txt; ctx.font = "700 13px system-ui"; ctx.textAlign = "right";
+    ctx.fillText("N×", 110, 152);
+
+    // --- NYILAK ALULRÓL FELFELÉ ---
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.8;
+
+    // Inputs -> Input Embedding
+    ctx.fillStyle = txt; ctx.font = "600 12.5px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("Inputs", cx, 412);
+    ctx.beginPath(); ctx.moveTo(cx, 396); ctx.lineTo(cx, 368); ctx.stroke();
+    arrowHead(cx, 366, "up", lineCol);
+
+    // Input Embedding doboz
+    rr(cx - 72, 322, 144, 42, 8, cEmb, cur === 0 ? cEmbBd : bd, cur === 0 ? 2.5 : 1.5);
+    ctx.fillStyle = txt; ctx.font = "600 11.5px system-ui";
+    ctx.fillText("Input", cx, 340); ctx.fillText("Embedding", cx, 355);
+
+    // Embedding -> (+)
+    ctx.beginPath(); ctx.moveTo(cx, 322); ctx.lineTo(cx, 300); ctx.stroke();
+    arrowHead(cx, 298, "up", lineCol);
+
+    // Positional Encoding (bal oldali szinusz kör) -> (+)
+    const px = cx - 58, py = 286;
+    ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI*2);
+    ctx.fillStyle = cur === 1 ? (dk ? "#1e293b" : "#fff") : bg; ctx.fill();
+    ctx.strokeStyle = cur === 1 ? cFFNBd : lineCol; ctx.lineWidth = cur === 1 ? 2.2 : 1.5; ctx.stroke();
+    // Szinuszhullám a körben
+    ctx.beginPath();
+    for (let i = -11; i <= 11; i++) {
+      const sy = py - Math.sin((i / 11) * Math.PI) * 8;
+      if (i === -11) ctx.moveTo(px + i, sy); else ctx.lineTo(px + i, sy);
+    }
+    ctx.stroke();
+    ctx.fillStyle = cur === 1 ? cFFNBd : txt; ctx.font = "600 11px system-ui"; ctx.textAlign = "right";
+    ctx.fillText("Positional", px - 22, py - 2); ctx.fillText("Encoding", px - 22, py + 12);
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(px + 16, py); ctx.lineTo(cx - 10, py); ctx.stroke();
+
+    // (+) összeadó kör
+    ctx.beginPath(); ctx.arc(cx, py, 10, 0, Math.PI*2);
+    ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = cur === 1 ? cFFNBd : lineCol; ctx.lineWidth = cur === 1 ? 2.2 : 1.6; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 5, py); ctx.lineTo(cx + 5, py); ctx.moveTo(cx, py - 5); ctx.lineTo(cx, py + 5); ctx.stroke();
+
+    // (+) -> Multi-Head Attention (3 ágú Q, K, V elágazás!)
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(cx, py - 10); ctx.lineTo(cx, 214); ctx.stroke();
+    arrowHead(cx, 212, "up", lineCol);
+    // Bal és jobb ág (Q, V)
+    ctx.beginPath();
+    ctx.moveTo(cx, 232); ctx.lineTo(cx - 46, 232); ctx.lineTo(cx - 46, 214);
+    ctx.moveTo(cx, 232); ctx.lineTo(cx + 46, 232); ctx.lineTo(cx + 46, 214);
+    ctx.stroke();
+    arrowHead(cx - 46, 212, "up", lineCol);
+    arrowHead(cx + 46, 212, "up", lineCol);
+
+    // 1. Reziduális ág (balról megkerüli a Multi-Head Attention-t -> 1. Add & Norm)
+    const res1 = [[cx, 244], [140, 244], [140, 158], [cx - 72, 158]];
+    ctx.strokeStyle = cur === 2 ? cANBd : lineCol; ctx.lineWidth = cur === 2 ? 2.2 : 1.6;
+    ctx.beginPath(); res1.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+    arrowHead(cx - 72, 158, "right", cur === 2 ? cANBd : lineCol);
+
+    // Multi-Head Attention doboz
+    rr(cx - 72, 174, 144, 38, 7, cAtt, cur === 2 ? cAttBd : bd, cur === 2 ? 2.5 : 1.5);
+    ctx.fillStyle = txt; ctx.font = "600 11px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("Multi-Head", cx, 190); ctx.fillText("Attention", cx, 204);
+
+    // 1. Add & Norm doboz
+    rr(cx - 72, 147, 144, 22, 6, cAN, cur === 2 ? cANBd : bd, cur === 2 ? 2.4 : 1.5);
+    ctx.fillStyle = txt; ctx.font = "600 10.5px system-ui";
+    ctx.fillText("Add & Norm", cx, 162);
+
+    // 1. Add & Norm -> Feed Forward
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(cx, 147); ctx.lineTo(cx, 114); ctx.stroke();
+    arrowHead(cx, 112, "up", lineCol);
+
+    // 2. Reziduális ág (balról megkerüli a Feed Forward-ot -> 2. Add & Norm)
+    const res2 = [[cx, 132], [140, 132], [140, 56], [cx - 72, 56]];
+    ctx.strokeStyle = cur === 3 ? cANBd : lineCol; ctx.lineWidth = cur === 3 ? 2.2 : 1.6;
+    ctx.beginPath(); res2.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+    arrowHead(cx - 72, 56, "right", cur === 3 ? cANBd : lineCol);
+
+    // Feed Forward doboz
+    rr(cx - 72, 74, 144, 38, 7, cFFN, cur === 3 ? cFFNBd : bd, cur === 3 ? 2.5 : 1.5);
+    ctx.fillStyle = txt; ctx.font = "600 11px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("Feed", cx, 90); ctx.fillText("Forward", cx, 104);
+
+    // 2. Add & Norm doboz
+    rr(cx - 72, 45, 144, 22, 6, cAN, cur === 3 ? cANBd : bd, cur === 3 ? 2.4 : 1.5);
+    ctx.fillStyle = txt; ctx.font = "600 10.5px system-ui";
+    ctx.fillText("Add & Norm", cx, 60);
+
+    // Kimeneti nyíl felül
+    ctx.strokeStyle = cur === 4 ? cOk : lineCol; ctx.lineWidth = cur === 4 ? 2.4 : 1.8;
+    ctx.beginPath(); ctx.moveTo(cx, 45); ctx.lineTo(cx, 16); ctx.stroke();
+    arrowHead(cx, 14, "up", cur === 4 ? cOk : lineCol);
+
+    // --- MOZGÓ FÉNYPONTOK (sima easeInOut, nulla visszaugrálás!) ---
+    if (cur === 0) {
+      const [ox, oy] = polyPt([[cx, 396], [cx, 342]], p);
+      orb(ox, oy, 5, cEmbBd);
+    } else if (cur === 1) {
+      const [ox1, oy1] = polyPt([[cx, 322], [cx, py]], p);
+      const [ox2, oy2] = polyPt([[px + 16, py], [cx, py]], p);
+      orb(ox1, oy1, 4.6, cFFNBd); orb(ox2, oy2, 4.6, cFFNBd);
+    } else if (cur === 2) {
+      const [ox, oy] = polyPt([[cx, py - 10], [cx, 158]], p);
+      const [rx, ry] = polyPt(res1, p);
+      orb(ox, oy, 4.8, cAttBd); orb(rx, ry, 4.4, cANBd);
+    } else if (cur === 3) {
+      const [ox, oy] = polyPt([[cx, 147], [cx, 56]], p);
+      const [rx, ry] = polyPt(res2, p);
+      orb(ox, oy, 4.8, cFFNBd); orb(rx, ry, 4.4, cANBd);
+    } else if (cur === 4) {
+      const [ox, oy] = polyPt([[cx, 45], [cx, 16]], p);
+      orb(ox, oy, 5.2, cOk);
+    }
+
+    // --- JOBB OLDALI ÉLŐ PÉLDA KÁRTYA ("I love cats") ---
+    const sx = 392, sy = 96, sw = 316, sh = 216;
+    rr(sx, sy, sw, sh, 12, dk ? "#161e29" : "#ffffff", cur === 4 ? cOk : bd, 1.5);
+    ctx.fillStyle = cur === 4 ? cOk : cFFNBd; ctx.font = "700 11.5px system-ui"; ctx.textAlign = "left";
+    ctx.fillText("Élő példa: „I love cats”", sx + 18, sy + 28);
+    ctx.fillStyle = txt; ctx.font = "700 13px system-ui";
+    ctx.fillText(stages[cur].sideTitle, sx + 18, sy + 56);
+
+    stages[cur].sideLines.forEach((ln, i) => {
+      const yy = sy + 76 + i * 38;
+      rr(sx + 16, yy, sw - 32, 30, 7, dk ? "#0f151d" : "#f7f1e6", dk ? "#263140" : "#e2d7c9", 1.1);
+      ctx.fillStyle = txt; ctx.font = "600 11.2px ui-monospace, Consolas, monospace"; ctx.textAlign = "left";
+      ctx.fillText(ln, sx + 28, yy + 19);
+    });
+
+    if (playing && now - t0 >= stages[cur].dur) { cur = (cur + 1) % stages.length; t0 = now; ui(); }
+    requestAnimationFrame(draw);
+  }
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Szünet" : "Lejátszás"; if (playing) t0 = performance.now(); });
+  document.getElementById("enc_prev").addEventListener("click", () => { playing = false; playBtn.textContent = "Lejátszás"; cur = Math.max(0, cur-1); t0 = performance.now(); ui(); });
+  document.getElementById("enc_next").addEventListener("click", () => { playing = false; playBtn.textContent = "Lejátszás"; cur = Math.min(4, cur+1); t0 = performance.now(); ui(); });
+  document.getElementById("enc_reset").addEventListener("click", () => { cur = 0; t0 = performance.now(); ui(); });
+  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Lejátszás"; cur = +slider.value; t0 = performance.now(); ui(); });
+  ui(); requestAnimationFrame(draw);
+})();
+</script>
+<div class="callout callout-style-default callout-note callout-titled" title="Mi az Encoder végeredménye — és hogyan kezeljük tovább?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Mi az Encoder végeredménye — és hogyan kezeljük tovább?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A 4 lépés (és mind a 6 Encoder-blokk) végén <strong>pontosan ugyanakkora mátrixot kapunk</strong>, mint ami bement (<strong><span class="math inline">\(N \times D\)</span></strong>). A <em>„I love cats”</em> példában ez <strong>3 sor</strong>, azaz <strong>minden angol szóhoz 1 db „okos”, kontextusfüggő vektor</strong> (<span class="math inline">\(H_{\text{enc}} = [h_{\text{I}},\, h_{\text{love}},\, h_{\text{cats}}]\)</span>):</p>
+<ul>
+<li><strong>Mit jelent?</strong> Most már egyik szó sem „magában” áll — a vektorukban benne van a többi szóhoz fűződő viszonyuk is (pl. <em>love</em> tudja, hogy <em>I</em> az alany és <em>cats</em> a tárgy).</li>
+<li><strong>Hogyan használjuk tovább?</strong>
+<ul>
+<li><strong>Csak Encoder esetén (pl. BERT):</strong> ezekből a vektorokból közvetlenül osztályozunk (pl. hangulatelemzés, kérdés–válasz).</li>
+<li><strong>Encoder–Decoder esetén (pl. fordítás):</strong> átadjuk a <span class="math inline">\(H_{\text{enc}}\)</span> mátrixot a Decoder <strong>Cross-Attention</strong> rétegének, amely <strong>ebből számolja ki</strong> a <code>K</code>-t és a <code>V</code>-t (<span class="math inline">\(K = H_{\text{enc}}W^{(k)}\)</span>, <span class="math inline">\(V = H_{\text{enc}}W^{(v)}\)</span> — így kap ott minden angol szó 1-1 Key-t és Value-t), miközben a <strong><code>Q</code></strong>-t (<em>„mi legyen a következő magyar szó?”</em>) a Decoder saját eddigi szavaiból készíti el!</li>
+</ul></li>
+</ul>
+</div>
+</div>
+</section>
+<section id="mit-tud-pluszban-a-decoder-blokk" class="level3">
+<h3 data-anchor-id="mit-tud-pluszban-a-decoder-blokk">Mit tud pluszban a Decoder-blokk?</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="A Decoder 2 kiegészítése">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A Decoder 2 kiegészítése
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A Decoder blokk szinte ugyanez, csak <strong>két extra résszel</strong> egészül ki:</p>
 <ol type="1">
-<li><strong>Pozíciós kódolás (<em>Positional Encoding</em>):</strong> mivel nincs benne ismétlődés (RNN) vagy konvolúció, a modell magától <strong>nem tudná a szavak sorrendjét</strong>. Ezért minden <span class="math inline">\(x_n\)</span> szóvektorhoz hozzáadunk egy helyet kódoló <span class="math inline">\(r_n\)</span> vektort: <span class="math display">\[\tilde{x}_n = x_n + r_n\]</span> <em>(A Vaswani-cikkben szinusz- és koszinuszfüggvényekkel adják meg: páros indexen <span class="math inline">\(\sin\!\bigl(n / L^{i/D}\bigr)\)</span>, páratlanon <span class="math inline">\(\cos\!\bigl(n / L^{(i-1)/D}\bigr)\)</span>, <span class="math inline">\(L = 10000\)</span>.)</em></li>
-<li><strong>Multi-Head Self-Attention:</strong> összegyűjti a környező szavak releváns információit.</li>
-<li><strong>Add &amp; Norm (reziduális kapcsolat + LayerNorm):</strong> hogy ne vesszen el az eredeti bemenet és stabil legyen a tanítás, hozzáadjuk az eredeti bemenetet és normalizáljuk: <span class="math display">\[Z = \operatorname{LayerNorm}\bigl(Y(X) + X\bigr)\]</span></li>
-<li><strong>Feed-Forward háló (MLP) + Add &amp; Norm:</strong> az attention főleg lineáris összegzés, ezért utána minden szóra külön-külön egy kétrétegű MLP-t futtatunk (ReLU aktivációval) a nemlinearitásért: <span class="math display">\[\operatorname{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2, \qquad \tilde{X} = \operatorname{LayerNorm}\bigl(\operatorname{MLP}(Z) + Z\bigr)\]</span></li>
+<li><strong>Masked Self-Attention:</strong> ugyanaz, mint az encoderben, de <strong>nem leshet előre</strong> a még meg nem született <em>jövőbeli</em> szavakra (így tud szóról szóra generálni).</li>
+<li><strong>Cross-Attention (Encoder–Decoder Attention):</strong> itt kapja meg az encoder kimenetét (<strong><span class="math inline">\(K, V\)</span></strong>), hogy fordítás közben mindig a forrásmondat megfelelő részére figyeljen.</li>
+</ol>
+<p>A legvégén egy <strong>Linear + Softmax</strong> réteg megmondja a következő szó valószínűségeit a teljes szókincsben.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa: Hogyan fordítja le a Decoder az „I love cats” mondatot?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa: Hogyan fordítja le a Decoder az „I love cats” mondatot?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-66" class="callout-66-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Beérkezik a <strong><code>&lt;START&gt;</code></strong> jel. A <strong>Cross-Attention</strong> az Encoder memóriájában a <strong><code>love</code></strong> szóra figyel → a Softmax a <strong><code>Szeretem</code></strong> szót választja (<code>89%</code>).</li>
+<li>Ez a szó visszakerül bemenetként: <strong><code>[&lt;START&gt;, Szeretem]</code></strong>. A <strong>Masked Self-Attention</strong> miatt nem leshet előre; a <strong>Cross-Attention</strong> a <strong><code>cats</code></strong> felé fordul → kijön az <strong><code>a</code></strong> (<code>92%</code>).</li>
+<li>Most <strong><code>[&lt;START&gt;, Szeretem, a]</code></strong> van bent → a <strong>Cross-Attention</strong> erősen a <strong><code>cats</code></strong> szóra figyel → kijön a <strong><code>macskákat</code></strong> (<code>94%</code>).</li>
+<li>Végül kijön az <strong><code>&lt;END&gt;</code></strong> jel, és kész a fordítás: <strong>„Szeretem a macskákat”</strong>!</li>
 </ol>
 </div>
 </div>
-<div class="nh-card" style="max-width:740px;">
+</div>
+<div class="nh-card" style="max-width:780px;">
   <div class="nh-top">
-    <div class="nh-title">Encoder-blokk lépései (animált folyamat)</div>
-    <div id="tr_badge" class="nh-badge">1. Bemenet</div>
+    <div class="nh-title">Decoder felépítése és működése („Szeretem a macskákat”)</div>
+    <div id="dec_badge" class="nh-badge">1 / 5</div>
   </div>
-  <svg id="nh_tr_svg" class="nh-svg" viewbox="0 0 680 120"></svg>
-  <div class="nh-step-bar" style="justify-content:center; padding:6px 12px; margin-top:6px;">
-    <span id="tr_lbl" class="nh-mono" style="font-size:11px;"></span>
+  <canvas id="dec_cv" class="nh-cv" width="740" height="495"></canvas>
+  <div class="nh-step-bar" style="flex-direction:column; align-items:stretch; gap:2px; padding:7px 12px; margin-top:7px;">
+    <strong id="dec_lbl" style="font-size:12px;"></strong>
+    <span id="dec_sub" class="nh-mono" style="font-size:10.8px; opacity:0.9;"></span>
+  </div>
+  <div class="nh-controls">
+    <button id="dec_play" class="nh-btn" type="button">Szünet</button>
+    <button id="dec_prev" class="nh-btn-sec" type="button">◀</button>
+    <button id="dec_next" class="nh-btn-sec" type="button">▶</button>
+    <button id="dec_reset" class="nh-btn-sec" type="button">Újra</button>
+    <input id="dec_slider" type="range" min="0" max="4" value="0">
+    <span id="dec_step" class="nh-mono">1 / 5</span>
   </div>
 </div>
 <script>
 (function () {
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.getElementById("nh_tr_svg");
-  const badge = document.getElementById("tr_badge");
-  const lbl = document.getElementById("tr_lbl");
-  const steps = [
-    { name: "Input +\nPozíció", note: "x̃ₙ = xₙ + rₙ  (szóvektor + sorrend)" },
-    { name: "Multi-Head\nAttention", note: "H párhuzamos figyelmi fej (Q, K, V)" },
-    { name: "Add &\nNorm", note: "Z = LayerNorm(Y(X) + X)" },
-    { name: "Feed-Forward\n(MLP)", note: "FFN(x) = max(0, xW₁ + b₁)W₂ + b₂" },
-    { name: "Add &\nNorm", note: "X̃ = LayerNorm(MLP(Z) + Z)" }
+  const cv = document.getElementById("dec_cv"), ctx = cv.getContext("2d");
+  const badge = document.getElementById("dec_badge"), lbl = document.getElementById("dec_lbl");
+  const subEl = document.getElementById("dec_sub"), playBtn = document.getElementById("dec_play");
+  const slider = document.getElementById("dec_slider"), stepLbl = document.getElementById("dec_step");
+
+  const W = cv.width, H = cv.height;
+  const stages = [
+    {
+      badge: "1. Input + ⊕", dur: 2900,
+      lbl: "1. Eddigi kimenet → Output Embedding + Positional Encoding (⊕)",
+      sub: "Bemenet: [<START>, Szeretem]  —  minden eddigi szó kap sorszámot",
+      sideTitle: "1. Eddigi kimenet + Pozíció",
+      sideLines: ["<START>  + #1", "Szeretem + #2", "(jobbra tolva lépnek be)"],
+      probs: null
+    },
+    {
+      badge: "2. Masked Att.", dur: 3100,
+      lbl: "2. Masked Multi-Head Attention + Add & Norm",
+      sub: "Csak a balra lévő (múltbeli) szavakra figyelhet — a jövő maszkolva!",
+      sideTitle: "2. Masked Self-Attention",
+      sideLines: ["<START>  → csak <START>-ot lát", "Szeretem → látja <START>-ot", "A jövőbeli szavak: ✕ tiltva"],
+      probs: null
+    },
+    {
+      badge: "3. Cross-Att.", dur: 3300,
+      lbl: "3. Multi-Head Cross-Attention (K, V az Encoderből) + Add & Norm",
+      sub: "Balról érkezik K, V („I love cats”), alulról Q („Szeretem”) → a „cats”-re figyel!",
+      sideTitle: "3. Cross-Attention (K, V ← Enc)",
+      sideLines: ["Q (Decoder): mit mondjak most?", "K, V (Encoder): [I, love, cats]", "Erős fókusz → „cats” ✓"],
+      probs: null
+    },
+    {
+      badge: "4. Feed Forward", dur: 2900,
+      lbl: "4. Feed Forward (MLP) + Add & Norm",
+      sub: "Minden szóvektor külön átmegy a 2 rétegű MLP-n, + reziduális ág",
+      sideTitle: "4. Feed Forward + Add & Norm",
+      sideLines: ["FFN(x) = max(0, xW₁+b₁)W₂+b₂", "Add & Norm: LayerNorm(MLP+Z)", "Kész a belső reprezentáció"],
+      probs: null
+    },
+    {
+      badge: "5. Softmax ✓", dur: 3800,
+      lbl: "5. Linear + Softmax → kiválasztja a következő szót („macskákat”)",
+      sub: "A kimenet visszakerül bemenetként a következő körre: „Szeretem a macskákat” ✓",
+      sideTitle: "5. Linear + Softmax esélyek",
+      sideLines: null,
+      probs: [["macskákat", 0.94], ["kutyákat", 0.04], ["halakat", 0.02]]
+    }
   ];
-  let cur = 0;
+  let cur = 0, playing = true, t0 = performance.now();
+  const isDark = () => document.documentElement.classList.contains("dark-theme");
+  const ease = p => p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2;
 
-  const el = (tag, attrs) => {
-    const n = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
-    svg.appendChild(n); return n;
-  };
-
-  function draw() {
-    svg.innerHTML = "";
-    const dark = document.documentElement.classList.contains("dark-theme");
-    const txt = dark ? "#dfe6ee" : "#342721";
-    const sub = dark ? "#94a3b8" : "#6b5a50";
-    const acc = dark ? "#58a6ff" : "#8e5a23";
-    const hiBg = dark ? "rgba(88,166,255,0.20)" : "rgba(142,90,35,0.14)";
-    const boxBg = dark ? "#19202a" : "#ffffff";
-    const bd = dark ? "#262e3a" : "#e2d7c9";
-
-    const defs = el("defs");
-    const m = document.createElementNS(NS, "marker");
-    m.setAttribute("id", "trArr"); m.setAttribute("viewBox", "0 0 10 10");
-    m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
-    m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
-    m.setAttribute("orient", "auto");
-    const mp = document.createElementNS(NS, "path");
-    mp.setAttribute("d", "M0 1 L10 5 L0 9 z"); mp.setAttribute("fill", acc);
-    m.appendChild(mp); defs.appendChild(m);
-
-    steps.forEach((st, i) => {
-      const bx = 14 + i * 133, isC = (i === cur);
-      el("rect", { x: bx, y: 26, width: 112, height: 64, rx: 10, fill: isC ? hiBg : boxBg, stroke: isC ? acc : bd, "stroke-width": isC ? 2.4 : 1.3 });
-      const lines = st.name.split("\n");
-      lines.forEach((ln, li) => {
-        const t = el("text", { x: bx + 56, y: 54 + li * 16, "text-anchor": "middle", "font-size": 10.6, "font-weight": isC ? 700 : 600, fill: isC ? acc : txt });
-        t.textContent = ln;
-      });
-      if (i < steps.length - 1) {
-        el("line", { x1: bx + 114, y1: 58, x2: bx + 130, y2: 58, stroke: acc, "stroke-width": 1.8, "marker-end": "url(#trArr)" });
-      }
-    });
-
-    // Reziduális ugrás ív (felül, halványan)
-    el("path", { d: "M 203 26 Q 270 4 336 26", fill: "none", stroke: sub, "stroke-width": 1.2, "stroke-dasharray": "4,3", opacity: 0.7 });
-    el("path", { d: "M 469 26 Q 536 4 602 26", fill: "none", stroke: sub, "stroke-width": 1.2, "stroke-dasharray": "4,3", opacity: 0.7 });
-
-    badge.textContent = `${cur + 1} / 5`;
-    lbl.textContent = steps[cur].note;
+  function rr(x, y, w, h, r, fill, stroke, lw = 1.6) {
+    ctx.beginPath(); ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h); ctx.lineTo(x+r, y+h);
+    ctx.quadraticCurveTo(x, y+h, x, y+h-r); ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
   }
-  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  draw();
-  setInterval(() => { cur = (cur + 1) % steps.length; draw(); }, 1800);
+  function arrowHead(x, y, dir, col) {
+    ctx.fillStyle = col; ctx.beginPath();
+    if (dir === "up") { ctx.moveTo(x, y); ctx.lineTo(x-4.5, y+7); ctx.lineTo(x+4.5, y+7); }
+    else if (dir === "left") { ctx.moveTo(x, y); ctx.lineTo(x+7, y-4.5); ctx.lineTo(x+7, y+4.5); }
+    else if (dir === "right") { ctx.moveTo(x, y); ctx.lineTo(x-7, y-4.5); ctx.lineTo(x-7, y+4.5); }
+    ctx.closePath(); ctx.fill();
+  }
+  function orb(x, y, r, col) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r*2.7);
+    g.addColorStop(0, col); g.addColorStop(0.45, col+"88"); g.addColorStop(1, col+"00");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r*2.7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, r*0.5, 0, Math.PI*2); ctx.fill();
+  }
+  function polyPt(pts, t) {
+    let lens = [], tot = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const d = Math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]);
+      lens.push(d); tot += d;
+    }
+    let target = t * tot;
+    for (let i = 0; i < lens.length; i++) {
+      if (target <= lens[i] || i === lens.length - 1) {
+        const f = lens[i] > 0 ? target / lens[i] : 0;
+        return [pts[i][0] + (pts[i+1][0]-pts[i][0])*f, pts[i][1] + (pts[i+1][1]-pts[i][1])*f];
+      }
+      target -= lens[i];
+    }
+    return pts[pts.length - 1];
+  }
+  function ui() {
+    const s = stages[cur]; badge.textContent = s.badge; lbl.textContent = s.lbl;
+    subEl.textContent = s.sub; slider.value = cur; stepLbl.textContent = `${cur+1} / 5`;
+    badge.className = "nh-badge" + (cur === 4 ? " ok" : "");
+  }
+
+  function draw(now) {
+    const dk = isDark(), p = ease(Math.min(1, (now - t0) / 1450));
+    const bg = dk ? "#0f151d" : "#fbf8f3", pan = dk ? "#161e29" : "#f3efe8";
+    const bd = dk ? "#334155" : "#4b3e36", txt = dk ? "#e6edf3" : "#261c17", sub = dk ? "#94a3b8" : "#6b5a50";
+    const lineCol = dk ? "#94a3b8" : "#3a2e28";
+
+    // Vaswani színek (világos + sötét mód)
+    const cEmb = dk ? "#3b2329" : "#f9dcdc", cEmbBd = dk ? "#f87171" : "#c25959";
+    const cAtt = dk ? "#3d2c1b" : "#fde3c2", cAttBd = dk ? "#fb923c" : "#c97422";
+    const cCrs = dk ? "#2f2247" : "#ebe0ff", cCrsBd = dk ? "#a78bfa" : "#7c3aed";
+    const cAN  = dk ? "#35361d" : "#f2f1c2", cANBd  = dk ? "#eab308" : "#9c9422";
+    const cFFN = dk ? "#1b3142" : "#cdeefd", cFFNBd = dk ? "#58a6ff" : "#2b7cb3";
+    const cLin = dk ? "#2a273d" : "#e5e1f5", cLinBd = dk ? "#a78bfa" : "#6d5fb3";
+    const cSm  = dk ? "#183928" : "#d3f2dd", cSmBd  = dk ? "#4ade80" : "#16a34a";
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    const cx = 228; // Vaswani Decoder középtengelye
+
+    // --- N× KÜLSŐ KERET ---
+    rr(128, 114, 224, 242, 18, pan, bd, 1.8);
+    ctx.fillStyle = txt; ctx.font = "700 13px system-ui"; ctx.textAlign = "left";
+    ctx.fillText("N×", 362, 238);
+
+    // --- ALJA: Outputs (shifted right) -> Output Embedding -> (+) ---
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.7;
+    ctx.fillStyle = txt; ctx.font = "600 11.5px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("Outputs (shifted right)", cx, 480);
+    ctx.beginPath(); ctx.moveTo(cx, 466); ctx.lineTo(cx, 444); ctx.stroke();
+    arrowHead(cx, 442, "up", lineCol);
+
+    rr(cx - 72, 404, 144, 36, 8, cEmb, cur === 0 ? cEmbBd : bd, cur === 0 ? 2.5 : 1.5);
+    ctx.fillStyle = txt; ctx.font = "600 11px system-ui";
+    ctx.fillText("Output Embedding", cx, 426);
+
+    ctx.beginPath(); ctx.moveTo(cx, 404); ctx.lineTo(cx, 386); ctx.stroke();
+    arrowHead(cx, 384, "up", lineCol);
+
+    // Positional Encoding (jobb oldalon) -> (+)
+    const py = 374, px = cx + 56;
+    ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI*2);
+    ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = cur === 0 ? cFFNBd : lineCol; ctx.lineWidth = cur === 0 ? 2.1 : 1.5; ctx.stroke();
+    ctx.beginPath();
+    for (let i = -9; i <= 9; i++) {
+      const sy = py - Math.sin((i / 9) * Math.PI) * 7;
+      if (i === -9) ctx.moveTo(px + i, sy); else ctx.lineTo(px + i, sy);
+    }
+    ctx.stroke();
+    ctx.fillStyle = cur === 0 ? cFFNBd : txt; ctx.font = "600 10.5px system-ui"; ctx.textAlign = "left";
+    ctx.fillText("Positional", px + 20, py - 2); ctx.fillText("Encoding", px + 20, py + 11);
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(px - 14, py); ctx.lineTo(cx + 9, py); ctx.stroke();
+
+    // (+) összeadó
+    ctx.beginPath(); ctx.arc(cx, py, 9, 0, Math.PI*2);
+    ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = cur === 0 ? cFFNBd : lineCol; ctx.lineWidth = cur === 0 ? 2.1 : 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 4.5, py); ctx.lineTo(cx + 4.5, py); ctx.moveTo(cx, py - 4.5); ctx.lineTo(cx, py + 4.5); ctx.stroke();
+
+    // --- 1. BLOKK: Masked Multi-Head Attention + Add & Norm ---
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.moveTo(cx, py - 9); ctx.lineTo(cx, 326); ctx.stroke();
+    arrowHead(cx, 324, "up", lineCol);
+    ctx.beginPath();
+    ctx.moveTo(cx, 340); ctx.lineTo(cx - 44, 340); ctx.lineTo(cx - 44, 326);
+    ctx.moveTo(cx, 340); ctx.lineTo(cx + 44, 340); ctx.lineTo(cx + 44, 326);
+    ctx.stroke();
+    arrowHead(cx - 44, 324, "up", lineCol); arrowHead(cx + 44, 324, "up", lineCol);
+
+    const res1 = [[cx, 348], [336, 348], [336, 281], [cx + 72, 281]];
+    ctx.strokeStyle = cur === 1 ? cANBd : lineCol; ctx.lineWidth = cur === 1 ? 2.1 : 1.5;
+    ctx.beginPath(); res1.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+    arrowHead(cx + 72, 281, "left", cur === 1 ? cANBd : lineCol);
+
+    rr(cx - 72, 294, 144, 30, 7, cAtt, cur === 1 ? cAttBd : bd, cur === 1 ? 2.4 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 9.6px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("Masked Multi-Head", cx, 307); ctx.fillText("Attention", cx, 319);
+
+    rr(cx - 72, 271, 144, 20, 6, cAN, cur === 1 ? cANBd : bd, cur === 1 ? 2.2 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 9.8px system-ui"; ctx.fillText("Add & Norm", cx, 284);
+
+    // --- 2. BLOKK: Cross-Attention (K, V balról az Encoderből!) + Add & Norm ---
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.moveTo(cx, 271); ctx.lineTo(cx + 44, 271); ctx.moveTo(cx + 44, 260); ctx.lineTo(cx + 44, 250); ctx.stroke();
+    // Tiszta Q ág felfelé a jobb oldalra
+    ctx.beginPath(); ctx.moveTo(cx, 271); ctx.lineTo(cx, 259); ctx.lineTo(cx + 44, 259); ctx.lineTo(cx + 44, 250); ctx.stroke();
+    arrowHead(cx + 44, 248, "up", lineCol);
+
+    // Balról bejövő K, V ágak az Encoderből!
+    const kvCol = cur === 2 ? cCrsBd : lineCol;
+    const kvPath = [[22, 259], [cx - 44, 259], [cx - 44, 250]];
+    ctx.strokeStyle = kvCol; ctx.lineWidth = cur === 2 ? 2.3 : 1.6;
+    ctx.beginPath();
+    ctx.moveTo(22, 259); ctx.lineTo(cx - 44, 259); ctx.lineTo(cx - 44, 250);
+    ctx.moveTo(cx - 44, 259); ctx.lineTo(cx, 259); ctx.lineTo(cx, 250);
+    ctx.stroke();
+    arrowHead(cx - 44, 248, "up", kvCol); arrowHead(cx, 248, "up", kvCol);
+    ctx.fillStyle = kvCol; ctx.font = "700 9.5px system-ui"; ctx.textAlign = "left";
+    ctx.fillText("Encoder", 22, 242); ctx.fillText("K, V →", 22, 254);
+
+    const res2 = [[cx, 265], [336, 265], [336, 206], [cx + 72, 206]];
+    ctx.strokeStyle = cur === 2 ? cANBd : lineCol; ctx.lineWidth = cur === 2 ? 2.1 : 1.5;
+    ctx.beginPath(); res2.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+    arrowHead(cx + 72, 206, "left", cur === 2 ? cANBd : lineCol);
+
+    rr(cx - 72, 219, 144, 29, 7, cCrs, cur === 2 ? cCrsBd : bd, cur === 2 ? 2.4 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 9.6px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("Multi-Head", cx, 231); ctx.fillText("Cross-Attention", cx, 243);
+
+    rr(cx - 72, 196, 144, 20, 6, cAN, cur === 2 ? cANBd : bd, cur === 2 ? 2.2 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 9.8px system-ui"; ctx.fillText("Add & Norm", cx, 209);
+
+    // --- 3. BLOKK: Feed Forward + Add & Norm ---
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.moveTo(cx, 196); ctx.lineTo(cx, 174); ctx.stroke();
+    arrowHead(cx, 172, "up", lineCol);
+
+    const res3 = [[cx, 186], [336, 186], [336, 132], [cx + 72, 132]];
+    ctx.strokeStyle = cur === 3 ? cANBd : lineCol; ctx.lineWidth = cur === 3 ? 2.1 : 1.5;
+    ctx.beginPath(); res3.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+    arrowHead(cx + 72, 132, "left", cur === 3 ? cANBd : lineCol);
+
+    rr(cx - 72, 145, 144, 27, 7, cFFN, cur === 3 ? cFFNBd : bd, cur === 3 ? 2.4 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 10.2px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("Feed Forward", cx, 162);
+
+    rr(cx - 72, 122, 144, 20, 6, cAN, cur === 3 ? cANBd : bd, cur === 3 ? 2.2 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 9.8px system-ui"; ctx.fillText("Add & Norm", cx, 135);
+
+    // --- TETEJE: Linear -> Softmax -> Output Probabilities ---
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.moveTo(cx, 122); ctx.lineTo(cx, 102); ctx.stroke();
+    arrowHead(cx, 100, "up", lineCol);
+
+    rr(cx - 72, 76, 144, 24, 7, cLin, cur === 4 ? cLinBd : bd, cur === 4 ? 2.2 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 10.5px system-ui"; ctx.fillText("Linear", cx, 92);
+
+    ctx.beginPath(); ctx.moveTo(cx, 76); ctx.lineTo(cx, 62); ctx.stroke();
+    arrowHead(cx, 60, "up", lineCol);
+
+    rr(cx - 72, 36, 144, 24, 7, cSm, cur === 4 ? cSmBd : bd, cur === 4 ? 2.4 : 1.4);
+    ctx.fillStyle = txt; ctx.font = "600 10.5px system-ui"; ctx.fillText("Softmax", cx, 52);
+
+    ctx.strokeStyle = cur === 4 ? cSmBd : lineCol; ctx.lineWidth = cur === 4 ? 2.2 : 1.6;
+    ctx.beginPath(); ctx.moveTo(cx, 36); ctx.lineTo(cx, 20); ctx.stroke();
+    arrowHead(cx, 18, "up", cur === 4 ? cSmBd : lineCol);
+    ctx.fillStyle = cur === 4 ? cSmBd : txt; ctx.font = "700 10.5px system-ui";
+    ctx.fillText("Output Probabilities", cx, 13);
+
+    // --- MOZGÓ FÉNYPONTOK (sima easeInOut) ---
+    if (cur === 0) {
+      const [ox1, oy1] = polyPt([[cx, 466], [cx, py]], p);
+      const [ox2, oy2] = polyPt([[px - 14, py], [cx, py]], p);
+      orb(ox1, oy1, 4.6, cEmbBd); orb(ox2, oy2, 4.4, cFFNBd);
+    } else if (cur === 1) {
+      const [ox, oy] = polyPt([[cx, py - 9], [cx, 281]], p);
+      const [rx, ry] = polyPt(res1, p);
+      orb(ox, oy, 4.6, cAttBd); orb(rx, ry, 4.2, cANBd);
+    } else if (cur === 2) {
+      const [ox, oy] = polyPt(kvPath, p);
+      const [rx, ry] = polyPt(res2, p);
+      orb(ox, oy, 4.8, cCrsBd); orb(rx, ry, 4.2, cANBd);
+    } else if (cur === 3) {
+      const [ox, oy] = polyPt([[cx, 196], [cx, 132]], p);
+      const [rx, ry] = polyPt(res3, p);
+      orb(ox, oy, 4.6, cFFNBd); orb(rx, ry, 4.2, cANBd);
+    } else if (cur === 4) {
+      const [ox, oy] = polyPt([[cx, 122], [cx, 20]], p);
+      orb(ox, oy, 5.0, cSmBd);
+    }
+
+    // --- JOBB OLDALI ÉLŐ PÉLDA KÁRTYA ---
+    const sx = 408, sy = 128, sw = 308, sh = 224;
+    rr(sx, sy, sw, sh, 12, dk ? "#161e29" : "#ffffff", cur === 4 ? cSmBd : bd, 1.5);
+    ctx.fillStyle = cur === 4 ? cSmBd : cCrsBd; ctx.font = "700 11.2px system-ui"; ctx.textAlign = "left";
+    ctx.fillText("Élő fordítás: „Szeretem a macskákat”", sx + 16, sy + 28);
+    ctx.fillStyle = txt; ctx.font = "700 12.6px system-ui";
+    ctx.fillText(stages[cur].sideTitle, sx + 16, sy + 56);
+
+    if (stages[cur].sideLines) {
+      stages[cur].sideLines.forEach((ln, i) => {
+        const yy = sy + 76 + i * 40;
+        rr(sx + 14, yy, sw - 28, 30, 7, dk ? "#0f151d" : "#f7f1e6", dk ? "#263140" : "#e2d7c9", 1.1);
+        ctx.fillStyle = txt; ctx.font = "600 10.8px ui-monospace, Consolas, monospace"; ctx.textAlign = "left";
+        ctx.fillText(ln, sx + 24, yy + 19);
+      });
+    } else if (stages[cur].probs) {
+      stages[cur].probs.forEach(([w, pr], i) => {
+        const yy = sy + 80 + i * 36;
+        const ap = pr * p;
+        ctx.fillStyle = i === 0 ? txt : sub; ctx.font = (i === 0 ? "700 " : "500 ") + "11px system-ui"; ctx.textAlign = "left";
+        ctx.fillText(w, sx + 18, yy + 12);
+        rr(sx + 96, yy + 2, 148, 13, 4, dk ? "#0f151d" : "#efe6d8", null);
+        rr(sx + 96, yy + 2, Math.max(4, ap * 148), 13, 4, i === 0 ? cSmBd : (dk ? "#475569" : "#b8a99a"), null);
+        ctx.fillStyle = i === 0 ? cSmBd : sub; ctx.font = "700 10.5px system-ui"; ctx.textAlign = "right";
+        ctx.fillText(`${Math.round(ap * 100)}%`, sx + sw - 16, yy + 12);
+      });
+      ctx.fillStyle = cSmBd; ctx.font = "700 10.8px system-ui"; ctx.textAlign = "center";
+      ctx.fillText("Kész mondat: „Szeretem a macskákat” ✓", sx + sw/2, sy + sh - 16);
+    }
+
+    if (playing && now - t0 >= stages[cur].dur) { cur = (cur + 1) % stages.length; t0 = now; ui(); }
+    requestAnimationFrame(draw);
+  }
+  playBtn.addEventListener("click", () => { playing = !playing; playBtn.textContent = playing ? "Szünet" : "Lejátszás"; if (playing) t0 = performance.now(); });
+  document.getElementById("dec_prev").addEventListener("click", () => { playing = false; playBtn.textContent = "Lejátszás"; cur = Math.max(0, cur-1); t0 = performance.now(); ui(); });
+  document.getElementById("dec_next").addEventListener("click", () => { playing = false; playBtn.textContent = "Lejátszás"; cur = Math.min(4, cur+1); t0 = performance.now(); ui(); });
+  document.getElementById("dec_reset").addEventListener("click", () => { cur = 0; t0 = performance.now(); ui(); });
+  slider.addEventListener("input", () => { playing = false; playBtn.textContent = "Lejátszás"; cur = +slider.value; t0 = performance.now(); ui(); });
+  ui(); requestAnimationFrame(draw);
 })();
 </script>
-<div class="callout callout-style-default callout-note callout-titled" title="Az eredeti Encoder–Decoder transzformer (Vaswani, 2017)">
+</section>
+</section>
+<section id="encoder-only-bert-és-decoder-only-gpt-transzformer" class="level2">
+<h2 data-anchor-id="encoder-only-bert-és-decoder-only-gpt-transzformer">Encoder-only (BERT) és Decoder-only (GPT) transzformer</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Miért elég gyakran csak az egyik fél?">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Az eredeti Encoder–Decoder transzformer (Vaswani, 2017)
+<span class="screen-reader-only">Note</span>Miért elég gyakran csak az egyik fél?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Az eredeti gépi fordító modellben <strong>6 darab Encoder</strong> és <strong>6 darab Decoder</strong> blokk áll egymás mögött: - <strong>Encoder:</strong> feldolgozza a teljes bemeneti mondatot (pl. angol mondat). - <strong>Decoder:</strong> szó-ról szóra állítja elő a kimeneti mondatot (pl. német fordítás). Két plusz dologgal egészül ki: 1. <strong>Maszkolt Self-Attention:</strong> a dekóder nem leshet előre a még meg nem született <em>jövőbeli</em> szavakra. 2. <strong>Encoder–Decoder (Cross) Attention:</strong> itt kapcsolódik rá az encoder kimenetére, hogy fordítás közben mindig a forrásmondat megfelelő részére figyeljen.</p>
+<p>Nem minden feladathoz kell egyszerre <em>mindkét</em> fél (Encoder is és Decoder is). A mai legismertebb modellek ezért általában <strong>csak az egyik felét</strong> tartják meg az eredeti transzformernek.</p>
 </div>
 </div>
-<div class="nh-card" style="max-width:740px;">
-  <div class="nh-top">
-    <div class="nh-title">Az eredeti Encoder–Decoder szerkezet (6× Encoder + 6× Decoder)</div>
-    <div class="nh-badge">Vaswani 2017</div>
-  </div>
-  <svg id="nh_encdec_svg" class="nh-svg" viewbox="0 0 680 315"></svg>
+<div class="callout callout-style-default callout-note callout-titled" title="Encoder-only (pl. BERT) — a „szövegértő”">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<script>
-(function () {
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = document.getElementById("nh_encdec_svg");
-  const el = (tag, attrs) => {
-    const n = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
-    svg.appendChild(n); return n;
-  };
-  function drawBox(x, y, w, h, text, fill, stroke, txtCol, fs = 10.2) {
-    el("rect", { x, y, width: w, height: h, rx: 7, fill, stroke, "stroke-width": 1.6 });
-    const lines = text.split("\n");
-    const sy = y + h / 2 - ((lines.length - 1) * 6.5) + 3.5;
-    lines.forEach((ln, i) => {
-      const t = el("text", { x: x + w / 2, y: sy + i * 13, "text-anchor": "middle", "font-size": fs, "font-weight": 600, fill: txtCol });
-      t.textContent = ln;
-    });
-  }
-  function render() {
-    svg.innerHTML = "";
-    const dark = document.documentElement.classList.contains("dark-theme");
-    const txt = dark ? "#dfe6ee" : "#342721";
-    const sub = dark ? "#94a3b8" : "#6b5a50";
-    const bd = dark ? "#334155" : "#cfc2b2";
-    const panelBg = dark ? "#141b24" : "#f7f1e6";
-    const boxBg = dark ? "#19202a" : "#ffffff";
-    const attCol = dark ? "#58a6ff" : "#2563eb";
-    const crossCol = dark ? "#a78bfa" : "#7c3aed";
-    const ffnCol = dark ? "#2dd4bf" : "#0d9488";
-    const outCol = dark ? "#4ade80" : "#16a34a";
-
-    const defs = el("defs");
-    [["edArr", sub], ["edCross", crossCol]].forEach(([id, col]) => {
-      const m = document.createElementNS(NS, "marker");
-      m.setAttribute("id", id); m.setAttribute("viewBox", "0 0 10 10");
-      m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
-      m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
-      m.setAttribute("orient", "auto");
-      const p = document.createElementNS(NS, "path");
-      p.setAttribute("d", "M0 1 L10 5 L0 9 z"); p.setAttribute("fill", col);
-      m.appendChild(p); defs.appendChild(m);
-    });
-
-    // Encoder blokk keret
-    el("rect", { x: 46, y: 84, width: 230, height: 162, rx: 12, fill: panelBg, stroke: bd, "stroke-width": 1.6 });
-    const eLbl = el("text", { x: 30, y: 170, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: sub, transform: "rotate(-90 30 170)" });
-    eLbl.textContent = "ENCODER  (6×)";
-
-    drawBox(72, 198, 178, 34, "Multi-Head Self-Attention", boxBg, attCol, attCol);
-    drawBox(72, 162, 178, 24, "Add & Norm", boxBg, bd, sub, 9.6);
-    drawBox(72, 124, 178, 28, "Feed-Forward (MLP)", boxBg, ffnCol, ffnCol);
-    drawBox(72, 94,  178, 22, "Add & Norm", boxBg, bd, sub, 9.6);
-
-    // Encoder alja: Input Embedding + Pos
-    drawBox(72, 260, 178, 34, "Input Embedding + Pozíció", boxBg, bd, txt, 9.8);
-    el("line", { x1: 161, y1: 260, x2: 161, y2: 234, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#edArr)" });
-
-    // Decoder blokk keret
-    el("rect", { x: 374, y: 48, width: 244, height: 198, rx: 12, fill: panelBg, stroke: bd, "stroke-width": 1.6 });
-    const dLbl = el("text", { x: 636, y: 152, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: sub, transform: "rotate(90 636 152)" });
-    dLbl.textContent = "DECODER  (6×)";
-
-    drawBox(398, 206, 196, 30, "Masked Self-Attention", boxBg, attCol, attCol, 9.8);
-    drawBox(398, 176, 196, 22, "Add & Norm", boxBg, bd, sub, 9.4);
-    drawBox(398, 140, 196, 28, "Cross-Attention (K, V ← Enc)", boxBg, crossCol, crossCol, 9.6);
-    drawBox(398, 110, 196, 22, "Add & Norm", boxBg, bd, sub, 9.4);
-    drawBox(398, 78,  196, 25, "Feed-Forward (MLP)", boxBg, ffnCol, ffnCol, 9.6);
-    drawBox(398, 54,  196, 20, "Add & Norm", boxBg, bd, sub, 9.2);
-
-    // Decoder alja + teteje
-    drawBox(398, 260, 196, 34, "Output Embedding + Pozíció", boxBg, bd, txt, 9.8);
-    el("line", { x1: 496, y1: 260, x2: 496, y2: 238, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#edArr)" });
-
-    drawBox(398, 10, 196, 26, "Linear + Softmax → Kimenet", boxBg, outCol, outCol, 9.8);
-    el("line", { x1: 496, y1: 54, x2: 496, y2: 38, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#edArr)" });
-
-    // Cross-attention összekötés (Encoder tetejéből Decoder Cross-Attention-be)
-    el("path", { d: "M 161 94 L 161 72 L 330 72 L 330 154 L 395 154", fill: "none", stroke: crossCol, "stroke-width": 2.2, "marker-end": "url(#edCross)" });
-    const ct = el("text", { x: 325, y: 112, "text-anchor": "end", "font-size": 9.3, "font-weight": 700, fill: crossCol });
-    ct.textContent = "K, V";
-  }
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  render();
-})();
-</script>
-</section>
-<section id="encoder-only-bert-és-decoder-only-gpt-transzformer" class="level2">
-<h2 data-anchor-id="encoder-only-bert-és-decoder-only-gpt-transzformer">Encoder-only (BERT) és Decoder-only (GPT) transzformer</h2>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Encoder-only (pl. BERT) — a „szövegértő”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Szerkezet:</strong> <strong>csak Encoder-blokkokból</strong> áll (nincs Decoder, nincs maszkolás, nincs Cross-Attention).</li>
+<li><strong>Hogyan látja a mondatot?</strong> <strong>Kétirányúan</strong> — minden szó egyszerre figyelhet a tőle <strong>balra és jobbra</strong> lévő összes szóra.</li>
+<li><strong>Példa:</strong> <em>„A hallgató <strong><code>[MASK]</code></strong> vizsgázott.”</em><br>
+A <strong><code>[MASK]</code></strong> helyén álló hiányzó szóhoz a BERT látja <strong>balról</strong> a <em>„A hallgató”</em> részt és <strong>jobbról</strong> a <em>„vizsgázott”</em> szót is — így könnyen kitalálja, hogy ide pl. <em>„sikeresen”</em> illik!</li>
+<li><strong>Mire használják?</strong> Szöveg <strong>megértésre</strong>: hangulatelemzés (pozitív/negatív értékelés), spam-szűrés, keresés, kérdés–válasz.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Decoder-only (pl. GPT, Llama) — a „szöveggeneráló”">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Decoder-only (pl. GPT, Llama) — a „szöveggeneráló”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Szerkezet:</strong> <strong>csak Decoder-blokkokból</strong> áll (nincs külön Encoder, ezért <strong>nincs Cross-Attention sem!</strong> — csak <code>Masked Self-Attention</code> + <code>Add &amp; Norm</code> + <code>Feed Forward</code>).</li>
+<li><strong>Hogyan látja a mondatot?</strong> <strong>Egyirányúan (maszkolva)</strong> — minden szó csak <strong>saját magára és a tőle balra lévő (múltbeli)</strong> szavakra figyelhet; a jövőbeli szavak le vannak takarva.</li>
+<li><strong>Példa:</strong> <em>„A hallgató …”</em><br>
+A modell a balra lévő szavakból mindig <strong>csak a következő egyetlen szót</strong> tippeli meg: <em>„A hallgató”</em> → <strong><code>sikeresen</code></strong> → <em>„A hallgató sikeresen”</em> → <strong><code>vizsgázott</code></strong> → <strong><code>.”</code></strong></li>
+<li><strong>Mire használják?</strong> Szöveg <strong>generálásra</strong>: chatbotok (pl. ChatGPT), kódírás, összefoglalás, kreatív szövegalkotás.</li>
+</ul>
+</div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -7913,31 +8768,37 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </thead>
 <tbody>
 <tr class="odd">
-<td>Figyelem iránya</td>
-<td><strong>Kétirányú</strong> — minden szó látja a balra és jobbra lévőket is</td>
-<td><strong>Egyirányú (maszkolt)</strong> — csak az eddigi (balra lévő) szavakat látja</td>
-<td>Encoder kétirányú, Decoder maszkolt + cross-attention</td>
+<td>Mit tartalmaz?</td>
+<td>Csak Encoder</td>
+<td>Csak Decoder <em>(Cross-Attention nélkül)</em></td>
+<td>Encoder + Decoder</td>
 </tr>
 <tr class="even">
-<td>Hogyan tanítják?</td>
-<td><strong>MLM</strong> (<em>Masked Language Modeling</em>): kitakart szavak visszatippelése</td>
-<td>Következő szó megjósolása (<em>autoregresszív generálás</em>)</td>
-<td>Forrásból célnyelvre fordítás</td>
+<td>Figyelem iránya</td>
+<td><strong>Kétirányú</strong> — minden szó lát minden szót</td>
+<td><strong>Egyirányú (maszkolt)</strong> — csak balra lát</td>
+<td>Encoder kétirányú, Decoder maszkolt + cross-attention</td>
 </tr>
 <tr class="odd">
-<td>Mire a legjobb?</td>
-<td>Szöveg <strong>megértés</strong>: osztályozás, keresés, kérdés–válasz</td>
-<td>Szöveg <strong>generálás</strong>: chat, kódírás, összefoglalás</td>
-<td>Szekvencia → szekvencia (pl. fordítás)</td>
+<td>Hogyan tanítják?</td>
+<td><strong>MLM</strong>: kitakart <code>[MASK]</code> szó visszatippelése</td>
+<td>Következő szó megjósolása (<em>autoregresszív</em>)</td>
+<td>Forrásmondatból célmondat fordítása</td>
+</tr>
+<tr class="even">
+<td>Tipikus feladat</td>
+<td>Szöveg <strong>megértés</strong> (osztályozás, kérdés–válasz)</td>
+<td>Szöveg <strong>generálás</strong> (chat, kód, összefoglaló)</td>
+<td>Szekvencia → szekvencia (fordítás)</td>
 </tr>
 </tbody>
 </table>
-<div class="nh-card" style="max-width:680px;">
+<div class="nh-card" style="max-width:700px;">
   <div class="nh-top">
     <div class="nh-title">Figyelmi maszk: BERT vs. GPT („A hallgató vizsgázott”)</div>
     <div class="nh-badge">Melyik szó kit lát?</div>
   </div>
-  <svg id="nh_mask_svg" class="nh-svg" viewbox="0 0 640 165"></svg>
+  <svg id="nh_mask_svg" class="nh-svg" viewbox="0 0 660 175"></svg>
   <div class="nh-legend">
     <span><span class="nh-dot" style="background:#58a6ff;"></span>Látja (figyelhet rá)</span>
     <span><span class="nh-dot" style="background:rgba(148,163,184,0.35);"></span>Maszkolva (nem látja a jövőt)</span>
@@ -7959,30 +8820,30 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
     const onCol = dark ? "#58a6ff" : "#8e5a23";
     const offCol = dark ? "rgba(148,163,184,0.14)" : "rgba(120,100,85,0.12)";
     const words = ["A", "hallgató", "vizsgázott"];
-    const sz = 32, gap = 4, gx = x0 + 78, gy = 48;
+    const sz = 44, hsz = 34, gap = 5, gx = x0 + 78, gy = 52;
 
-    const tt = el("text", { x: x0 + 132, y: 22, "text-anchor": "middle", "font-size": 11.2, "font-weight": 700, fill: txt });
+    const tt = el("text", { x: x0 + 150, y: 22, "text-anchor": "middle", "font-size": 11.2, "font-weight": 700, fill: txt });
     tt.textContent = title;
 
     words.forEach((w, r) => {
-      const rl = el("text", { x: gx - 8, y: gy + r * (sz + gap) + 20, "text-anchor": "end", "font-size": 9.8, fill: sub });
+      const rl = el("text", { x: gx - 8, y: gy + r * (hsz + gap) + 21, "text-anchor": "end", "font-size": 9.8, fill: sub });
       rl.textContent = w;
       words.forEach((cw, c) => {
         if (r === 0) {
-          const cl = el("text", { x: gx + c * (sz + gap) + sz / 2, y: gy - 7, "text-anchor": "middle", "font-size": 8.6, fill: sub });
-          cl.textContent = cw.slice(0, 5);
+          const cl = el("text", { x: gx + c * (sz + gap) + sz / 2, y: gy - 8, "text-anchor": "middle", "font-size": 8.6, fill: sub });
+          cl.textContent = cw;
         }
         const allowed = !isCausal || c <= r;
-        el("rect", { x: gx + c * (sz + gap), y: gy + r * (sz + gap), width: sz, height: sz, rx: 5, fill: allowed ? onCol : offCol, opacity: allowed ? 0.85 : 1 });
-        const sym = el("text", { x: gx + c * (sz + gap) + sz / 2, y: gy + r * (sz + gap) + 20, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: allowed ? "#fff" : sub });
+        el("rect", { x: gx + c * (sz + gap), y: gy + r * (hsz + gap), width: sz, height: hsz, rx: 5, fill: allowed ? onCol : offCol, opacity: allowed ? 0.85 : 1 });
+        const sym = el("text", { x: gx + c * (sz + gap) + sz / 2, y: gy + r * (hsz + gap) + 21, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: allowed ? "#fff" : sub });
         sym.textContent = allowed ? "✓" : "✕";
       });
     });
   }
   function render() {
     svg.innerHTML = "";
-    drawGrid(20, "Encoder-only (BERT) — kétirányú", false);
-    drawGrid(330, "Decoder-only (GPT) — maszkolt", true);
+    drawGrid(18, "Encoder-only (BERT) — kétirányú", false);
+    drawGrid(350, "Decoder-only (GPT) — maszkolt", true);
   }
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   render();
@@ -7991,7 +8852,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 <section id="a-bert-tanítása-kiegészítés" class="level3">
 <h3 data-anchor-id="a-bert-tanítása-kiegészítés">A BERT tanítása (kiegészítés)</h3>
 <div class="callout callout-style-default callout-caution callout-titled" title="Kiegészítés: Masked Language Modeling (MLM) — a vizsgán a szerkezet a fő fókusz">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-70-contents" aria-controls="callout-70" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -8000,11 +8861,1503 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-49" class="callout-49-contents callout-collapse collapse">
+<div id="callout-70" class="callout-70-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A <strong>BERT</strong> (Google, 2018) egy <strong>encoder-only</strong> transzformer, amely kétirányúan értelmezi a szöveget. A tanítása teljesen önfelügyelt: 1. A mondatból véletlenszerűen kitakarunk szavakat a <strong><code>[MASK]</code></strong> tokennel:<br>
-<em>„A hallgató sikeresen vizsgázott.”</em> <span class="math inline">\(\;\longrightarrow\;\)</span> <em>„A hallgató <strong><code>[MASK]</code></strong> vizsgázott.”</em> 2. A transzformer mind a 4 szóra kontextusfüggő vektort állít elő (a <code>[MASK]</code> helyére is). 3. A <strong><code>[MASK]</code></strong> vektorra egy <strong>MLM fejet</strong> teszünk (<em>Linear → GELU → LayerNorm → Decoder</em>), amely kiszámolja a szókincs minden szavának valószínűségét. <em>(Gyakran <strong>Weight Tying</strong>-ot használnak: a végső réteg megosztja súlyait a bemeneti embedding réteggel.)</em> 4. A <strong>cross-entropy veszteséggel</strong> és <strong>AdamW</strong> optimalizálóval tanítjuk.</p>
+<p>A <strong>BERT</strong> (Google, 2018) egy <strong>encoder-only</strong> transzformer, amely kétirányúan értelmezi a szöveget. A tanítása teljesen önfelügyelt:</p>
+<ol type="1">
+<li>A mondatból véletlenszerűen kitakarunk szavakat a <strong><code>[MASK]</code></strong> tokennel:<br>
+<em>„A hallgató sikeresen vizsgázott.”</em> <span class="math inline">\(\;\longrightarrow\;\)</span> <em>„A hallgató <strong><code>[MASK]</code></strong> vizsgázott.”</em></li>
+<li>A transzformer mind a 4 szóra kontextusfüggő vektort állít elő (a <code>[MASK]</code> helyére is).</li>
+<li>A <strong><code>[MASK]</code></strong> vektorra egy <strong>MLM fejet</strong> teszünk (<em>Linear → GELU → LayerNorm → Decoder</em>), amely kiszámolja a szókincs minden szavának valószínűségét. <em>(Gyakran <strong>Weight Tying</strong>-ot használnak: a végső réteg megosztja súlyait a bemeneti embedding réteggel.)</em></li>
+<li>A <strong>cross-entropy veszteséggel</strong> és <strong>AdamW</strong> optimalizálóval tanítjuk.</li>
+</ol>
 <p><strong>Finomhangolás (<em>fine-tuning</em>):</strong> amikor a kész BERT-et konkrét feladatra (pl. szövegosztályozás) használjuk, az MLM fejet egyszerűen <strong>lecseréljük</strong> egy kis osztályozó rétegre.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="konvolúciós-neurális-hálózatok-cnn" class="level1">
+<h1>Konvolúciós neurális hálózatok (CNN)</h1>
+<section id="miért-nem-elég-a-sima-mlp-képekre" class="level2">
+<h2 data-anchor-id="miért-nem-elég-a-sima-mlp-képekre">Miért nem elég a sima MLP képekre?</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Mi a baj, ha egy képet sima MLP-be teszünk?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Mi a baj, ha egy képet sima MLP-be teszünk?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ha egy képet szétnyújtunk egy hosszú sorba, és sima MLP-be adjuk, három nagy gond lesz:</p>
+<ol type="1">
+<li><strong>Szétesik a kép:</strong> az MLP nem tudja, melyik pixel melyik mellett volt — pedig a szomszédos pixelek adják ki az éleket, sarkokat, formákat.</li>
+<li><strong>Túl sok súly kell:</strong> már egy kicsi, <code>32×32</code>-es fekete-fehér kép (<code>1 024</code> pixel) esetén is egy <code>100</code> neuronos réteg <strong><span class="math inline">\(32 \times 32 \times 100 = 102\,400\)</span></strong> súlyt jelent. Nagy fotónál ez rétegenként több millió!</li>
+<li><strong>Kicsi eltolástól is megzavarodik:</strong> ha a macska pár pixellel odébb kerül, az MLP teljesen új képnek látja.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="A CNN 3 alapötlete (LeCun &amp; Bengio, 1995)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A CNN 3 alapötlete (LeCun &amp; Bengio, 1995)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A CNN-t az emberi látás ihlette, és három egyszerű trükkel oldja meg a fenti bajokat:</p>
+<ol type="1">
+<li><strong>Kis ablakban nézelődik (<em>lokális receptív mező</em>):</strong> egy neuron nem az egész képet látja, csak egy kis részt (pl. <code>3×3</code> vagy <code>5×5</code> pixelt).</li>
+<li><strong>Ugyanazt a szűrőt használja mindenhol (<em>súlymegosztás</em>):</strong> ugyanazt a kis mintakeresőt végigcsúsztatjuk a képen. Így bárhol felismeri ugyanazt az élt, és sokkal kevesebb súly kell.</li>
+<li><strong>Kicsinyítés (<em>pooling</em>):</strong> időnként csökkentjük a kép méretét, így kevésbé zavarják a kisebb eltolások és a zaj.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Hogyan tárolunk egy képet? — Tenzorok és csatornák">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Hogyan tárolunk egy képet? — Tenzorok és csatornák
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-73" class="callout-73-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Egy képet <strong><code>H × W × C</code></strong> méretű számhalmazként tárolunk: <code>H</code> a magasság, <code>W</code> a szélesség, <code>C</code> a <strong>csatornák</strong> száma.</p>
+<ul>
+<li><strong>Fekete-fehér kép:</strong> <code>H × W × 1</code> (1 réteg: a fényerő).</li>
+<li><strong>Színes (RGB) kép:</strong> <code>H × W × 3</code> (piros, zöld és kék réteg egymás mögött).</li>
+</ul>
+<p>Beljebb a hálóban már nem színek vannak, hanem <strong>jellemzőtérképek</strong>: ha <code>64</code> csatornánk van, akkor <code>64</code> különböző szűrő kereste a saját mintáját a képen.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="a-cnn-általános-felépítése" class="level2">
+<h2 data-anchor-id="a-cnn-általános-felépítése">A CNN általános felépítése</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Két fő rész: jellemzőkinyerés és osztályozás">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Két fő rész: jellemzőkinyerés és osztályozás
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Egy tipikus osztályozó CNN két fő részből áll: az első rész (<strong>jellemzőkinyerés</strong>) konvolúciós, ReLU és pooling rétegekből áll, a második rész (<strong>döntés / osztályozás</strong>) pedig egy kis MLP a legvégén.</p>
+</div>
+</div>
+<div class="nh-card" style="max-width:780px;">
+  <div class="nh-top">
+    <div class="nh-title">Tipikus CNN felépítés (Input → Jellemzőkinyerés → Osztályozás)</div>
+    <div class="nh-badge">H×W×C</div>
+  </div>
+  <svg id="nh_cnn_pipe_svg" class="nh-svg" viewbox="0 0 740 160"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_cnn_pipe_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const bd = dark ? "#334155" : "#cfc2b2";
+    const boxBg = dark ? "#19202a" : "#ffffff";
+    const convC = dark ? "#58a6ff" : "#2563eb";
+    const poolC = dark ? "#2dd4bf" : "#0d9488";
+    const fcC = dark ? "#a78bfa" : "#7c3aed";
+    const outC = dark ? "#4ade80" : "#16a34a";
+
+    const defs = el("defs");
+    const m = document.createElementNS(NS, "marker");
+    m.setAttribute("id", "cpArr"); m.setAttribute("viewBox", "0 0 10 10");
+    m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
+    m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
+    m.setAttribute("orient", "auto");
+    const mp = document.createElementNS(NS, "path");
+    mp.setAttribute("d", "M0 1 L10 5 L0 9 z"); mp.setAttribute("fill", sub);
+    m.appendChild(mp); defs.appendChild(m);
+
+    const blocks = [
+      { x: 14,  w: 76, h: 72, y: 42, lbl: "Input",      dim: "32×32×3",  col: bd,    tc: txt },
+      { x: 108, w: 80, h: 72, y: 42, lbl: "Conv+ReLU",  dim: "32×32×16", col: convC, tc: convC },
+      { x: 206, w: 66, h: 58, y: 49, lbl: "Pool",       dim: "16×16×16", col: poolC, tc: poolC },
+      { x: 290, w: 80, h: 58, y: 49, lbl: "Conv+ReLU",  dim: "16×16×32", col: convC, tc: convC },
+      { x: 388, w: 66, h: 46, y: 55, lbl: "Pool",       dim: "8×8×32",   col: poolC, tc: poolC },
+      { x: 472, w: 66, h: 66, y: 45, lbl: "Flatten",    dim: "2048",     col: bd,    tc: txt },
+      { x: 556, w: 68, h: 66, y: 45, lbl: "FC (MLP)",   dim: "128",      col: fcC,   tc: fcC },
+      { x: 642, w: 82, h: 54, y: 51, lbl: "Softmax",    dim: "K osztály",col: outC,  tc: outC }
+    ];
+
+    // Csoportkeretek
+    el("rect", { x: 102, y: 18, width: 358, height: 112, rx: 10, fill: "none", stroke: convC, "stroke-width": 1.1, "stroke-dasharray": "4,3", opacity: 0.45 });
+    const g1 = el("text", { x: 281, y: 14, "text-anchor": "middle", "font-size": 9.8, "font-weight": 700, fill: convC });
+    g1.textContent = "Jellemzőkinyerés (térbeli minták)";
+
+    el("rect", { x: 466, y: 18, width: 264, height: 112, rx: 10, fill: "none", stroke: fcC, "stroke-width": 1.1, "stroke-dasharray": "4,3", opacity: 0.45 });
+    const g2 = el("text", { x: 598, y: 14, "text-anchor": "middle", "font-size": 9.8, "font-weight": 700, fill: fcC });
+    g2.textContent = "Osztályozás (döntés)";
+
+    blocks.forEach((b, i) => {
+      el("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 8, fill: boxBg, stroke: b.col, "stroke-width": 1.8 });
+      const t1 = el("text", { x: b.x + b.w / 2, y: b.y + b.h / 2 - 2, "text-anchor": "middle", "font-size": 10.2, "font-weight": 700, fill: b.tc });
+      t1.textContent = b.lbl;
+      const t2 = el("text", { x: b.x + b.w / 2, y: b.y + b.h / 2 + 13, "text-anchor": "middle", "font-size": 9.2, fill: sub });
+      t2.textContent = b.dim;
+      if (i < blocks.length - 1) {
+        const nb = blocks[i + 1];
+        el("line", { x1: b.x + b.w + 2, y1: 78, x2: nb.x - 4, y2: 78, stroke: sub, "stroke-width": 1.5, "marker-end": "url(#cpArr)" });
+      }
+    });
+
+    const note = el("text", { x: 370, y: 149, "text-anchor": "middle", "font-size": 9.6, fill: sub });
+    note.textContent = "Ahogy haladunk jobbra: a térbeli méret (H×W) csökken, a csatornák száma (C) általában nő.";
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+<div class="callout callout-style-default callout-note callout-titled" title="Mit tanulnak az egyes rétegek?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Mit tanulnak az egyes rétegek?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Az <strong>első rétegek</strong> egyszerű mintákat találnak (függőleges/ferde élek, színek), a <strong>középsők</strong> ezekből textúrákat és formákat raknak össze (szem, kerék), a <strong>mélyebb rétegek</strong> pedig egész objektumrészeket és tárgyakat (arc, autó).</p>
+</div>
+</div>
+</section>
+<section id="a-konvolúciós-réteg-működése" class="level2">
+<h2 data-anchor-id="a-konvolúciós-réteg-működése">A konvolúciós réteg működése</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="A konvolúció emberi nyelven">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A konvolúció emberi nyelven
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ráteszünk a képre egy kis számrácsot (<strong>szűrőt</strong>), <strong>elemenként összeszorozzuk</strong> az alatta lévő pixelekkel, <strong>összeadjuk</strong>, és hozzáadunk egy eltolást (<span class="math inline">\(b_k\)</span>). Így kapunk egy számot a kimenetben — aztán odébb csúsztatjuk a szűrőt, és végigmegyünk az egész képen.</p>
+<p><span class="math display">\[Y_{i,j,k} = b_k + \sum_{c=1}^{C_{\text{in}}} \sum_{u,v} W_{u,v,c,k}\,X_{i+u,\,j+v,\,c}\]</span></p>
+<ul>
+<li><strong>Kernel vs. filter:</strong> a <em>kernel</em> egy sima 2D rács (pl. <code>3×3</code>), a <em>filter</em> pedig 3D — annyi rétege van, ahány csatornája a bemenetnek (RGB-nél <code>3×3×3</code>). Ha <code>16</code> szűrőt használunk, <code>16</code> új jellemzőtérképet kapunk.</li>
+<li><strong>Konvolúció vs. kereszt-korreláció:</strong> a matekos definíció 180°-kal elforgatná a szűrőt, a CNN viszont nem forgatja. Mivel a számokat amúgy is tanulja a háló, ez a gyakorlatban teljesen mindegy.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Példa az animációban: éldetektor">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Példa az animációban: éldetektor
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A lenti animációban egy <strong>függőleges éldetektor</strong> (<span class="math inline">\(\begin{bmatrix}-1 &amp; 0 &amp; 1 \\ -2 &amp; 0 &amp; 2 \\ -1 &amp; 0 &amp; 1\end{bmatrix}\)</span>) csúszik végig egy <code>5×5</code>-ös képen, ahol bal oldalon sötét (<code>10</code>), jobb oldalon világos (<code>80</code>) pixelek vannak. Nézd meg: <strong>pont az élnél</strong> ad nagy számot!</p>
+</div>
+</div>
+<div class="nh-card" style="max-width:780px;">
+  <div class="nh-top">
+    <div class="nh-title">Csúszó 3×3 szűrő (függőleges éldetektor)</div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button id="cnn_prev" class="nh-btn" type="button">◀</button>
+      <button id="cnn_play" class="nh-btn" type="button">Szünet</button>
+      <button id="cnn_next" class="nh-btn" type="button">▶</button>
+      <div id="cnn_badge" class="nh-badge">1 / 9</div>
+    </div>
+  </div>
+  <canvas id="cnn_conv_cv" width="740" height="225" style="width:100%; height:auto; display:block;"></canvas>
+  <div class="nh-step-bar" style="justify-content:center; padding:6px 12px; margin-top:6px;">
+    <span id="cnn_eq" class="nh-mono" style="font-size:11px;"></span>
+  </div>
+</div>
+<script>
+(function () {
+  const cv = document.getElementById("cnn_conv_cv");
+  const ctx = cv.getContext("2d");
+  const badge = document.getElementById("cnn_badge");
+  const eqEl = document.getElementById("cnn_eq");
+  const bPrev = document.getElementById("cnn_prev");
+  const bPlay = document.getElementById("cnn_play");
+  const bNext = document.getElementById("cnn_next");
+
+  const img = [
+    [10, 10, 80, 80, 80],
+    [10, 10, 80, 80, 80],
+    [10, 10, 80, 80, 80],
+    [10, 10, 80, 80, 80],
+    [10, 10, 80, 80, 80]
+  ];
+  const ker = [
+    [-1, 0, 1],
+    [-2, 0, 2],
+    [-1, 0, 1]
+  ];
+  const out = [];
+  for (let r = 0; r < 3; r++) {
+    const row = [];
+    for (let c = 0; c < 3; c++) {
+      let s = 0;
+      for (let u = 0; u < 3; u++)
+        for (let v = 0; v < 3; v++)
+          s += img[r + u][c + v] * ker[u][v];
+      row.push(s);
+    }
+    out.push(row);
+  }
+
+  let step = 0, playing = true;
+  let lastT = performance.now(), prog = 0;
+  let fromR = 0, fromC = 0, toR = 0, toC = 0;
+
+  function ease(t) { return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
+  function isDark() { return document.documentElement.classList.contains("dark-theme"); }
+
+  function setStep(ns, smooth) {
+    fromR = Math.floor(step / 3); fromC = step % 3;
+    step = (ns + 9) % 9;
+    toR = Math.floor(step / 3); toC = step % 3;
+    if (!smooth) { fromR = toR; fromC = toC; prog = 1; }
+    else prog = 0;
+    lastT = performance.now();
+    updateText();
+  }
+
+  function updateText() {
+    const r = Math.floor(step / 3), c = step % 3;
+    const val = out[r][c];
+    badge.textContent = `${step + 1} / 9`;
+    const parts = [];
+    for (let u = 0; u < 3; u++) {
+      const a = img[r + u][c] * ker[u][0];
+      const b = img[r + u][c + 2] * ker[u][2];
+      parts.push(`(${img[r + u][c]}·${ker[u][0]} + ${img[r + u][c + 2]}·${ker[u][2]})`);
+    }
+    eqEl.textContent = `kimenet[${r},${c}] = ${parts.join(" + ")} = ${val}  ${val > 0 ? "← erős függőleges él!" : "(nincs él)"}`;
+  }
+
+  function drawGrid(x0, y0, cell, rows, cols, data, title, opts) {
+    const dark = isDark();
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    ctx.fillStyle = txt;
+    ctx.font = "700 12px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(title, x0 + (cols * cell) / 2, y0 - 10);
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = x0 + c * cell, y = y0 + r * cell;
+        const v = data[r][c];
+        let fill = dark ? "#19202a" : "#ffffff";
+        if (opts && opts.kind === "img") {
+          fill = v > 40 ? (dark ? "rgba(88,166,255,0.22)" : "rgba(37,99,235,0.14)") : (dark ? "#131922" : "#ece4d8");
+        } else if (opts && opts.kind === "ker") {
+          fill = v > 0 ? (dark ? "rgba(74,222,128,0.18)" : "rgba(22,163,74,0.12)") : (v < 0 ? (dark ? "rgba(248,113,113,0.18)" : "rgba(220,38,38,0.12)") : fill);
+        } else if (opts && opts.kind === "out") {
+          const filled = (r * 3 + c) <= step;
+          if (filled) {
+            fill = v > 0 ? (dark ? "rgba(74,222,128,0.28)" : "rgba(22,163,74,0.20)") : (dark ? "#1e2734" : "#f4eee4");
+          } else {
+            fill = dark ? "#11161e" : "#faf7f2";
+          }
+        }
+        ctx.fillStyle = fill;
+        ctx.fillRect(x, y, cell, cell);
+        ctx.strokeStyle = dark ? "#2e3948" : "#cfc2b2";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, cell, cell);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        if (opts && opts.kind === "out" && (r * 3 + c) > step) {
+          ctx.fillStyle = sub;
+          ctx.font = "500 11px system-ui, sans-serif";
+          ctx.fillText("·", x + cell / 2, y + cell / 2);
+        } else {
+          ctx.fillStyle = (opts && opts.kind === "out" && r === toR && c === toC) ? (dark ? "#4ade80" : "#15803d") : txt;
+          ctx.font = (opts && opts.kind === "out" && v > 0) ? "700 12px monospace" : "600 11.5px monospace";
+          ctx.fillText(String(v), x + cell / 2, y + cell / 2);
+        }
+      }
+    }
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function frame(now) {
+    const dt = now - lastT;
+    if (prog < 1) {
+      prog = Math.min(1, dt / 420);
+    } else if (playing && dt > 1650) {
+      setStep(step + 1, true);
+    }
+
+    const dark = isDark();
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const acc = dark ? "#58a6ff" : "#8e5a23";
+    const ok = dark ? "#4ade80" : "#16a34a";
+
+    const ix = 34, iy = 38, ic = 33;
+    drawGrid(ix, iy, ic, 5, 5, img, "Bemeneti kép (5×5)", { kind: "img" });
+
+    const t = ease(prog);
+    const curR = fromR + (toR - fromR) * t;
+    const curC = fromC + (toC - fromC) * t;
+    ctx.strokeStyle = acc;
+    ctx.lineWidth = 2.8;
+    ctx.strokeRect(ix + curC * ic + 1, iy + curR * ic + 1, 3 * ic - 2, 3 * ic - 2);
+
+    ctx.fillStyle = acc;
+    ctx.font = "700 22px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("∗", 252, 126);
+
+    const kx = 304, ky = 68, kc = 38;
+    drawGrid(kx, ky, kc, 3, 3, ker, "3×3 Szűrő (él)", { kind: "ker" });
+
+    ctx.fillStyle = acc;
+    ctx.font = "700 22px system-ui, sans-serif";
+    ctx.fillText("=", 472, 126);
+
+    const ox = 524, oy = 68, oc = 46;
+    drawGrid(ox, oy, oc, 3, 3, out, "Jellemzőtérkép (3×3)", { kind: "out" });
+    ctx.strokeStyle = ok;
+    ctx.lineWidth = 2.6;
+    ctx.strokeRect(ox + toC * oc + 1, oy + toR * oc + 1, oc - 2, oc - 2);
+
+    requestAnimationFrame(frame);
+  }
+
+  bPrev.addEventListener("click", () => { playing = false; bPlay.textContent = "Indít"; setStep(step - 1, false); });
+  bNext.addEventListener("click", () => { playing = false; bPlay.textContent = "Indít"; setStep(step + 1, false); });
+  bPlay.addEventListener("click", () => { playing = !playing; bPlay.textContent = playing ? "Szünet" : "Indít"; lastT = performance.now(); });
+
+  updateText();
+  requestAnimationFrame(frame);
+})();
+</script>
+<section id="padding-és-stride" class="level3">
+<h3 data-anchor-id="padding-és-stride">Padding és Stride</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Padding (P) és Stride (S) röviden">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Padding (P) és Stride (S) röviden
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Padding (<code>P</code>) — nullás keret a kép széle körül:</strong> ha nincs keret (<code>P = 0</code>, <em>valid</em>), minden réteg után összemegy a kép (<code>5×5 → 3×3</code>). Egy 1 pixel vastag <code>0</code>-s kerettel (<code>P = 1</code>, <em>same</em>) a <code>3×3</code>-as szűrő <strong>ugyanakkora</strong> kimenetet ad (<code>5×5 → 5×5</code>).</li>
+<li><strong>Stride (<code>S</code>) — a szűrő lépésköze:</strong> <code>S = 1</code> minden helyet érint; <code>S = 2</code> mindig átugrik egy pixelt, így nagyjából <strong>felezi</strong> a kép méretét.</li>
+<li><strong>Súlyok száma:</strong> a súlymegosztás miatt a tanulható paraméterek száma <strong>nem függ a kép méretétől</strong> — ugyanaz a <code>3×3</code>-as szűrő fut kis és nagy képen is.</li>
+</ul>
+</div>
+</div>
+<div class="nh-card" style="max-width:780px;">
+  <div class="nh-top">
+    <div class="nh-title">Próbáld ki: Padding és Stride (5×5 kép, 3×3 szűrő)</div>
+    <div id="psd_badge" class="nh-badge">Kimenet: 3×3</div>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:center; font-size:12px;">
+    <button id="psd_p_btn" class="nh-btn" type="button">Padding P = 0</button>
+    <button id="psd_s_btn" class="nh-btn" type="button">Stride S = 1</button>
+    <button id="psd_pos_btn" class="nh-btn" type="button">Ablak léptetése ▶</button>
+  </div>
+  <svg id="nh_psd_svg" class="nh-svg" viewbox="0 0 740 215"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_psd_svg");
+  const badge = document.getElementById("psd_badge");
+  const bP = document.getElementById("psd_p_btn");
+  const bS = document.getElementById("psd_s_btn");
+  const bPos = document.getElementById("psd_pos_btn");
+
+  const H_in = 5, K = 3;
+  let P = 0, S = 1, outIdx = 0;
+
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+
+  function calcOut() {
+    const tot = H_in + 2 * P;
+    const H_out = Math.floor((tot - K) / S) + 1;
+    return { tot, H_out: Math.max(1, H_out) };
+  }
+
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const bd = dark ? "#2e3948" : "#cfc2b2";
+    const imgBg = dark ? "rgba(88,166,255,0.16)" : "rgba(37,99,235,0.11)";
+    const padBg = dark ? "#141922" : "#efe8dc";
+    const winBg = dark ? "rgba(74,222,128,0.32)" : "rgba(22,163,74,0.24)";
+    const winStroke = dark ? "#4ade80" : "#16a34a";
+    const outBg = dark ? "#19202a" : "#ffffff";
+    const outHi = dark ? "rgba(88,166,255,0.28)" : "rgba(37,99,235,0.18)";
+    const acc = dark ? "#58a6ff" : "#2563eb";
+
+    const { tot, H_out } = calcOut();
+    const totalOut = H_out * H_out;
+    if (outIdx >= totalOut) outIdx = 0;
+    const or = Math.floor(outIdx / H_out);
+    const oc = outIdx % H_out;
+    const sr = or * S;
+    const sc = oc * S;
+
+    const maxPx = 158;
+    const cell = Math.floor(maxPx / tot);
+    const gridW = cell * tot;
+    const ix = 160 - gridW / 2;
+    const iy = 112 - gridW / 2;
+
+    const tIn = el("text", { x: 160, y: 20, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: txt });
+    tIn.textContent = P > 0 ? `Bemenet + Padding (${tot}×${tot})` : `Bemenet (${H_in}×${H_in})`;
+
+    for (let r = 0; r < tot; r++) {
+      for (let c = 0; c < tot; c++) {
+        const isPad = (r < P || r >= P + H_in || c < P || c >= P + H_in);
+        const x = ix + c * cell, y = iy + r * cell;
+        el("rect", {
+          x, y, width: cell, height: cell,
+          fill: isPad ? padBg : imgBg,
+          stroke: bd,
+          "stroke-dasharray": isPad ? "3,2" : "none"
+        });
+        if (isPad) {
+          const z = el("text", { x: x + cell / 2, y: y + cell / 2 + 4, "text-anchor": "middle", "font-size": Math.max(9, cell * 0.4), fill: sub });
+          z.textContent = "0";
+        }
+      }
+    }
+
+    for (let u = 0; u < K; u++) {
+      for (let v = 0; v < K; v++) {
+        const x = ix + (sc + v) * cell, y = iy + (sr + u) * cell;
+        el("rect", {
+          x: x + 2, y: y + 2, width: cell - 4, height: cell - 4, rx: 3,
+          fill: winBg, stroke: winStroke, "stroke-width": 1.8
+        });
+      }
+    }
+
+    const arr = el("text", { x: 355, y: 118, "text-anchor": "middle", "font-size": 24, fill: sub });
+    arr.textContent = "→";
+
+    const oCell = Math.min(34, Math.floor(158 / H_out));
+    const oW = oCell * H_out;
+    const ox = 545 - oW / 2;
+    const oy = 112 - oW / 2;
+
+    const tOut = el("text", { x: 545, y: 20, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: txt });
+    tOut.textContent = `Kimenet (${H_out}×${H_out})`;
+
+    for (let r = 0; r < H_out; r++) {
+      for (let c = 0; c < H_out; c++) {
+        const hi = (r === or && c === oc);
+        el("rect", {
+          x: ox + c * oCell, y: oy + r * oCell, width: oCell, height: oCell, rx: 3,
+          fill: hi ? outHi : outBg, stroke: hi ? acc : bd, "stroke-width": hi ? 2.2 : 1.1
+        });
+        if (hi) {
+          el("circle", { cx: ox + c * oCell + oCell / 2, cy: oy + r * oCell + oCell / 2, r: Math.max(3, oCell * 0.16), fill: acc });
+        }
+      }
+    }
+
+    const leg = el("text", { x: 370, y: 206, "text-anchor": "middle", "font-size": 9.8, fill: sub });
+    leg.textContent = "Zöld = 3×3 szűrő   |   Szürke 0-ás keret = padding   |   Kék pont = éppen számolt kimeneti pixel";
+
+    bP.textContent = `Padding P = ${P}`;
+    bS.textContent = `Stride S = ${S}`;
+    badge.textContent = `Kimenet: ${H_out}×${H_out}`;
+  }
+
+  bP.addEventListener("click", () => { P = P === 0 ? 1 : 0; outIdx = 0; render(); });
+  bS.addEventListener("click", () => { S = S === 1 ? 2 : 1; outIdx = 0; render(); });
+  bPos.addEventListener("click", () => { outIdx++; render(); });
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+</section>
+</section>
+<section id="relu-pooling-és-global-average-pooling-gap" class="level2">
+<h2 data-anchor-id="relu-pooling-és-global-average-pooling-gap">ReLU, Pooling és Global Average Pooling (GAP)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="ReLU és Pooling — mi jön a konvolúció után?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>ReLU és Pooling — mi jön a konvolúció után?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Először egy <strong>ReLU</strong> (<span class="math inline">\(\max(0, x)\)</span>) jön a nemlinearitás miatt, aztán a <strong>Pooling</strong>, ami egyszerűen <strong>összenyomja</strong> a képet:</p>
+<ul>
+<li><strong>0 tanulható súly</strong>, a csatornaszám (<span class="math inline">\(C\)</span>) sem változik.</li>
+<li><strong>Max Pooling:</strong> a kis ablakból (pl. <code>2×2</code>) megtartja a <strong>legnagyobb</strong> számot (a legerősebb mintát).</li>
+<li><strong>Average Pooling:</strong> a kis ablak <strong>átlagát</strong> veszi.</li>
+</ul>
+</div>
+</div>
+<div class="nh-card" style="max-width:680px;">
+  <div class="nh-top">
+    <div class="nh-title">2×2 Pooling (stride = 2): 4×4 → 2×2</div>
+    <div class="nh-badge">0 paraméter</div>
+  </div>
+  <svg id="nh_pool_svg" class="nh-svg" viewbox="0 0 640 165"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_pool_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const bd = dark ? "#2e3948" : "#cfc2b2";
+    const cols = dark
+      ? ["rgba(88,166,255,0.22)", "rgba(74,222,128,0.22)", "rgba(251,191,36,0.22)", "rgba(167,139,250,0.22)"]
+      : ["rgba(37,99,235,0.14)",  "rgba(22,163,74,0.14)",  "rgba(217,119,6,0.14)",  "rgba(124,58,237,0.14)"];
+    const data = [
+      [1, 3, 2, 4],
+      [5, 6, 1, 2],
+      [3, 1, 9, 2],
+      [2, 0, 4, 7]
+    ];
+    const maxOut = [[6, 4], [3, 9]];
+    const avgOut = [[3.8, 2.3], [1.5, 5.5]];
+
+    const cell = 30, gx = 32, gy = 30;
+    const tIn = el("text", { x: gx + 2 * cell, y: 18, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+    tIn.textContent = "Bemenet (4×4)";
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const q = (r >= 2 ? 2 : 0) + (c >= 2 ? 1 : 0);
+        el("rect", { x: gx + c * cell, y: gy + r * cell, width: cell, height: cell, fill: cols[q], stroke: bd });
+        const t = el("text", { x: gx + c * cell + cell / 2, y: gy + r * cell + 19, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: txt });
+        t.textContent = data[r][c];
+      }
+    }
+
+    function drawOut(x0, title, mat) {
+      const tt = el("text", { x: x0 + 42, y: 18, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+      tt.textContent = title;
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          const q = r * 2 + c;
+          el("rect", { x: x0 + c * 42, y: gy + 18 + r * 42, width: 42, height: 42, fill: cols[q], stroke: bd, "stroke-width": 1.3 });
+          const t = el("text", { x: x0 + c * 42 + 21, y: gy + 18 + r * 42 + 25, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: txt });
+          t.textContent = mat[r][c];
+        }
+      }
+    }
+
+    const a1 = el("text", { x: 205, y: 95, "text-anchor": "middle", "font-size": 18, fill: sub }); a1.textContent = "→";
+    drawOut(242, "Max Pooling (2×2)", maxOut);
+    drawOut(398, "Average Pooling (2×2)", avgOut);
+
+    const gNote = el("text", { x: 565, y: 74, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: txt });
+    gNote.textContent = "Global Avg Pool:";
+    const gNote2 = el("text", { x: 565, y: 91, "text-anchor": "middle", "font-size": 9.8, fill: sub });
+    gNote2.textContent = "egy egész H×W térképet";
+    const gNote3 = el("text", { x: 565, y: 106, "text-anchor": "middle", "font-size": 9.8, fill: sub });
+    gNote3.textContent = "1etlen számmá átlagol";
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+<div class="callout callout-style-default callout-note callout-titled" title="Global Average Pooling (GAP) — az FC helyett">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Global Average Pooling (GAP) — az FC helyett
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Régebben a háló végén lévő <code>Flatten → FC</code> rétegekben volt a súlyok többsége (VGG-16-nál <strong>~90%</strong>!).<br>
+A <strong>GAP</strong> egyszerűen <strong>minden térképet egyetlen számmá átlagol</strong> — pl. <code>7×7×1024</code> helyett <strong><code>1×1×1024</code></strong> marad. Nincs tanulható súlya, így kevésbé túltanul a háló.</p>
+</div>
+</div>
+</section>
+<section id="az-11-konvolúció-bottleneck" class="level2">
+<h2 data-anchor-id="az-11-konvolúció-bottleneck">Az 1×1 konvolúció (bottleneck)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Mire jó egy 1×1-es szűrő?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Mire jó egy 1×1-es szűrő?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A kép méretét (<code>H×W</code>) nem változtatja meg, viszont minden pixelnél <strong>összekeveri a csatornákat</strong>.</p>
+<ol type="1">
+<li><strong>Csatornacsökkentés (<em>bottleneck</em>):</strong> egy drága <code>3×3</code> vagy <code>5×5</code> réteg előtt összenyomja a csatornákat (pl. <code>256 → 64</code>), így sokkal gyorsabb lesz a számítás.</li>
+<li><strong>Extra nemlinearitás:</strong> a mögötte lévő ReLU miatt okosabb dolgokat tud tanulni a háló.</li>
+</ol>
+<p><em>Példa:</em> <code>192</code> csatornán drága az <code>5×5</code>-ös szűrő; ha előtte <code>1×1</code>-gyel <code>16</code>-ra szűkítjük, töredékére esik a műveletigény.</p>
+</div>
+</div>
+</section>
+<section id="nevezetes-cnn-architektúrák-áttekintés" class="level2">
+<h2 data-anchor-id="nevezetes-cnn-architektúrák-áttekintés">Nevezetes CNN-architektúrák (áttekintés)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Klasszikus mérföldkövek">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Klasszikus mérföldkövek
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>LeNet-5 (1998):</strong> kézzel írt számjegyekre készült az első híres CNN (<code>5×5</code> szűrők + <code>2×2</code> avg pool → FC rétegek → 10 kimenet).</li>
+<li><strong>AlexNet (2012):</strong> az ImageNet-áttörés (<code>227×227×3</code>, 5 Conv + 3 FC, ~60M súly). Újdonságai: <strong>ReLU</strong>, <strong>Dropout</strong>, adatbővítés, 2 GPU.</li>
+<li><strong>ZFNet (2013):</strong> finomított AlexNet (<code>7×7, S=2</code> az elején). Itt mutatták meg először, mit „lát” a háló rétegről rétegre (élek → textúrák → részek → tárgyak).</li>
+<li><strong>VGG-16 (2014):</strong> egyszerű és szabályos — <strong>csak <code>3×3</code> conv</strong> (<code>P=1</code>) és <code>2×2</code> max pool (<code>64 → 128 → 256 → 512</code> csatorna). Két <code>3×3</code> ugyanannyit lát, mint egy <code>5×5</code>, kevesebb súllyal (<code>18</code> vs. <code>25</code>), és 2 ReLU-val. Hátránya: hatalmas (~138M súly).</li>
+</ul>
+</div>
+</div>
+<section id="googlenet-inception-20142016-és-resnet-2015" class="level3">
+<h3 data-anchor-id="googlenet-inception-20142016-és-resnet-2015">GoogLeNet / Inception (2014–2016) és ResNet (2015)</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Inception és ResNet — két okos építőkő">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Inception és ResNet — két okos építőkő
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>GoogLeNet (Inception):</strong> egyszerre futtat <code>1×1</code>, <code>3×3</code> és <code>5×5</code> ágakat (a drágák előtt <code>1×1</code> szűkítéssel), és a végén <strong>összefűzi (<code>concat</code>)</strong> őket. <em>(v2: <code>5×5</code> → két <code>3×3</code> + BatchNorm; v3: <code>1×n</code> és <code>n×1</code> bontás + Label Smoothing; v4: letisztultabb blokkok.)</em></li>
+<li><strong>ResNet (2015):</strong> nagyon mély hálóknál már romlott a pontosság. A megoldás a <strong>skip kapcsolat</strong>: a blokk hozzáadja a bemenetet a saját kimenetéhez (<strong><span class="math inline">\(y = F(x) + x\)</span></strong>). Mély verziókban (<code>ResNet-50/101/152</code>) <code>1×1 → 3×3 → 1×1</code> bottleneck blokkot használ.</li>
+</ul>
+</div>
+</div>
+<div class="nh-card" style="max-width:780px;">
+  <div class="nh-top">
+    <div class="nh-title">Két ikonikus építőkő: Inception modul vs. Residual blokk</div>
+    <div class="nh-badge">Concat vs. Add</div>
+  </div>
+  <svg id="nh_inc_res_svg" class="nh-svg" viewbox="0 0 740 210"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_inc_res_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function box(x, y, w, h, lbl, fill, stroke, tc, fs = 9.8) {
+    el("rect", { x, y, width: w, height: h, rx: 7, fill, stroke, "stroke-width": 1.6 });
+    const t = el("text", { x: x + w / 2, y: y + h / 2 + 3.5, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: tc });
+    t.textContent = lbl;
+  }
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const panel = dark ? "#141b24" : "#f7f1e6";
+    const bg = dark ? "#19202a" : "#ffffff";
+    const bd = dark ? "#334155" : "#cfc2b2";
+    const blue = dark ? "#58a6ff" : "#2563eb";
+    const teal = dark ? "#2dd4bf" : "#0d9488";
+    const green = dark ? "#4ade80" : "#16a34a";
+    const purple = dark ? "#a78bfa" : "#7c3aed";
+
+    // Bal: Inception modul
+    el("rect", { x: 14, y: 12, width: 410, height: 186, rx: 12, fill: panel, stroke: bd });
+    const t1 = el("text", { x: 219, y: 31, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: txt });
+    t1.textContent = "Inception modul (párhuzamos ágak → Concatenate)";
+
+    box(164, 162, 110, 24, "Előző réteg (x)", bg, bd, sub, 9.2);
+    box(144, 42, 150, 24, "Filter Concat (csatornák)", bg, green, green, 9.4);
+
+    // 4 ág
+    const branches = [
+      { cx: 66,  items: [{ y: 102, l: "1×1 Conv", c: blue }] },
+      { cx: 168, items: [{ y: 120, l: "1×1 Conv", c: blue }, { y: 82, l: "3×3 Conv", c: teal }] },
+      { cx: 270, items: [{ y: 120, l: "1×1 Conv", c: blue }, { y: 82, l: "5×5 Conv", c: teal }] },
+      { cx: 372, items: [{ y: 120, l: "3×3 Pool", c: purple }, { y: 82, l: "1×1 Conv", c: blue }] }
+    ];
+    branches.forEach(br => {
+      el("line", { x1: 219, y1: 162, x2: br.cx, y2: br.items[0].y + 24, stroke: sub, "stroke-width": 1.2 });
+      br.items.forEach((it, idx) => {
+        box(br.cx - 42, it.y, 84, 24, it.l, bg, it.c, it.c, 9.2);
+        if (idx > 0) el("line", { x1: br.cx, y1: br.items[idx - 1].y, x2: br.cx, y2: it.y + 24, stroke: sub, "stroke-width": 1.2 });
+      });
+      const topY = br.items[br.items.length - 1].y;
+      el("line", { x1: br.cx, y1: topY, x2: 219, y2: 66, stroke: sub, "stroke-width": 1.2 });
+    });
+
+    // Jobb: ResNet Residual blokk
+    el("rect", { x: 446, y: 12, width: 280, height: 186, rx: 12, fill: panel, stroke: bd });
+    const t2 = el("text", { x: 586, y: 31, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: txt });
+    t2.textContent = "ResNet blokk (y = F(x) + x)";
+
+    box(526, 162, 100, 24, "Bemenet (x)", bg, bd, sub, 9.2);
+    box(516, 118, 120, 26, "3×3 Conv + ReLU", bg, blue, blue, 9.4);
+    box(516, 78,  120, 26, "3×3 Conv", bg, blue, blue, 9.4);
+    el("line", { x1: 576, y1: 162, x2: 576, y2: 144, stroke: sub, "stroke-width": 1.4 });
+    el("line", { x1: 576, y1: 118, x2: 576, y2: 104, stroke: sub, "stroke-width": 1.4 });
+    el("line", { x1: 576, y1: 78,  x2: 576, y2: 63,  stroke: sub, "stroke-width": 1.4 });
+
+    // Összeadás csomópont
+    el("circle", { cx: 576, cy: 52, r: 12, fill: bg, stroke: green, "stroke-width": 2 });
+    const pl = el("text", { x: 576, y: 56, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: green });
+    pl.textContent = "+";
+    const rt = el("text", { x: 604, y: 55, "font-size": 9.3, "font-weight": 700, fill: green });
+    rt.textContent = "ReLU";
+
+    // Skip kapcsolat ív
+    el("path", { d: "M 626 174 L 680 174 L 680 52 L 589 52", fill: "none", stroke: green, "stroke-width": 2.2 });
+    const sk = el("text", { x: 690, y: 116, "text-anchor": "middle", "font-size": 9.2, "font-weight": 700, fill: green, transform: "rotate(90 690 116)" });
+    sk.textContent = "Skip (+ x)";
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+<div class="callout callout-style-default callout-note callout-titled" title="További modern ötletek: DenseNet és EfficientNet">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>További modern ötletek: DenseNet és EfficientNet
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>DenseNet (2017):</strong> minden réteg <strong>összefűzi (<code>concat</code>) az összes előző réteg kimenetét</strong> — jól áramlik a gradiens és újrahasznosítja a jellemzőket, de több memória kell.</li>
+<li><strong>EfficientNet (2019):</strong> <strong>egyszerre növeli</strong> a mélységet (<span class="math inline">\(d\)</span>), a csatornaszámot (<span class="math inline">\(w\)</span>) és a képfelbontást (<span class="math inline">\(r\)</span>) úgy, hogy <span class="math inline">\(\alpha \beta^2 \gamma^2 \approx 2\)</span> — így nagyon jó pontosságot ad kevés súllyal.</li>
+</ul>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Architektúra</th>
+<th>Év</th>
+<th>Fő szerkezeti ötlet</th>
+<th>Megjegyzés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LeNet-5</strong></td>
+<td>1998</td>
+<td><code>5×5</code> conv + <code>2×2</code> avg pool</td>
+<td>Kézzel írt számjegyek, az alapminta</td>
+</tr>
+<tr class="even">
+<td><strong>AlexNet</strong></td>
+<td>2012</td>
+<td>ReLU, Dropout, 2 GPU, adatbővítés</td>
+<td>~60M paraméter, ImageNet-áttörés</td>
+</tr>
+<tr class="odd">
+<td><strong>ZFNet</strong></td>
+<td>2013</td>
+<td>Finomabb első szűrő (<code>7×7, S=2</code>)</td>
+<td>DeconvNet vizualizáció</td>
+</tr>
+<tr class="even">
+<td><strong>VGG-16</strong></td>
+<td>2014</td>
+<td>Csak <code>3×3</code> conv + <code>2×2</code> max pool</td>
+<td>Egységes, de nagyon nagy (~138M param)</td>
+</tr>
+<tr class="odd">
+<td><strong>Inception / GoogLeNet</strong></td>
+<td>2014–16</td>
+<td>Párhuzamos ágak, <code>1×1</code> bottleneck, GAP</td>
+<td>Kevesebb paraméter (v1: ~5M)</td>
+</tr>
+<tr class="even">
+<td><strong>ResNet</strong></td>
+<td>2015</td>
+<td>Reziduális ugrás: <span class="math inline">\(y = F(x) + x\)</span></td>
+<td>Nagyon mély hálók (50–152+ réteg)</td>
+</tr>
+<tr class="odd">
+<td><strong>DenseNet</strong></td>
+<td>2017</td>
+<td>Összes előző réteg összefűzése (<code>concat</code>)</td>
+<td>Erős feature-újrahasznosítás</td>
+</tr>
+<tr class="even">
+<td><strong>EfficientNet</strong></td>
+<td>2019</td>
+<td>Összehangolt skálázás (<span class="math inline">\(d, w, r\)</span>)</td>
+<td>Kiváló pontosság / paraméter arány</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="rekurrens-hálózatok-rnn-és-lstm" class="level1">
+<h1>Rekurrens hálózatok (RNN) és LSTM</h1>
+<section id="mi-az-az-rnn-és-hogyan-működik" class="level2">
+<h2 data-anchor-id="mi-az-az-rnn-és-hogyan-működik">Mi az az RNN és hogyan működik?</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Miért más az RNN, mint a sima MLP?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Miért más az RNN, mint a sima MLP?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A sima MLP minden bemenetet <strong>külön-külön</strong> kezel. A <strong>rekurrens neurális hálózat (RNN)</strong> viszont <strong>sorozatos adatokra</strong> készült (szöveg, beszéd, idősorok, zene), mert van egy <strong>belső memóriája (<span class="math inline">\(h_t\)</span>, rejtett állapot)</strong>.</p>
+<p>Ahogy balról jobbra halad a mondat szavain (<span class="math inline">\(x_1, x_2, \dots, x_n\)</span>), minden <span class="math inline">\(t\)</span> lépésben két dolgot kap: 1. az <strong>aktuális szót</strong> (<span class="math inline">\(x_t\)</span>), 2. az <strong>előző lépés emlékezetét</strong> (<span class="math inline">\(h_{t-1}\)</span>).</p>
+<p>Ebből számolja ki az új állapotot: <span class="math display">\[h_t = \tanh\!\bigl(W_{xh}\,x_t + W_{hh}\,h_{t-1} + b\bigr)\]</span></p>
+<ul>
+<li><strong><span class="math inline">\(W_{xh}\)</span>:</strong> az aktuális bemenet súlymátrixa.</li>
+<li><strong><span class="math inline">\(W_{hh}\)</span>:</strong> a múltból hozott memória súlymátrixa <em>(ez a „hurok”)</em>.</li>
+<li><strong><span class="math inline">\(\tanh\)</span>:</strong> <code>-1</code> és <code>+1</code> közé szorítja az értéket.</li>
+<li><strong>Súlymegosztás:</strong> minden szónál <strong>ugyanazokat</strong> a <span class="math inline">\(W_{xh}, W_{hh}\)</span> súlyokat használja.</li>
+</ul>
+<p>Ha tényleges döntés is kell (pl. osztályozás vagy következő szó), a végére teszünk egy kimeneti réteget: <span class="math display">\[y_t = \operatorname{Softmax}\!\bigl(W_{hy}\,h_t + b_y\bigr)\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Kézzelfogható példa: miért érzi a „nem jó” mondatot negatívnak?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Kézzelfogható példa: miért érzi a „nem jó” mondatot negatívnak?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Legyen egy <strong>1 számjegyű</strong> kis RNN, ami eldönti egy rövid véleményről, hogy <strong>negatív vagy pozitív</strong>. Tegyük fel, hogy a háló már megtanulta ezeket a fix súlyokat (ezek <strong>minden szónál ugyanazok</strong> — ez a súlymegosztás): <span class="math display">\[W_{xh} = 1.0, \qquad W_{hh} = 1.2, \qquad b = 0, \qquad \text{kezdő memória: } h_0 = 0\]</span></p>
+<p>A szavakat egyetlen számmal kódoljuk: <strong>„nem”</strong> <span class="math inline">\(= -1.0\)</span>, <strong>„jó”</strong> <span class="math inline">\(= +0.8\)</span>.</p>
+<ol type="1">
+<li><p><strong>1. szó — „nem” (<span class="math inline">\(x_1 = -1.0\)</span>):</strong> <span class="math display">\[h_1 = \tanh\!\bigl(1.0 \cdot (-1.0) + 1.2 \cdot 0\bigr) = \tanh(-1.0) \approx \mathbf{-0.76}\]</span></p>
+<blockquote class="blockquote">
+<p>Az RNN megjegyezte a memóriájába, hogy az előző szó erősen negatív volt.</p>
+</blockquote></li>
+<li><p><strong>2. szó — „jó” (<span class="math inline">\(x_2 = +0.8\)</span>):</strong> <span class="math display">\[h_2 = \tanh\!\bigl(1.0 \cdot 0.8 + 1.2 \cdot (-0.76)\bigr) = \tanh(-0.11) \approx \mathbf{-0.11}\]</span></p>
+<blockquote class="blockquote">
+<p>Bár a „jó” önmagában pozitív lenne — <span class="math inline">\(+0.8\)</span>-ból <span class="math inline">\(\tanh(0.8) \approx +0.66\)</span> —, a <span class="math inline">\(h_1\)</span>-ből hozott negatív emlék lehúzza negatívba!</p>
+</blockquote></li>
+<li><p><strong>Kimeneti réteg (<code>Softmax</code>):</strong> tegyük fel, hogy a végső réteg súlyai <span class="math inline">\(W_{hy} = [-4,\; +4]^\top\)</span>, <span class="math inline">\(b_y = 0\)</span>:</p>
+<ul>
+<li>Logitok: <span class="math inline">\(z = [-4 \cdot (-0.11),\; +4 \cdot (-0.11)] = [+0.44,\; -0.44]\)</span></li>
+<li><code>Softmax</code> után: <strong><span class="math inline">\(y_2 \approx [0.71,\; 0.29]\)</span></strong> → vagyis <strong>71% negatív</strong>, 29% pozitív!</li>
+</ul></li>
+</ol>
+</div>
+</div>
+<div class="nh-card" style="max-width:780px;">
+  <div class="nh-top">
+    <div class="nh-title">Az RNN összecsukva (bal) és időben kiterítve (jobb)</div>
+    <div class="nh-badge">súlymegosztás</div>
+  </div>
+  <svg id="nh_rnn_unfold_svg" class="nh-svg" viewbox="0 0 740 190"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_rnn_unfold_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const bd = dark ? "#334155" : "#cfc2b2";
+    const panel = dark ? "#141b24" : "#f7f1e6";
+    const boxBg = dark ? "#19202a" : "#ffffff";
+    const blue = dark ? "#58a6ff" : "#2563eb";
+    const green = dark ? "#4ade80" : "#16a34a";
+    const purple = dark ? "#a78bfa" : "#7c3aed";
+
+    const defs = el("defs");
+    [["rArr", sub], ["rBlue", blue]].forEach(([id, col]) => {
+      const m = document.createElementNS(NS, "marker");
+      m.setAttribute("id", id); m.setAttribute("viewBox", "0 0 10 10");
+      m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
+      m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
+      m.setAttribute("orient", "auto");
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", "M0 1 L10 5 L0 9 z"); p.setAttribute("fill", col);
+      m.appendChild(p); defs.appendChild(m);
+    });
+
+    el("rect", { x: 16, y: 14, width: 170, height: 162, rx: 12, fill: panel, stroke: bd });
+    const tl = el("text", { x: 101, y: 33, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+    tl.textContent = "Összecsukva";
+
+    el("path", { d: "M 122 86 C 166 56, 166 130, 122 104", fill: "none", stroke: blue, "stroke-width": 2, "marker-end": "url(#rBlue)" });
+    const wh = el("text", { x: 160, y: 98, "text-anchor": "middle", "font-size": 9.2, "font-weight": 700, fill: blue });
+    wh.textContent = "Wₕₕ";
+
+    el("rect", { x: 70, y: 74, width: 52, height: 42, rx: 8, fill: boxBg, stroke: blue, "stroke-width": 2 });
+    const ht = el("text", { x: 96, y: 99, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: blue });
+    ht.textContent = "RNN";
+
+    el("line", { x1: 96, y1: 144, x2: 96, y2: 118, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#rArr)" });
+    const xt = el("text", { x: 96, y: 160, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: green });
+    xt.textContent = "xₜ";
+
+    el("line", { x1: 96, y1: 74, x2: 96, y2: 52, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#rArr)" });
+    const yt = el("text", { x: 110, y: 54, "font-size": 10.5, "font-weight": 700, fill: purple });
+    yt.textContent = "yₜ";
+
+    const eq = el("text", { x: 204, y: 100, "text-anchor": "middle", "font-size": 18, fill: sub });
+    eq.textContent = "=";
+
+    el("rect", { x: 222, y: 14, width: 502, height: 162, rx: 12, fill: panel, stroke: bd });
+    const tr = el("text", { x: 473, y: 33, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+    tr.textContent = "Időben kiterítve (pl. egy 4 szavas mondat)";
+
+    const words = ["A", "kutya", "gyorsan", "fut"];
+    for (let i = 0; i < 4; i++) {
+      const cx = 290 + i * 120;
+      el("rect", { x: cx - 28, y: 74, width: 56, height: 42, rx: 8, fill: boxBg, stroke: blue, "stroke-width": 1.8 });
+      const cellT = el("text", { x: cx, y: 99, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: blue });
+      cellT.textContent = `h${i + 1}`;
+
+      el("line", { x1: cx, y1: 144, x2: cx, y2: 118, stroke: sub, "stroke-width": 1.5, "marker-end": "url(#rArr)" });
+      const wT = el("text", { x: cx, y: 160, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: green });
+      wT.textContent = `x${i + 1}: „${words[i]}”`;
+
+      el("line", { x1: cx, y1: 74, x2: cx, y2: 52, stroke: sub, "stroke-width": 1.5, "marker-end": "url(#rArr)" });
+      const yT = el("text", { x: cx + 14, y: 54, "font-size": 10, "font-weight": 700, fill: purple });
+      yT.textContent = `y${i + 1}`;
+
+      if (i < 3) {
+        el("line", { x1: cx + 28, y1: 95, x2: cx + 90, y2: 95, stroke: blue, "stroke-width": 2, "marker-end": "url(#rBlue)" });
+      }
+    }
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+<div class="callout callout-style-default callout-note callout-titled" title="Az RNN 4 tipikus használati módja">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Az RNN 4 tipikus használati módja
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>One-to-Many (egyből sokat):</strong> egy bemenetből sorozatot készít. <em>Példa: képfeliratozás (1 kép → 1 mondat).</em></li>
+<li><strong>Many-to-One (sokból egyet):</strong> beolvassa az egész sorozatot, és csak a végén ad egy választ. <em>Példa: érzelemanalízis (filmkritika → pozitív/negatív).</em></li>
+<li><strong>Many-to-Many szinkron:</strong> minden szóhoz azonnal ad egy kimenetet. <em>Példa: szófaji elemzés (főnév, ige…), szöveggenerálás.</em></li>
+<li><strong>Encoder–Decoder (sokból sokat késleltetve):</strong> az első RNN összefoglalja a bemeneti mondatot egy vektorba, a második ebből legenerálja a választ. <em>Példa: gépi fordítás.</em></li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Mi a baj a sima RNN-nel? — Az eltűnő gradiens">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Mi a baj a sima RNN-nel? — Az eltűnő gradiens
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Az RNN-t <strong>BPTT-vel</strong> (<em>Backpropagation Through Time</em>) tanítják — vagyis visszafelé terjesztik a hibát az időben kiterített lépéseken.</p>
+<p>Ha hosszú a mondat, a gradiens <strong>minden lépésnél újra szorzódik</strong>, és hamar szinte <strong>0-ra csökken</strong>. Ezért a sima RNN-nek csak <strong>rövid távú memóriája</strong> van: a mondat végére elfelejti az elején lévő fontos szavakat.</p>
+</div>
+</div>
+</section>
+<section id="lstm-long-short-term-memory" class="level2">
+<h2 data-anchor-id="lstm-long-short-term-memory">LSTM (Long Short-Term Memory)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Hogyan oldja meg az LSTM a felejtést?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hogyan oldja meg az LSTM a felejtést?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Az <strong>LSTM</strong> úgy javítja ki a sima RNN-t, hogy <strong>két memóriaágat</strong> használ:</p>
+<ul>
+<li><strong>Cellaállapot (<span class="math inline">\(C_t\)</span>):</strong> ez a <strong>hosszú távú memória</strong> — olyan, mint egy futószalag a cella tetején, amin az információ szinte változatlanul végig tud menni.</li>
+<li><strong>Rejtett állapot (<span class="math inline">\(h_t\)</span>):</strong> ez a <strong>rövid távú memória / látható kimenet</strong>.</li>
+</ul>
+<p>A cellaállapotot <strong>három szigmoid kapu</strong> vezérli. Mindegyik <code>0</code> és <code>1</code> közötti számot ad ki (<code>0</code> = <strong>teljesen elzár</strong>, <code>1</code> = <strong>mindent átenged</strong>):</p>
+<ol type="1">
+<li><strong>Felejtő kapu (<em>Forget Gate</em>):</strong> eldönti, mit <strong>töröljünk</strong> a régi memóriából (<span class="math inline">\(C_{t-1}\)</span>).</li>
+<li><strong>Bemeneti kapu (<em>Input Gate</em>):</strong> eldönti, mennyi <strong>új infót</strong> írjunk be az aktuális szóból.</li>
+<li><strong>Kimeneti kapu (<em>Output Gate</em>):</strong> eldönti, a frissített memóriából mit <strong>mutassunk meg</strong> kifelé (<span class="math inline">\(h_t\)</span>).</li>
+</ol>
+</div>
+</div>
+<div class="nh-card" style="max-width:780px;">
+  <div class="nh-top">
+    <div class="nh-title">Egy LSTM-cella felépítése (2 memóriaág + 3 kapu)</div>
+    <div class="nh-badge">σ ∈ [0, 1]</div>
+  </div>
+  <svg id="nh_lstm_svg" class="nh-svg" viewbox="0 0 740 220"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_lstm_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const panel = dark ? "#141b24" : "#f7f1e6";
+    const bg = dark ? "#19202a" : "#ffffff";
+    const bd = dark ? "#334155" : "#cfc2b2";
+    const blue = dark ? "#58a6ff" : "#2563eb";
+    const green = dark ? "#4ade80" : "#16a34a";
+    const red = dark ? "#f87171" : "#dc2626";
+    const purple = dark ? "#a78bfa" : "#7c3aed";
+
+    const defs = el("defs");
+    [["lArr", sub], ["lGreen", green], ["lBlue", blue]].forEach(([id, col]) => {
+      const m = document.createElementNS(NS, "marker");
+      m.setAttribute("id", id); m.setAttribute("viewBox", "0 0 10 10");
+      m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
+      m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
+      m.setAttribute("orient", "auto");
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", "M0 1 L10 5 L0 9 z"); p.setAttribute("fill", col);
+      m.appendChild(p); defs.appendChild(m);
+    });
+
+    el("rect", { x: 118, y: 24, width: 504, height: 152, rx: 16, fill: panel, stroke: bd, "stroke-width": 1.8 });
+
+    el("line", { x1: 68, y1: 58, x2: 672, y2: 58, stroke: green, "stroke-width": 3.2, "marker-end": "url(#lGreen)" });
+    const ct1 = el("text", { x: 46, y: 62, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: green });
+    ct1.textContent = "Cₜ₋₁";
+    const ct2 = el("text", { x: 694, y: 62, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: green });
+    ct2.textContent = "Cₜ";
+    const cLbl = el("text", { x: 370, y: 42, "text-anchor": "middle", "font-size": 9.8, "font-weight": 700, fill: green });
+    cLbl.textContent = "Hosszú távú memória („futószalag”)";
+
+    el("line", { x1: 68, y1: 154, x2: 520, y2: 154, stroke: blue, "stroke-width": 2.2 });
+    const ht1 = el("text", { x: 46, y: 158, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: blue });
+    ht1.textContent = "hₜ₋₁";
+
+    el("line", { x1: 162, y1: 204, x2: 162, y2: 154, stroke: sub, "stroke-width": 2 });
+    const xt = el("text", { x: 162, y: 215, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+    xt.textContent = "xₜ (aktuális szó)";
+
+    function gate(cx, subLbl, col) {
+      el("line", { x1: cx, y1: 154, x2: cx, y2: 126, stroke: blue, "stroke-width": 1.6 });
+      el("rect", { x: cx - 22, y: 100, width: 44, height: 26, rx: 6, fill: bg, stroke: col, "stroke-width": 1.8 });
+      const t = el("text", { x: cx, y: 117, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: col });
+      t.textContent = "σ";
+      const s = el("text", { x: cx, y: 141, "text-anchor": "middle", "font-size": 8.9, "font-weight": 600, fill: col });
+      s.textContent = subLbl;
+    }
+
+    function op(cx, cy, sym, col) {
+      el("circle", { cx, cy, r: 12, fill: bg, stroke: col, "stroke-width": 2 });
+      const t = el("text", { x: cx, y: cy + 4.5, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: col });
+      t.textContent = sym;
+    }
+
+    gate(210, "Felejtő", red);
+    el("line", { x1: 210, y1: 100, x2: 210, y2: 71, stroke: red, "stroke-width": 1.6 });
+    op(210, 58, "×", red);
+
+    gate(325, "Bemeneti", green);
+    el("line", { x1: 395, y1: 154, x2: 395, y2: 126, stroke: blue, "stroke-width": 1.6 });
+    el("rect", { x: 369, y: 100, width: 52, height: 26, rx: 6, fill: bg, stroke: sub, "stroke-width": 1.6 });
+    const tn = el("text", { x: 395, y: 117, "text-anchor": "middle", "font-size": 10.2, "font-weight": 700, fill: txt });
+    tn.textContent = "tanh";
+
+    el("path", { d: "M 325 100 L 325 84 L 383 84", fill: "none", stroke: green, "stroke-width": 1.5 });
+    el("line", { x1: 395, y1: 100, x2: 395, y2: 96, stroke: sub, "stroke-width": 1.5 });
+    op(395, 84, "×", green);
+    el("line", { x1: 395, y1: 72, x2: 395, y2: 70, stroke: green, "stroke-width": 1.6 });
+    op(395, 58, "+", green);
+
+    gate(520, "Kimeneti", purple);
+    el("path", { d: "M 556 58 L 556 76", fill: "none", stroke: green, "stroke-width": 1.8 });
+    el("rect", { x: 534, y: 76, width: 44, height: 22, rx: 5, fill: bg, stroke: sub, "stroke-width": 1.4 });
+    const tOut = el("text", { x: 556, y: 90.5, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: txt });
+    tOut.textContent = "tanh";
+    el("line", { x1: 556, y1: 98, x2: 556, y2: 102, stroke: sub, "stroke-width": 1.5 });
+    el("path", { d: "M 542 113 L 544 113", fill: "none", stroke: purple, "stroke-width": 1.6 });
+    op(556, 113, "×", purple);
+
+    el("line", { x1: 568, y1: 113, x2: 672, y2: 113, stroke: blue, "stroke-width": 2.2, "marker-end": "url(#lBlue)" });
+    const ht2 = el("text", { x: 694, y: 117, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: blue });
+    ht2.textContent = "hₜ";
+    const hLbl = el("text", { x: 694, y: 132, "text-anchor": "middle", "font-size": 8.6, fill: sub });
+    hLbl.textContent = "(kimenet)";
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+<div class="callout callout-style-default callout-caution callout-titled" title="Kézzelfogható példa: hogyan működik a 3 kapu egy mondaton?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Kézzelfogható példa: hogyan működik a 3 kapu egy mondaton?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Képzeld el, hogy a hálónak ezt a mondatot kell befejeznie (a megfelelő <strong>egyes vagy többes számú</strong> igét eltalálva):<br>
+<em>„A <strong>fiú</strong>, aki sok könyvet olvasott és szeretett úszni, jól <strong><code>___</code></strong>.”</em></p>
+<ol type="1">
+<li><strong>A mondat elején („A fiú”):</strong>
+<ul>
+<li><strong>Bemeneti kapu → <code>1</code> (nyitva):</strong> fontos új információ! Beírja a hosszú távú memóriába (<span class="math inline">\(C_t\)</span>): <strong><code>egyes szám (fiú)</code></strong>.</li>
+</ul></li>
+<li><strong>A hosszú közbülső résznél (<em>„aki sok könyvet olvasott és szeretett úszni”</em>):</strong>
+<ul>
+<li><strong>Felejtő kapu → <code>1</code> (megtartja):</strong> nem törli a <span class="math inline">\(C_t\)</span>-ben lévő <em>„egyes szám”</em> infót.</li>
+<li><strong>Bemeneti kapu → <code>0</code> (zárva):</strong> a mellékes szavak nem írják felül az alanyt.</li>
+</ul>
+<blockquote class="blockquote">
+<p>Egy sima RNN itt már rég elfelejtette volna a mondat elejét!</p>
+</blockquote></li>
+<li><strong>A hiányzó igénél (<em>„… jól <code>___</code>”</em>):</strong>
+<ul>
+<li><strong>Kimeneti kapu → <code>1</code> (nyitva):</strong> most végre kell az alany száma! Kiengedi a <span class="math inline">\(C_t\)</span>-ből a <strong><code>egyes szám</code></strong> infót a <span class="math inline">\(h_t\)</span> kimenetre → így a háló egyes számú igét választ (pl. <em>„tanul”</em>, nem <em>„tanulnak”</em>).</li>
+</ul></li>
+<li><strong>Amikor új mondat kezdődik (<em>„A <strong>fiúk</strong>…”</em>):</strong>
+<ul>
+<li><strong>Felejtő kapu → <code>0</code> (töröl):</strong> eldobja a régi <em>„egyes szám”</em> emléket.</li>
+<li><strong>Bemeneti kapu → <code>1</code> (nyitva):</strong> beírja a helyére az újat: <strong><code>többes szám (fiúk)</code></strong>.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="gru-gated-recurrent-unit" class="level2">
+<h2 data-anchor-id="gru-gated-recurrent-unit">GRU (Gated Recurrent Unit)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="A GRU — az egyszerűbb, gyorsabb LSTM">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A GRU — az egyszerűbb, gyorsabb LSTM
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>GRU</strong> ugyanazt a problémát oldja meg, mint az LSTM (eltűnő gradiens ellen kapuk), csak <strong>egyszerűbben</strong>:</p>
+<ul>
+<li><strong>Nincs külön cellaállapota (<span class="math inline">\(C_t\)</span>)</strong>, csak egyetlen rejtett állapota van (<span class="math inline">\(h_t\)</span>).</li>
+<li><strong>2 kapuja van</strong> 3 helyett:
+<ol type="1">
+<li><strong>Frissítési kapu (<em>Update Gate</em>):</strong> eldönti, mennyit tartsunk meg a múltból (összevonja az LSTM felejtő és bemeneti kapuját).</li>
+<li><strong>Visszaállító kapu (<em>Reset Gate</em>):</strong> eldönti, mennyit felejtsünk el az előző állapotból az új érték számításakor.</li>
+</ol></li>
+</ul>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Szempont</th>
+<th><strong>LSTM (1997)</strong></th>
+<th><strong>GRU (2014)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kapuk száma</td>
+<td><strong>3</strong> (Forget, Input, Output)</td>
+<td><strong>2</strong> (Update, Reset)</td>
+</tr>
+<tr class="even">
+<td>Belső memória</td>
+<td>Külön cellaállapot (<span class="math inline">\(C_t\)</span>) <strong>és</strong> rejtett állapot (<span class="math inline">\(h_t\)</span>)</td>
+<td>Csak <strong>rejtett állapot</strong> (<span class="math inline">\(h_t\)</span>)</td>
+</tr>
+<tr class="odd">
+<td>Paraméterszám</td>
+<td>Több, összetettebb</td>
+<td>Kevesebb, egyszerűbb</td>
+</tr>
+<tr class="even">
+<td>Sebesség / memória</td>
+<td>Lassabb tanítás, több memória</td>
+<td>Gyorsabb, kisebb memóriaigény</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tartó-vektor-gépek-svm" class="level1">
+<h1>Tartó vektor gépek (SVM)</h1>
+<section id="svm-szeparálásra-osztályozásra" class="level2">
+<h2 data-anchor-id="svm-szeparálásra-osztályozásra">SVM szeparálásra (osztályozásra)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Az SVM lényege röviden (részletesebben: Gépi tanulás jegyzet)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Az SVM lényege röviden (részletesebben: Gépi tanulás jegyzet)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Az SVM-ről a <a href="../gepi-tanulas/gepi-tanulas.html#support-vector-machine-svm">Gépi tanulás jegyzet SVM fejezetében</a> már részletesen volt szó — itt csak az áttekintő lényeg:</p>
+<ul>
+<li><strong>Legszélesebb sáv (<em>maximum margin</em>):</strong> a két osztály közé nem akármilyen elválasztó egyenest (hipersíkot) teszünk, hanem azt, amelyik <strong>a lehető legtávolabb van</strong> mindkét csoport legközelebbi pontjaitól.</li>
+<li><strong>Tartóvektorok (<em>support vectors</em>):</strong> pontosan azok a pontok, amelyek <strong>a sáv szélén fekszenek</strong> — lényegében egyedül ők határozzák meg a döntési határt.</li>
+<li><strong>Nem szeparálható eset (<em>soft margin</em>):</strong> néhány pont átlóghat a sávba vagy a rossz oldalra; ezt a <strong><span class="math inline">\(C\)</span></strong> büntetőparaméter szabályozza (nagy <span class="math inline">\(C\)</span> = szigorúbb, kis <span class="math inline">\(C\)</span> = engedékenyebb).</li>
+<li><strong>Nemlineáris eset (<em>kernel trükk</em>):</strong> a pontokat egy magasabb dimenziójú térbe képzeljük, de valójában csak a belső szorzatot cseréljük ki egy <strong><span class="math inline">\(K(x_i, x)\)</span></strong> magfüggvényre (pl. polinomiális, RBF/Gauss, szigmoid).</li>
+</ul>
+</div>
+</div>
+<div class="nh-card" style="max-width:680px;">
+  <div class="nh-top">
+    <div class="nh-title">SVM szeparálás: legszélesebb sáv és tartóvektorok</div>
+    <div class="nh-badge">max margin</div>
+  </div>
+  <svg id="nh_svm_sep_svg" class="nh-svg" viewbox="0 0 640 190"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_svm_sep_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const blue = dark ? "#58a6ff" : "#2563eb";
+    const org = dark ? "#fb923c" : "#ea580c";
+    const lineC = dark ? "#4ade80" : "#16a34a";
+    const band = dark ? "rgba(74,222,128,0.10)" : "rgba(22,163,74,0.09)";
+
+    el("polygon", { points: "170,180 390,10 470,10 250,180", fill: band });
+    el("line", { x1: 170, y1: 180, x2: 390, y2: 10, stroke: lineC, "stroke-width": 1.3, "stroke-dasharray": "5,4", opacity: 0.75 });
+    el("line", { x1: 250, y1: 180, x2: 470, y2: 10, stroke: lineC, "stroke-width": 1.3, "stroke-dasharray": "5,4", opacity: 0.75 });
+    el("line", { x1: 210, y1: 180, x2: 430, y2: 10, stroke: lineC, "stroke-width": 2.6 });
+
+    const xL = y => 170 + (180 - y) * (220 / 170);
+    const xR = y => 250 + (180 - y) * (220 / 170);
+
+    const bPts = [[120,62],[165,42],[145,108],[125,148],[xL(68),68],[xL(122),122]];
+    const oPts = [[475,58],[510,98],[465,138],[495,152],[xR(85),85],[xR(138),138]];
+
+    bPts.forEach(([x,y], i) => {
+      const sv = i >= 4;
+      el("circle", { cx: x, cy: y, r: sv ? 6.5 : 5, fill: blue, stroke: sv ? lineC : "none", "stroke-width": sv ? 2.6 : 0 });
+    });
+    oPts.forEach(([x,y], i) => {
+      const sv = i >= 4;
+      el("circle", { cx: x, cy: y, r: sv ? 6.5 : 5, fill: org, stroke: sv ? lineC : "none", "stroke-width": sv ? 2.6 : 0 });
+    });
+
+    const l1 = el("text", { x: 350, y: 26, "font-size": 10, "font-weight": 700, fill: lineC });
+    l1.textContent = "Optimális határ";
+    const l2 = el("text", { x: 318, y: 175, "font-size": 9.8, fill: sub });
+    l2.textContent = "Zöld keret = tartóvektorok (csak ők számítanak)";
+    const l3 = el("text", { x: 86, y: 30, "font-size": 10, "font-weight": 700, fill: txt });
+    l3.textContent = "1. osztály";
+    const l4 = el("text", { x: 525, y: 30, "font-size": 10, "font-weight": 700, fill: txt });
+    l4.textContent = "2. osztály";
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+</section>
+<section id="svm-függvényközelítésre-svr" class="level2">
+<h2 data-anchor-id="svm-függvényközelítésre-svr">SVM függvényközelítésre (SVR)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Miben más a regressziós SVM? — Az ε-cső!">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Miben más a regressziós SVM? — Az ε-cső!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Az SVM nemcsak osztályozni, hanem <strong>folytonos függvényt közelíteni (regresszió)</strong> is tud — ez a <strong>Support Vector Regression (SVR)</strong>.</p>
+<p>A hagyományos regresszió négyzetes hibát használ (<span class="math inline">\((y - f(x))^2\)</span>), az SVR viszont az <strong><span class="math inline">\(\varepsilon\)</span>-inszenzitív veszteségfüggvényt</strong>: <span class="math display">\[|y - f(x)|_\varepsilon = \begin{cases} 0, &amp; \text{ha } |f(x) - y| \le \varepsilon, \\ |f(x) - y| - \varepsilon, &amp; \text{ha } |f(x) - y| &gt; \varepsilon. \end{cases}\]</span></p>
+<p><strong>Emberi nyelven:</strong> az illesztett görbe köré rajzolunk egy <strong><span class="math inline">\(\pm \varepsilon\)</span> széles „csövet”</strong>.</p>
+<ul>
+<li>Ha egy adatpont a csövön <strong>belül</strong> van → <strong>0 a hiba</strong> <em>(egyáltalán nem érdekel minket a kis zaj!)</em>.<br>
+</li>
+<li>Ha <strong>kilóg</strong> a csőből → csak a túllógó részt büntetjük <strong>lineárisan</strong> (ezért kevésbé érzékeny a kiugró pontokra, mint a négyzetes hiba).</li>
+</ul>
+</div>
+</div>
+<div class="nh-card" style="max-width:740px;">
+  <div class="nh-top">
+    <div class="nh-title">ε-inszenzitív veszteségfüggvény (bal) és ±ε cső regressziónál (jobb)</div>
+    <div class="nh-badge">SVR</div>
+  </div>
+  <svg id="nh_svr_svg" class="nh-svg" viewbox="0 0 680 185"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_svr_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const axis = dark ? "rgba(203,213,225,0.4)" : "rgba(90,72,62,0.4)";
+    const panel = dark ? "#141b24" : "#f7f1e6";
+    const bd = dark ? "#334155" : "#cfc2b2";
+    const red = dark ? "#f87171" : "#dc2626";
+    const green = dark ? "#4ade80" : "#16a34a";
+    const blue = dark ? "#58a6ff" : "#2563eb";
+    const band = dark ? "rgba(74,222,128,0.13)" : "rgba(22,163,74,0.11)";
+
+    el("rect", { x: 14, y: 12, width: 300, height: 160, rx: 10, fill: panel, stroke: bd });
+    const t1 = el("text", { x: 164, y: 31, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+    t1.textContent = "ε-inszenzitív veszteség |y − f(x)|ε";
+
+    el("line", { x1: 44, y1: 136, x2: 284, y2: 136, stroke: axis, "stroke-width": 1.3 });
+    el("line", { x1: 164, y1: 150, x2: 164, y2: 46, stroke: axis, "stroke-width": 1.3 });
+    el("polyline", { points: "54,58 124,136 204,136 274,58", fill: "none", stroke: red, "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    const em = el("text", { x: 124, y: 152, "text-anchor": "middle", "font-size": 9.8, fill: sub }); em.textContent = "−ε";
+    const ep = el("text", { x: 204, y: 152, "text-anchor": "middle", "font-size": 9.8, fill: sub }); ep.textContent = "+ε";
+    const zLbl = el("text", { x: 164, y: 127, "text-anchor": "middle", "font-size": 9.2, "font-weight": 700, fill: green }); zLbl.textContent = "hiba = 0";
+
+    el("rect", { x: 344, y: 12, width: 322, height: 160, rx: 10, fill: panel, stroke: bd });
+    const t2 = el("text", { x: 505, y: 31, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+    t2.textContent = "Illesztett egyenes ±ε csővel";
+
+    const yLine = x => 136 - (x - 370) * 0.27;
+    const eps = 24;
+    el("polygon", {
+      points: `370,${yLine(370)-eps} 640,${yLine(640)-eps} 640,${yLine(640)+eps} 370,${yLine(370)+eps}`,
+      fill: band
+    });
+    el("line", { x1: 370, y1: yLine(370)-eps, x2: 640, y2: yLine(640)-eps, stroke: green, "stroke-width": 1.2, "stroke-dasharray": "4,3", opacity: 0.75 });
+    el("line", { x1: 370, y1: yLine(370)+eps, x2: 640, y2: yLine(640)+eps, stroke: green, "stroke-width": 1.2, "stroke-dasharray": "4,3", opacity: 0.75 });
+    el("line", { x1: 370, y1: yLine(370), x2: 640, y2: yLine(640), stroke: green, "stroke-width": 2.4 });
+
+    const pts = [
+      [392, yLine(392)+6,  false],
+      [428, yLine(428)-10, false],
+      [458, yLine(458)+36, true],
+      [496, yLine(496)-5,  false],
+      [536, yLine(536)-37, true],
+      [575, yLine(575)+9,  false],
+      [612, yLine(612)+31, true]
+    ];
+    pts.forEach(([x,y,out]) => {
+      el("circle", { cx: x, cy: y, r: out ? 5.6 : 4.2, fill: out ? red : blue, stroke: out ? txt : "none", "stroke-width": out ? 1.4 : 0 });
+    });
+
+    const leg = el("text", { x: 505, y: 162, "text-anchor": "middle", "font-size": 9.3, fill: sub });
+    leg.textContent = "Kék = csövön belül (0 hiba)   |   Piros = kilóg (tartóvektor)";
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+<div class="callout callout-style-default callout-caution callout-titled" title="Nemlineáris SVR és magfüggvények (kiegészítés)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-94-contents" aria-controls="callout-94" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Nemlineáris SVR és magfüggvények (kiegészítés)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-94" class="callout-94-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ugyanúgy, mint az osztályozásnál, itt is használható a <strong>kernel trükk</strong> — a közelítő függvény alakja: <span class="math display">\[f(x) = \sum_{i=1}^{N} (\alpha_i - \alpha_i^*)\,K(x, x_i) + b\]</span> Csak azoknak a pontoknak nem <code>0</code> az együtthatója, amelyek <strong>a cső szélén vagy azon kívül</strong> vannak (tartóvektorok).<br>
+<em>Példa magfüggvények a jegyzetből:</em> <strong>RBF (Gauss)</strong>, <strong>polinomiális</strong>, <strong>szigmoid</strong>, illetve <strong>spline / B-spline</strong> és <strong>Fourier (Dirichlet)</strong> magfüggvények.</p>
 </div>
 </div>
 </div>
@@ -8065,7 +10418,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
-</section>
 </section>
 </section>
 
