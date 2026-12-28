@@ -6316,38 +6316,56 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </section>
 </section>
 </section>
-<section id="a-többrétegű-perceptron-tanítása-még-át-kell-nézni-egyelőre-ai-slop" class="level1">
-<h1>A többrétegű perceptron tanítása (még át kell nézni, egyelőre ai slop)</h1>
+<section id="a-többrétegű-perceptron-tanítása" class="level1">
+<h1>A többrétegű perceptron tanítása</h1>
 <section id="az-error-back-propagation-algoritmus" class="level2">
 <h2 data-anchor-id="az-error-back-propagation-algoritmus">Az error-back-propagation algoritmus</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="Miért forradalmi a hiba-visszaterjesztés?">
+<div class="callout callout-style-default callout-note callout-titled" title="Mi az error-back-propagation lényege?">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Miért forradalmi a hiba-visszaterjesztés?
+<span class="screen-reader-only">Note</span>Mi az error-back-propagation lényege?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Egy modern neurális hálózatban milliószámra lehetnek súlyok — mindegyikre külön kiszámítani a veszteség deriváltját lassú és nehézkes lenne. Az <strong>error-back-propagation</strong> (hiba-visszaterjesztés) a láncszabály segítségével <strong>rekurzívan, rétegről rétegre visszafelé</strong> számítja ki az összes lokális gradienst.</p>
-<ul>
-<li><strong>Történeti mérföldkövek:</strong> Bryson és Ho (<strong>1969</strong>) lefektették a matematikai alapot, Paul Werbos (<strong>1974</strong>) elsőként alkalmazta neurális hálókra, majd Rumelhart, Hinton és Williams (<strong>1986</strong>) tették világszerte ismertté.</li>
-</ul>
-<p><strong>A 4 fő lépés emberi nyelven:</strong> 1. <strong>Inicializálás:</strong> kezdő súlyok beállítása. 2. <strong>Előre futtatás (<em>forward pass</em>):</strong> a bemenetet végigküldjük a hálózaton (súlyokat még nem módosítunk). 3. <strong>Hiba mérése:</strong> a kimenetet (<span class="math inline">\(y\)</span>) összevetjük a várt válasszal (<span class="math inline">\(d\)</span>). 4. <strong>Visszaterjesztés és súlyfrissítés (<em>backward pass</em>):</strong> a hibát rétegenként visszafelé áramoltatjuk, és minden súlyt a hiba csökkentésének irányába állítunk.</p>
+<p>Egy neurális hálózatban akár <strong>több millió súly</strong> is lehet — egyesével kiszámítani minden súlyról, hogy <em>„ha kicsit megváltoztatom, mennyit csökken a hiba?”</em>, rettenetesen lassú lenne.</p>
+<p>Az <strong>error-back-propagation</strong> (<em>hiba-visszaterjesztés</em>) ezt úgy oldja meg, hogy a kimeneten mért hibát <strong>visszafelé osztja szét</strong> a rétegek között a súlyok arányában: aki <em>nagyobb súllyal</em> szólt bele a rossz válaszba, az <strong>nagyobb korrekciót</strong> kap. Matematikailag ezt a láncszabály teszi lehetővé, és <strong>egyetlen előre- és egyetlen visszamenettel</strong> minden súly módosítása megvan.</p>
+<p><strong>A 4 fő lépés:</strong></p>
+<ol type="1">
+<li><strong>Kezdés:</strong> a súlyokat kezdő értékekre állítjuk.</li>
+<li><strong>Előre futtatás (<em>forward pass</em>):</strong> a bemenetet végigküldjük a hálózaton, és kiszámoljuk a kimenetet (<span class="math inline">\(y\)</span>). <em>(Itt még nem nyúlunk a súlyokhoz.)</em></li>
+<li><strong>Hiba mérése:</strong> összehasonlítjuk a kapott választ (<span class="math inline">\(y\)</span>) az elvárt válasszal (<span class="math inline">\(d\)</span>), így kapjuk az <span class="math inline">\(e = d - y\)</span> hibát.</li>
+<li><strong>Visszaterjesztés és frissítés (<em>backward pass</em>):</strong> a hibából visszafelé kiszámoljuk minden neuron felelősségét (<span class="math inline">\(\delta\)</span>), és ennek megfelelően kicsit módosítjuk a súlyokat.</li>
+</ol>
 </div>
 </div>
-<div class="nh-card" style="max-width:780px;">
+<div class="nh-card" style="max-width:820px;">
   <div class="nh-top">
-    <div class="nh-title">Backpropagation — előre a jel, vissza a hiba</div>
-    <div id="bp_badge" class="nh-badge">Előre</div>
+    <div class="nh-title">Backpropagation lépésről lépésre — konkrét számpéldával (cél: d = 1.0, η = 0.5)</div>
+    <div id="bp_badge" class="nh-badge">1. Bemenet</div>
   </div>
-  <svg id="nh_bp_svg" class="nh-svg" viewbox="0 0 740 230"></svg>
-  <div class="nh-step-bar" style="justify-content:space-between; padding:6px 12px; margin-top:8px;">
-    <strong id="bp_lbl" style="font-size:12px;">1. Forward pass</strong>
-    <span id="bp_eq" class="nh-mono" style="font-size:11px;">y = φ(v)</span>
+  <svg id="nh_bp_svg" class="nh-svg" viewbox="0 0 780 285"></svg>
+  <div class="nh-step-bar" style="flex-direction:column; align-items:stretch; gap:3px; padding:8px 12px; margin-top:8px;">
+    <strong id="bp_lbl" style="font-size:12px;"></strong>
+    <span id="bp_eq" class="nh-mono" style="font-size:11px; opacity:0.95;"></span>
+  </div>
+  <div class="nh-controls">
+    <button id="bp_play" class="nh-btn" type="button">Szünet</button>
+    <button id="bp_prev" class="nh-btn-sec" type="button">◀</button>
+    <button id="bp_next" class="nh-btn-sec" type="button">▶</button>
+    <button id="bp_reset" class="nh-btn-sec" type="button">Újra</button>
+    <input id="bp_slider" type="range" min="0" max="6" value="0">
+    <span id="bp_step" class="nh-mono">1 / 7</span>
+  </div>
+  <div class="nh-legend">
+    <span><span class="nh-dot" style="background:#58a6ff;"></span>Előrehaladás (jel)</span>
+    <span><span class="nh-dot" style="background:#ef4444;"></span>Visszaterjesztés (hiba / δ)</span>
+    <span><span class="nh-dot" style="background:#22c55e;"></span>Súlyfrissítés / javulás</span>
   </div>
 </div>
+
 <script>
 (function () {
   const NS = "http://www.w3.org/2000/svg";
@@ -6355,19 +6373,96 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
   const badge = document.getElementById("bp_badge");
   const lbl = document.getElementById("bp_lbl");
   const eq = document.getElementById("bp_eq");
-  const L = [
-    { x: 115, ys: [72, 152], lbl: "Bemenet", pre: "x" },
-    { x: 350, ys: [52, 112, 172], lbl: "Rejtett", pre: "h" },
-    { x: 585, ys: [72, 152], lbl: "Kimenet", pre: "y" }
+  const playBtn = document.getElementById("bp_play");
+  const slider = document.getElementById("bp_slider");
+  const stepLbl = document.getElementById("bp_step");
+
+  // Valódi, egzakt számítás (2 -> 2 -> 1 háló, szigmoid aktiváció, bias nélkül)
+  const sig = v => 1 / (1 + Math.exp(-v));
+  const f = (v, d = 3) => v.toFixed(d);
+  const x = [1.0, 0.5], dTarget = 1.0, eta = 0.5;
+  const W1 = [[0.4, 0.2], [-0.3, 0.8]]; // W1[h][x]
+  const W2 = [0.7, 0.5];                // W2[h]
+
+  // 1. Előrefutás (régi súlyok)
+  const vh = [W1[0][0]*x[0] + W1[0][1]*x[1], W1[1][0]*x[0] + W1[1][1]*x[1]];
+  const h  = [sig(vh[0]), sig(vh[1])];
+  const vy = W2[0]*h[0] + W2[1]*h[1];
+  const y  = sig(vy);
+
+  // 2. Hiba és visszaterjesztés
+  const e  = dTarget - y;
+  const dy = e * y * (1 - y);
+  const dh = [
+    h[0] * (1 - h[0]) * dy * W2[0],
+    h[1] * (1 - h[1]) * dy * W2[1]
   ];
+
+  // 3. Új súlyok
+  const W2n = [W2[0] + eta * dy * h[0], W2[1] + eta * dy * h[1]];
+  const W1n = [
+    [W1[0][0] + eta * dh[0] * x[0], W1[0][1] + eta * dh[0] * x[1]],
+    [W1[1][0] + eta * dh[1] * x[0], W1[1][1] + eta * dh[1] * x[1]]
+  ];
+
+  // 4. Ellenőrző előrefutás az új súlyokkal
+  const vhn = [W1n[0][0]*x[0] + W1n[0][1]*x[1], W1n[1][0]*x[0] + W1n[1][1]*x[1]];
+  const hn  = [sig(vhn[0]), sig(vhn[1])];
+  const vyn = W2n[0]*hn[0] + W2n[1]*hn[1];
+  const yn  = sig(vyn);
+
+  const pos = {
+    x: [[115, 86], [115, 200]],
+    h: [[390, 86], [390, 200]],
+    y: [[645, 143]]
+  };
+
   const steps = [
-    { mode: "fwd", edge: 0, badge: "Előre →", lbl: "1. Jel előre halad (bemenet → rejtett)", eq: "vⱼ = Σ wⱼᵢ·yᵢ" },
-    { mode: "fwd", edge: 1, badge: "Előre →", lbl: "2. Kimenet kiszámítása", eq: "yⱼ = φ(vⱼ)" },
-    { mode: "err", edge: -1, badge: "Hiba!", lbl: "3. Hiba a kimeneten (d vs. y)", eq: "δⱼ = eⱼ·φ′(vⱼ)" },
-    { mode: "bwd", edge: 1, badge: "← Vissza", lbl: "4. δ visszaáramlik a rejtett rétegbe", eq: "δⱼ = φ′(vⱼ)·Σ δₖ·wₖⱼ" },
-    { mode: "bwd", edge: 0, badge: "Frissítés", lbl: "5. Súlyok módosítása", eq: "Δwⱼᵢ = η·δⱼ·yᵢ" }
+    {
+      badge: "1. Bemenet", cls: "",
+      lbl: "1. Indulás: adott a bemenet és a kezdeti súlyok",
+      eq: `x₁ = ${x[0].toFixed(1)},  x₂ = ${x[1].toFixed(1)}   |   Elvárt válasz: d = ${dTarget.toFixed(1)}`,
+      mode: "init"
+    },
+    {
+      badge: "2. Előre →", cls: "",
+      lbl: "2. Forward pass: kiszámoljuk a rejtett neuronokat (h₁, h₂)",
+      eq: `h₁ = σ(0.4·1.0 + 0.2·0.5) = σ(${f(vh[0],2)}) = ${f(h[0])}   |   h₂ = σ(${f(vh[1],2)}) = ${f(h[1])}`,
+      mode: "fwd1"
+    },
+    {
+      badge: "3. Előre →", cls: "",
+      lbl: "3. Forward pass: előáll a kimenet (y)",
+      eq: `y = σ(0.7·${f(h[0])} + 0.5·${f(h[1])}) = σ(${f(vy,2)}) = ${f(y)}`,
+      mode: "fwd2"
+    },
+    {
+      badge: "4. Hiba!", cls: "fix",
+      lbl: "4. Hiba mérése a kimeneten (számoljuk δ_y-t)",
+      eq: `e = d − y = ${f(e)}   →   δ_y = e·y(1−y) = ${f(dy,4)}`,
+      mode: "err"
+    },
+    {
+      badge: "5. ← Vissza", cls: "fix",
+      lbl: "5. Hiba visszaterjesztése a rejtett rétegbe (δ_h1, δ_h2)",
+      eq: `δ_h1 = h₁(1−h₁)·δ_y·w₁ = ${f(dh[0],4)}   |   δ_h2 = h₂(1−h₂)·δ_y·w₂ = ${f(dh[1],4)}`,
+      mode: "bwd1"
+    },
+    {
+      badge: "6. Frissítés", cls: "ok",
+      lbl: "6. Súlyok módosítása: Δw = η · δ · y_be (η = 0.5)",
+      eq: `Kimeneti súlyok: 0.70→${f(W2n[0],2)}, 0.50→${f(W2n[1],2)}   |   Rejtett súlyok: kis korrekció`,
+      mode: "upd"
+    },
+    {
+      badge: "7. Javult ✓", cls: "ok",
+      lbl: "7. Újra előrefuttatva: a válasz közelebb került d = 1.0-hez!",
+      eq: `Régi y = ${f(y)} (hiba: ${f(Math.abs(dTarget - y))})   →   Új y = ${f(yn)} (hiba: ${f(Math.abs(dTarget - yn))})`,
+      mode: "done"
+    }
   ];
-  let cur = 0;
+
+  let cur = 0, playing = true, timer = null;
 
   const el = (tag, attrs) => {
     const n = document.createElementNS(NS, tag);
@@ -6375,78 +6470,284 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
     svg.appendChild(n); return n;
   };
 
+  function drawEdgeLabel(x1, y1, x2, y2, frac, text, color, bg) {
+    const lx = x1 + (x2 - x1) * frac;
+    const ly = y1 + (y2 - y1) * frac;
+    const w = Math.max(36, text.length * 6.2 + 8);
+    el("rect", { x: lx - w/2, y: ly - 9, width: w, height: 17, rx: 4, fill: bg, opacity: 0.94 });
+    const t = el("text", { x: lx, y: ly + 3.5, "text-anchor": "middle", "font-size": 9.8, "font-weight": 700, fill: color });
+    t.textContent = text;
+  }
+
+  function drawArrowDef(defs, id, color) {
+    const m = document.createElementNS(NS, "marker");
+    m.setAttribute("id", id); m.setAttribute("viewBox", "0 0 10 10");
+    m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
+    m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
+    m.setAttribute("orient", "auto");
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M0 1 L10 5 L0 9 z"); p.setAttribute("fill", color);
+    m.appendChild(p); defs.appendChild(m);
+  }
+
   function draw() {
     svg.innerHTML = "";
     const dark = document.documentElement.classList.contains("dark-theme");
     const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const nodeBg = dark ? "#19202a" : "#ffffff";
+    const lblBg = dark ? "#131820" : "#faf8f5";
     const fwdCol = dark ? "#58a6ff" : "#2563eb";
     const bwdCol = dark ? "#f87171" : "#dc2626";
-    const idleCol = dark ? "rgba(148,163,184,0.22)" : "rgba(120,100,85,0.22)";
-    const nodeBg = dark ? "#19202a" : "#ffffff";
+    const okCol  = dark ? "#4ade80" : "#16a34a";
+    const idleCol = dark ? "rgba(148,163,184,0.28)" : "rgba(120,100,85,0.28)";
     const st = steps[cur];
 
-    for (let li = 0; li < L.length - 1; li++) {
-      const hit = (st.edge === li);
-      const col = hit ? (st.mode === "fwd" ? fwdCol : bwdCol) : idleCol;
-      L[li].ys.forEach(y1 => L[li + 1].ys.forEach(y2 => {
-        el("line", { x1: L[li].x + 18, y1, x2: L[li + 1].x - 18, y2, stroke: col, "stroke-width": hit ? 2.4 : 1.2, "stroke-dasharray": (hit && st.mode === "bwd") ? "6,4" : "none" });
-      }));
-    }
+    const defs = el("defs");
+    drawArrowDef(defs, "bpFwd", fwdCol);
+    drawArrowDef(defs, "bpBwd", bwdCol);
+    drawArrowDef(defs, "bpOk", okCol);
 
-    L.forEach((layer, li) => {
-      const lt = el("text", { x: layer.x, y: 20, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: txt });
-      lt.textContent = layer.lbl;
-      const hiOut = (st.mode === "err" && li === 2);
-      const hiNode = hiOut || (st.mode === "fwd" && li === st.edge + 1) || (st.mode === "bwd" && li === st.edge);
-      const ring = hiNode ? (st.mode === "fwd" ? fwdCol : bwdCol) : (dark ? "#334155" : "#cfc2b2");
-      layer.ys.forEach((y, ni) => {
-        el("circle", { cx: layer.x, cy: y, r: 17, fill: nodeBg, stroke: ring, "stroke-width": hiNode ? 2.8 : 1.5 });
-        const nt = el("text", { x: layer.x, y: y + 4, "text-anchor": "middle", "font-size": 10.5, "font-weight": 600, fill: txt });
-        nt.textContent = `${layer.pre}${ni + 1}`;
-      });
+    // Oszlopcímkék
+    [["Bemenet", 115], ["Rejtett réteg", 390], ["Kimenet", 645]].forEach(([name, cx]) => {
+      const t = el("text", { x: cx, y: 26, "text-anchor": "middle", "font-size": 11.5, "font-weight": 700, fill: sub });
+      t.textContent = name;
     });
 
-    // Jobb oldalon hiba-címke a 3. lépésben
-    if (st.mode === "err") {
-      const eTxt = el("text", { x: 642, y: 116, "font-size": 12, "font-weight": 700, fill: bwdCol });
-      eTxt.textContent = "e = d − y";
+    // Bemenet -> Rejtett élek
+    const e1ActiveFwd = (st.mode === "fwd1" || st.mode === "done");
+    const e1ActiveUpd = (st.mode === "upd");
+    for (let hi = 0; hi < 2; hi++) {
+      for (let xi = 0; xi < 2; xi++) {
+        const [x1, y1] = pos.x[xi], [x2, y2] = pos.h[hi];
+        const col = e1ActiveUpd ? okCol : (st.mode === "done" ? okCol : (e1ActiveFwd ? fwdCol : idleCol));
+        const mark = e1ActiveFwd ? (st.mode === "done" ? "url(#bpOk)" : "url(#bpFwd)") : null;
+        const attrs = { x1: x1 + 26, y1, x2: x2 - 28, y2, stroke: col, "stroke-width": (e1ActiveFwd || e1ActiveUpd) ? 2.2 : 1.3 };
+        if (mark) attrs["marker-end"] = mark;
+        el("line", attrs);
+
+        const frac = (xi === hi) ? 0.36 : 0.25;
+        const wShow = (st.mode === "upd" || st.mode === "done")
+          ? `${W1n[hi][xi].toFixed(2)}`
+          : `${W1[hi][xi].toFixed(1)}`;
+        const wCol = (st.mode === "upd" || st.mode === "done") ? okCol : sub;
+        drawEdgeLabel(x1 + 26, y1, x2 - 28, y2, frac, wShow, wCol, lblBg);
+      }
+    }
+
+    // Rejtett -> Kimenet élek
+    const e2Fwd = (st.mode === "fwd2" || st.mode === "done");
+    const e2Bwd = (st.mode === "bwd1");
+    const e2Upd = (st.mode === "upd");
+    for (let hi = 0; hi < 2; hi++) {
+      const [x1, y1] = pos.h[hi], [x2, y2] = pos.y[0];
+      const col = e2Bwd ? bwdCol : (e2Upd || st.mode === "done") ? okCol : e2Fwd ? fwdCol : idleCol;
+      const attrs = {
+        x1: e2Bwd ? x2 - 28 : x1 + 28, y1: e2Bwd ? y2 : y1,
+        x2: e2Bwd ? x1 + 28 : x2 - 28, y2: e2Bwd ? y1 : y2,
+        stroke: col, "stroke-width": (e2Fwd || e2Bwd || e2Upd) ? 2.5 : 1.4
+      };
+      if (e2Bwd) { attrs["stroke-dasharray"] = "6,4"; attrs["marker-end"] = "url(#bpBwd)"; }
+      else if (e2Fwd) { attrs["marker-end"] = st.mode === "done" ? "url(#bpOk)" : "url(#bpFwd)"; }
+      el("line", attrs);
+
+      const labelTxt = e2Upd
+        ? `${W2[hi].toFixed(2)} → ${W2n[hi].toFixed(2)}`
+        : (st.mode === "done" ? `${W2n[hi].toFixed(2)}` : `${W2[hi].toFixed(1)}`);
+      drawEdgeLabel(x1 + 28, y1, x2 - 28, y2, 0.5, labelTxt, (e2Upd || st.mode === "done") ? okCol : (e2Bwd ? bwdCol : sub), lblBg);
+    }
+
+    // Bemeneti neuronok
+    pos.x.forEach(([cx, cy], i) => {
+      el("circle", { cx, cy, r: 24, fill: nodeBg, stroke: (st.mode === "init" || st.mode === "fwd1") ? fwdCol : (dark ? "#334155" : "#cfc2b2"), "stroke-width": (st.mode === "init" || st.mode === "fwd1") ? 2.5 : 1.5 });
+      const t1 = el("text", { x: cx, y: cy - 3, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+      t1.textContent = `x${i + 1}`;
+      const t2 = el("text", { x: cx, y: cy + 12, "text-anchor": "middle", "font-size": 10, fill: sub });
+      t2.textContent = x[i].toFixed(1);
+    });
+
+    // Rejtett neuronok
+    pos.h.forEach(([cx, cy], i) => {
+      const hi = (st.mode === "fwd1" || st.mode === "fwd2") ? fwdCol : (st.mode === "bwd1") ? bwdCol : (st.mode === "done" ? okCol : (dark ? "#334155" : "#cfc2b2"));
+      const active = (st.mode === "fwd1" || st.mode === "bwd1" || st.mode === "done");
+      el("circle", { cx, cy, r: 26, fill: nodeBg, stroke: hi, "stroke-width": active ? 2.7 : 1.5 });
+      const t1 = el("text", { x: cx, y: cy - 4, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: txt });
+      t1.textContent = `h${i + 1}`;
+      const t2 = el("text", { x: cx, y: cy + 11, "text-anchor": "middle", "font-size": 9.8, fill: (st.mode === "bwd1") ? bwdCol : sub });
+      t2.textContent = (st.mode === "init") ? "?" : (st.mode === "done" ? f(hn[i], 2) : f(h[i], 2));
+      if (st.mode === "bwd1" || st.mode === "upd") {
+        const dt = el("text", { x: cx, y: cy + 42, "text-anchor": "middle", "font-size": 9.8, "font-weight": 700, fill: bwdCol });
+        dt.textContent = `δ = ${f(dh[i], 3)}`;
+      }
+    });
+
+    // Kimeneti neuron
+    const [ox, oy] = pos.y[0];
+    const oCol = (st.mode === "err" || st.mode === "bwd1") ? bwdCol : (st.mode === "done" ? okCol : (st.mode === "fwd2" ? fwdCol : (dark ? "#334155" : "#cfc2b2")));
+    el("circle", { cx: ox, cy: oy, r: 27, fill: nodeBg, stroke: oCol, "stroke-width": (st.mode === "init" || st.mode === "fwd1") ? 1.5 : 2.8 });
+    const ot1 = el("text", { x: ox, y: oy - 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: txt });
+    ot1.textContent = "y";
+    const ot2 = el("text", { x: ox, y: oy + 12, "text-anchor": "middle", "font-size": 10.2, "font-weight": 600, fill: st.mode === "done" ? okCol : sub });
+    ot2.textContent = (cur < 2) ? "?" : (st.mode === "done" ? f(yn, 3) : f(y, 3));
+
+    // Jobb oldali cél / hiba címke
+    const dt = el("text", { x: ox + 42, y: oy - 12, "font-size": 10.5, "font-weight": 700, fill: txt });
+    dt.textContent = `cél: d = ${dTarget.toFixed(1)}`;
+    if (st.mode === "err" || st.mode === "bwd1" || st.mode === "upd") {
+      const et = el("text", { x: ox + 42, y: oy + 6, "font-size": 10.2, "font-weight": 700, fill: bwdCol });
+      et.textContent = `e = ${f(e, 3)}`;
+      const dyt = el("text", { x: ox + 42, y: oy + 22, "font-size": 10, "font-weight": 700, fill: bwdCol });
+      dyt.textContent = `δ_y = ${f(dy, 3)}`;
+    } else if (st.mode === "done") {
+      const et = el("text", { x: ox + 42, y: oy + 8, "font-size": 10.5, "font-weight": 700, fill: okCol });
+      et.textContent = `e = ${f(dTarget - yn, 3)} ✓`;
     }
 
     badge.textContent = st.badge;
-    badge.className = "nh-badge" + (st.mode === "fwd" ? "" : " fix");
+    badge.className = "nh-badge" + (st.cls ? " " + st.cls : "");
     lbl.textContent = st.lbl;
     eq.textContent = st.eq;
+    slider.value = cur;
+    stepLbl.textContent = `${cur + 1} / ${steps.length}`;
   }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing) return;
+    timer = setTimeout(() => {
+      if (!playing) return;
+      cur = (cur + 1) % steps.length;
+      draw();
+      schedule();
+    }, cur === 5 || cur === 6 ? 3400 : 2600);
+  }
+
+  playBtn.addEventListener("click", () => {
+    playing = !playing;
+    playBtn.textContent = playing ? "Szünet" : "Lejátszás";
+    if (playing) schedule(); else clearTimeout(timer);
+  });
+  document.getElementById("bp_prev").addEventListener("click", () => {
+    playing = false; playBtn.textContent = "Lejátszás"; clearTimeout(timer);
+    cur = Math.max(0, cur - 1); draw();
+  });
+  document.getElementById("bp_next").addEventListener("click", () => {
+    playing = false; playBtn.textContent = "Lejátszás"; clearTimeout(timer);
+    cur = Math.min(steps.length - 1, cur + 1); draw();
+  });
+  document.getElementById("bp_reset").addEventListener("click", () => {
+    cur = 0; draw(); if (playing) schedule();
+  });
+  slider.addEventListener("input", () => {
+    playing = false; playBtn.textContent = "Lejátszás"; clearTimeout(timer);
+    cur = +slider.value; draw();
+  });
 
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   draw();
-  setInterval(() => { cur = (cur + 1) % steps.length; draw(); }, 2000);
+  schedule();
 })();
 </script>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa végigszámolva: Miért nőtt pont így a súly?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa végigszámolva: Miért nőtt pont így a súly?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A fenti 2 → 2 → 1 hálóban (szigmoid aktiváció, bias nélkül, <span class="math inline">\(x = [1.0,\; 0.5]\)</span>, cél <span class="math inline">\(d = 1.0\)</span>, <span class="math inline">\(\eta = 0.5\)</span>):</p>
+<ol type="1">
+<li><strong>Előre futás:</strong>
+<ul>
+<li><span class="math inline">\(h_1 = \sigma(0.4\cdot 1.0 + 0.2\cdot 0.5) = \sigma(0.5) \approx \mathbf{0.622}\)</span></li>
+<li><span class="math inline">\(h_2 = \sigma(-0.3\cdot 1.0 + 0.8\cdot 0.5) = \sigma(0.1) \approx \mathbf{0.525}\)</span></li>
+<li><span class="math inline">\(y = \sigma(0.7\cdot 0.622 + 0.5\cdot 0.525) = \sigma(0.698) \approx \mathbf{0.668}\)</span></li>
+</ul></li>
+<li><strong>Hiba a kimeneten:</strong> <span class="math inline">\(e = 1.0 - 0.668 = \mathbf{0.332}\)</span>, tehát <span class="math inline">\(\delta_y = 0.332 \cdot 0.668 \cdot (1 - 0.668) \approx \mathbf{0.0737}\)</span>.</li>
+<li><strong>Visszaterjesztés a rejtett rétegbe:</strong>
+<ul>
+<li><span class="math inline">\(\delta_{h_1} = 0.622(1-0.622)\cdot 0.0737 \cdot 0.7 \approx \mathbf{0.0121}\)</span> <em>(nagyobb súly → nagyobb felelősség!)</em></li>
+<li><span class="math inline">\(\delta_{h_2} = 0.525(1-0.525)\cdot 0.0737 \cdot 0.5 \approx \mathbf{0.0092}\)</span></li>
+</ul></li>
+<li><strong>Súlyfrissítés (<span class="math inline">\(\Delta w = \eta\,\delta\,y_{\text{be}}\)</span>):</strong>
+<ul>
+<li>Kimeneti súlyok: <span class="math inline">\(0.700 \to \mathbf{0.723}\)</span>, <span class="math inline">\(\;0.500 \to \mathbf{0.519}\)</span>.</li>
+<li>Rejtett súlyok: <span class="math inline">\([[0.400, 0.200], [-0.300, 0.800]] \to [[0.406, 0.203], [-0.295, 0.802]]\)</span>.</li>
+</ul></li>
+<li><strong>Eredmény egyetlen lépés után:</strong> a kimenet <span class="math inline">\(0.668 \to \mathbf{0.674}\)</span> (a hiba <span class="math inline">\(0.332 \to \mathbf{0.326}\)</span>-ra csökkent!).</li>
+</ol>
+</div>
+</div>
+</div>
 <section id="a-back-propagation-képletei-delta-szabály" class="level3">
 <h3 data-anchor-id="a-back-propagation-képletei-delta-szabály">A back-propagation képletei (delta-szabály)</h3>
-<div class="callout callout-style-default callout-note callout-titled" title="Súlymódosítás és a lokális gradiens (δ)">
+<div class="callout callout-style-default callout-note callout-titled" title="1. Hogyan hat egyetlen súly a hibára? (Láncszabály)">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Súlymódosítás és a lokális gradiens (δ)
+<span class="screen-reader-only">Note</span>Hogyan hat egyetlen súly a hibára? (Láncszabály)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A gradiens módszer szerint a súly módosítása: <span class="math display">\[\Delta w_{ji}(n) = -\eta\,\frac{\partial E(n)}{\partial w_{ji}(n)}\]</span></p>
-<p>A láncszabály alkalmazásával: <span class="math display">\[\frac{\partial E(n)}{\partial w_{ji}(n)} = \underbrace{\frac{\partial E(n)}{\partial e_j(n)}}_{e_j(n)} \cdot \underbrace{\frac{\partial e_j(n)}{\partial y_j(n)}}_{-1} \cdot \underbrace{\frac{\partial y_j(n)}{\partial v_j(n)}}_{\varphi_j&#39;(v_j(n))} \cdot \underbrace{\frac{\partial v_j(n)}{\partial w_{ji}(n)}}_{y_i(n)}\]</span></p>
-<p>Ebből adódik az alap <strong>súlyfrissítési szabály</strong>: <span class="math display">\[\Delta w_{ji}(n) = \eta\,\delta_j(n)\,y_i(n)\]</span></p>
-<p>A <strong><span class="math inline">\(\delta_j(n)\)</span> lokális gradiensre</strong> két esetet különböztetünk meg:</p>
+<p>Tegyük fel, hogy van egy <strong><span class="math inline">\(w_{ji}\)</span></strong> súlyunk, amely az <strong><code>i</code>-edik</strong> neuronból megy a <strong><code>j</code>-edikbe</strong>. Azt szeretnénk megtudni, hogy <strong>ha egy picit megváltoztatjuk ezt a súlyt, mennyit változik a végső hiba (<span class="math inline">\(E\)</span>)</strong>. Ezt a <span class="math inline">\(\frac{\partial E}{\partial w_{ji}}\)</span> derivált méri meg.</p>
+<p>A súly nem közvetlenül módosítja a hibát, hanem 4 lépésen keresztül hat rá: először megváltoztatja a belső súlyozott összeget (<span class="math inline">\(v_j = \sum_i w_{ji} y_i\)</span>, ahol <span class="math inline">\(y_i\)</span> az előző neuronból beérkező jel), ebből lesz a neuron kimenete (<span class="math inline">\(y_j = \varphi_j(v_j)\)</span>, ahol <span class="math inline">\(\varphi_j\)</span> az aktivációs függvény), ebből a hiba (<span class="math inline">\(e_j = d_j - y_j\)</span>, ahol <span class="math inline">\(d_j\)</span> az elvárt válasz), végül pedig a négyzetes összhiba (<span class="math inline">\(E = \frac{1}{2}\sum_j e_j^2\)</span>).</p>
+<p>A láncszabály miatt a végső hatás egyszerűen e 4 lépés érzékenységének a szorzata: <span class="math display">\[\frac{\partial E}{\partial w_{ji}} = \underbrace{\frac{\partial E}{\partial e_j}}_{e_j} \cdot \underbrace{\frac{\partial e_j}{\partial y_j}}_{-1} \cdot \underbrace{\frac{\partial y_j}{\partial v_j}}_{\varphi_j&#39;(v_j)} \cdot \underbrace{\frac{\partial v_j}{\partial w_{ji}}}_{y_i} = -\,e_j\,\varphi_j&#39;(v_j)\,y_i\]</span></p>
+<ul>
+<li><strong><span class="math inline">\(e_j\)</span></strong>: mekkora a hiba a kimeneten.</li>
+<li><strong><span class="math inline">\(-1\)</span></strong>: azért negatív, mert <span class="math inline">\(e_j = d_j - y_j\)</span> (ha nő <span class="math inline">\(y_j\)</span>, csökken a hiba).</li>
+<li><strong><span class="math inline">\(\varphi_j&#39;(v_j)\)</span></strong>: az aktivációs függvény <em>meredeksége</em> a <span class="math inline">\(v_j\)</span> pontban — azaz mennyire reagál a kimenet, ha picit változik <span class="math inline">\(v_j\)</span> <em>(szigmoidnál ez egyszerűen <span class="math inline">\(y_j(1 - y_j)\)</span>)</em>.</li>
+<li><strong><span class="math inline">\(y_i\)</span></strong>: mekkora jel érkezett be az előző neuronból <em>(ha <span class="math inline">\(y_i = 0\)</span>, akkor ez a súly nem vett részt a döntésben, ezért nem is változtatjuk)</em>.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Miért pont ezek jönnek ki a parciális deriváltakból? (és miért ezeket deriváljuk?)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Miért pont ezek jönnek ki a parciális deriváltakból? (és miért ezeket deriváljuk?)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ol type="1">
-<li><strong>Ha <span class="math inline">\(j\)</span> a kimeneti rétegben van</strong> (<span class="math inline">\(e_j(n) = d_j(n) - y_j(n)\)</span> közvetlenül ismert): <span class="math display">\[\delta_j(n) = e_j(n)\,\varphi_j&#39;\bigl(v_j(n)\bigr)\]</span></li>
-<li><strong>Ha <span class="math inline">\(j\)</span> rejtett rétegben van</strong> (<span class="math inline">\(d_j\)</span> nem ismert, ezért a következő réteg <span class="math inline">\(\delta_k\)</span> értékeiből számoljuk visszafelé): <span class="math display">\[\delta_j(n) = \varphi_j&#39;\bigl(v_j(n)\bigr)\sum_{k \in \{j\text{ utáni réteg}\}} \delta_k(n)\,w_{kj}(n)\]</span></li>
+<li><strong><span class="math inline">\(\frac{\partial E}{\partial e_j} = e_j\)</span></strong> — mert <span class="math inline">\(E = \frac{1}{2}e_j^2\)</span> deriváltja <span class="math inline">\(\frac{1}{2}\cdot 2e_j = e_j\)</span>. Azért <span class="math inline">\(e_j\)</span> szerint deriváljuk, mert <strong>a hiba nagysága közvetlenül <span class="math inline">\(e_j\)</span>-től függ</strong>.</li>
+<li><strong><span class="math inline">\(\frac{\partial e_j}{\partial y_j} = -1\)</span></strong> — mert <span class="math inline">\(e_j = d_j - y_j\)</span>, ahol <span class="math inline">\(d_j\)</span> konstans, a <span class="math inline">\(-y_j\)</span> deriváltja pedig <span class="math inline">\(-1\)</span>. Azért <span class="math inline">\(y_j\)</span> szerint deriváljuk, mert <strong>a hiba csak a neuron kimenetén (<span class="math inline">\(y_j\)</span>) keresztül változik</strong>.</li>
+<li><strong><span class="math inline">\(\frac{\partial y_j}{\partial v_j} = \varphi_j&#39;(v_j)\)</span></strong> — mert definíció szerint <span class="math inline">\(y_j = \varphi_j(v_j)\)</span> deriváltja <span class="math inline">\(\varphi_j&#39;(v_j)\)</span>. Azért <span class="math inline">\(v_j\)</span> szerint deriváljuk, mert <strong>az aktivációs függvény a <span class="math inline">\(v_j\)</span> belső összeget kapja bemenetnek</strong>.</li>
+<li><strong><span class="math inline">\(\frac{\partial v_j}{\partial w_{ji}} = y_i\)</span></strong> — mert <span class="math inline">\(v_j = \sum_i w_{ji} y_i\)</span>-ben minden más tag <span class="math inline">\(w_{ji}\)</span>-től független (deriváltja <span class="math inline">\(0\)</span>), csak a <span class="math inline">\(w_{ji}\cdot y_i\)</span> marad, aminek deriváltja <span class="math inline">\(y_i\)</span>. Azért <span class="math inline">\(w_{ji}\)</span> szerint deriváljuk, mert <strong>itt találkozik a súly a hálózat többi részével</strong>.</li>
 </ol>
 </div>
 </div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="2. A súly módosítása és a δ hibafelelősség">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A súly módosítása és a δ hibafelelősség
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mivel a hibát <em>csökkenteni</em> akarjuk, a derivált ellenkező irányába lépünk egy <span class="math inline">\(\eta\)</span> (tanulási ráta) lépésközzel: <span class="math inline">\(\Delta w_{ji} = -\eta \frac{\partial E}{\partial w_{ji}}\)</span>. A két mínuszjel kiejti egymást, és ha a hiba-meg-meredekség részt röviden <strong><span class="math inline">\(\delta_j\)</span></strong>-nek nevezzük el, egyetlen rövid képlet marad: <span class="math display">\[\Delta w_{ji} = \eta \cdot \delta_j \cdot y_i\]</span> Itt <strong><span class="math inline">\(\delta_j\)</span></strong> lényegében a <code>j</code> neuron <strong>hibafelelőssége</strong>: minél nagyobb, annál jobban kell módosítani a hozzá tartozó súlyokat.</p>
+<p><strong>3. Hogyan kapjuk meg a <span class="math inline">\(\delta_j\)</span> hibafelelősséget?</strong></p>
+<ul>
+<li><strong>Ha a <code>j</code> neuron a kimeneti rétegben van</strong>, közvetlenül látjuk a hibát (<span class="math inline">\(e_j = d_j - y_j\)</span>), ezért csak megszorozzuk a meredekséggel: <span class="math display">\[\delta_j = e_j \cdot \varphi_j&#39;(v_j)\]</span></li>
+<li><strong>Ha a <code>j</code> neuron egy rejtett rétegben van</strong>, ott nincs megadva elvárt válasz (<span class="math inline">\(d_j\)</span>). Ezért visszafelé szedjük össze a tőle jobbra lévő (<code>k</code>) neuronok hibafelelősségét súlyozva (akihez nagyobb <span class="math inline">\(w_{kj}\)</span> súllyal csatlakozik, onnan nagyobb felelősséget kap), majd megszorozzuk a saját meredekségével: <span class="math display">\[\delta_j = \varphi_j&#39;(v_j) \cdot \sum_k \delta_k \cdot w_{kj}\]</span></li>
+</ul>
+</div>
+</div>
 <div class="callout callout-style-default callout-caution callout-titled" title="Megállási szabályok és kezdeti értékekre való érzékenység">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6455,7 +6756,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>A hibát általában nem tudjuk (és túltanítás miatt nem is érdemes) pontosan <span class="math inline">\(0\)</span>-ra csökkenteni. Három tipikus <strong>megállási szabály</strong>:</p>
 <ol type="1">
@@ -6522,21 +6823,17 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A backpropagation maga <em>csak a gradienst</em> adja meg — azt, hogy <strong>milyen lépést</strong> teszünk belőle, több algoritmus is meghatározhatja:</p>
+<p>A backpropagation <em>csak annyit mond meg</em>, <strong>melyik irányba</strong> csökken a hiba (ez a gradiens). Azt, hogy <strong>milyen okosan lépjünk</strong>, külön optimalizáló algoritmusok döntik el:</p>
 <ul>
-<li><strong>Konjugált gradiens módszer:</strong> nem a nyers negatív gradiensbe lépünk, hanem az előző irányhoz igazított, közelítően konjugált irányba: <span class="math inline">\(s(n) = r(n) + \beta(n)s(n-1)\)</span>, ahol <span class="math inline">\(r(n) = -g(n)\)</span>, a lépésközt (<span class="math inline">\(\eta\)</span>) pedig vonalmenti kereséssel választjuk.
-<ul>
-<li><em>Fletcher–Reeves:</em> <span class="math inline">\(\beta(n) = \frac{r(n)^\top r(n)}{r(n-1)^\top r(n-1)}\)</span></li>
-<li><em>Polak–Ribiére:</em> <span class="math inline">\(\beta(n) = \frac{r(n)^\top(r(n)-r(n-1))}{r(n-1)^\top r(n-1)}\)</span></li>
-</ul></li>
-<li><strong>Kvázi-Newton (BFGS):</strong> a másodrendű görbületet (Hesse-mátrix) egy <span class="math inline">\(B_k\)</span> mátrixszal közelíti. Megoldja a <span class="math inline">\(B_k s_k = -g_k\)</span> egyenletet, vonalmenti kereséssel lép (<span class="math inline">\(w_{k+1}\)</span>), majd <span class="math inline">\(\delta_k = w_{k+1}-w_k\)</span> és <span class="math inline">\(\gamma_k = g_{k+1}-g_k\)</span> alapján frissíti <span class="math inline">\(B_k\)</span>-t: <span class="math display">\[B_{k+1} = B_k + \frac{\gamma_k\gamma_k^\top}{\gamma_k^\top \delta_k} - \frac{B_k \delta_k \delta_k^\top B_k}{\delta_k^\top B_k \delta_k}\]</span></li>
-<li><strong>Levenberg–Marquardt (megbízhatósági tartomány módszer):</strong> négyzetes hibára (<span class="math inline">\(E(w) = \frac{1}{2}\|e(w)\|^2\)</span>), a <span class="math inline">\(J_k\)</span> Jacobi-mátrix segítségével oldja meg a <span class="math display">\[(J_k^\top J_k + \nu_k I)\,\delta = -J_k^\top e_k\]</span> egyenletet. A közelítés jóságát mérő <span class="math inline">\(r_k = \frac{E(w_k) - E(w_k+\delta_k)}{q_k(0) - q_k(\delta_k)}\)</span> alapján igazítja <span class="math inline">\(\nu_k\)</span>-t (<span class="math inline">\(r_k &lt; 0.25 \Rightarrow 4\nu_k\)</span>, <span class="math inline">\(r_k &gt; 0.75 \Rightarrow \nu_k/2\)</span>; ha <span class="math inline">\(r_k \le 0\)</span>, elutasítja a lépést).</li>
-<li><strong>Adaptív tanulási ráta (pl. Adagrad, RMSprop, Adam):</strong> minden súlynak <strong>saját, menet közben változó</strong> tanulási rátát ad. Az <strong>Adagrad</strong> pl. a korábbi gradiensek négyzetösszegének gyökével oszt — így ahol kicsi a gradiens, nagyobb lépést tesz, ahol nagy, ott óvatosabbat.</li>
+<li><strong>Konjugált gradiens:</strong> nem csupán a jelenlegi lejtő irányába lép, hanem <strong>figyelembe veszi az előző lépés irányát is</strong>, hogy ne cikcakkozzon ugyanazon a völgyön. Lépésről lépésre <em>megkeresi</em> a legjobb lépésközt az adott irányban (vonalmenti keresés).</li>
+<li><strong>Kvázi-Newton (BFGS):</strong> a sima gradiensnél jobban érzi, <strong>mennyire görbül a hibafelület</strong> (a drága Hesse-mátrixot csak <em>közelíti</em> egy <span class="math inline">\(B_k\)</span> mátrixszal), ezért sokkal kevesebb lépésből találja meg a minimumot. Kis/közepes hálókon nagyon gyors, de sok súlynál sok memóriát kér.</li>
+<li><strong>Levenberg–Marquardt:</strong> kifejezetten <strong>négyzetes hibára</strong> készült „biztonsági hálós” módszer: egy <span class="math inline">\(\nu_k\)</span> paraméterrel folyamatosan váltogat a lassabb, de biztos gradiens-lépés és a gyors, másodrendű lépés között. Ha jó volt a lépés, bátrabban lép; ha rossz, óvatosabb lesz (és el is utasíthatja a lépést).</li>
+<li><strong>Adaptív tanulási ráta (Adagrad, RMSprop, Adam):</strong> <strong>minden súlynak saját lépésközt ad</strong>, ami menet közben alkalmazkodik. Ahol eddig kicsik voltak a gradiensek (lassan tanult a súly), ott <strong>nagyobb</strong> lépést enged; ahol nagyok (ugrált), ott <strong>visszavesz</strong>. <em>(A modern mély tanulásban az <strong>Adam</strong> az alapértelmezett.)</em></li>
 </ul>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Gyakorlati tippek (heurisztikák)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6545,7 +6842,7 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li>Nagy és sok ismétlődést tartalmazó adathalmazon a <strong>soros / mini-batch</strong> tanítás gyorsabb, mint a teljes kötegelt.</li>
@@ -6569,14 +6866,22 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A tanulási ráta (<span class="math inline">\(\eta\)</span>) erősen meghatározza a tanulás sebességét és stabilitását: - <strong>Túl kicsi <span class="math inline">\(\eta\)</span>:</strong> sima pálya, de <strong>nagyon lassú</strong> konvergencia. - <strong>Túl nagy <span class="math inline">\(\eta\)</span>:</strong> gyors indulás, de <strong>oszcillál, túllő</strong>, akár szét is eshet.</p>
+<p>A tanulási ráta (<span class="math inline">\(\eta\)</span>) erősen meghatározza a tanulás sebességét és stabilitását:</p>
+<ul>
+<li><strong>Túl kicsi <span class="math inline">\(\eta\)</span>:</strong> sima pálya, de <strong>nagyon lassú</strong> konvergencia.</li>
+<li><strong>Túl nagy <span class="math inline">\(\eta\)</span>:</strong> gyors indulás, de <strong>oszcillál, túllő</strong>, akár szét is eshet.</li>
+</ul>
 <p>A <strong>momentum módszer</strong> (általánosított delta-szabály) a fizikai lendület ötletét veszi át — az új lépésbe belekeveri az <strong>előző lépés egy részét</strong>: <span class="math display">\[\Delta w_{ji}(n) = \alpha\,\Delta w_{ji}(n-1) + \eta\,\delta_j(n)\,y_i(n), \qquad \Delta w_{ji}(0) = 0\]</span> ahol <span class="math inline">\(\alpha \in (0, 1)\)</span> a <strong>momentum konstans</strong>.</p>
-<p><strong>Miért jó?</strong> - Keskeny völgyekben <strong>csillapítja a cikcakkot (oszcillációt)</strong> és gyorsítja a haladást a minimum felé. - A lendület segíthet <strong>túlgurulni</strong> sekély lokális minimumokon, nyeregpontokon és lapos platókon (bár a globális minimumot továbbra sem garantálja).</p>
+<p><strong>Miért jó?</strong></p>
+<ul>
+<li>Keskeny völgyekben <strong>csillapítja a cikcakkot (oszcillációt)</strong> és gyorsítja a haladást a minimum felé.</li>
+<li>A lendület segíthet <strong>túlgurulni</strong> sekély lokális minimumokon, nyeregpontokon és lapos platókon (bár a globális minimumot továbbra sem garantálja).</li>
+</ul>
 </div>
 </div>
 <div class="nh-card" style="max-width:740px;">
   <div class="nh-top">
-    <div class="nh-title">Sima gradiens vs. Momentum (keskeny völgy)</div>
+    <div class="nh-title">Sima gradiens vs. Momentum</div>
     <div class="nh-badge">Összehasonlítás</div>
   </div>
   <svg id="nh_mom_svg" class="nh-svg" viewbox="0 0 680 185"></svg>
@@ -6619,18 +6924,18 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
       pts.forEach(([x, y]) => el("circle", { cx: sx(x), cy: sy(y), r: 2.6, fill: col }));
     };
 
-    // Sima GD (erős cikcakk)
+    // Sima GD (erős cikcakk, 30 lépés)
     let x = -11, y = 2.4, pGD = [[x, y]];
     const eta = 0.27;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 30; i++) {
       x -= eta * 0.16 * x;
       y -= eta * 6.4 * y;
       pGD.push([x, y]);
     }
-    // Momentum GD
+    // Momentum GD (ugyanúgy 30 lépés — beér a minimumba!)
     x = -11; y = 2.4; let vx = 0, vy = 0, pM = [[x, y]];
-    const a = 0.68, etaM = 0.18;
-    for (let i = 0; i < 16; i++) {
+    const a = 0.72, etaM = 0.22;
+    for (let i = 0; i < 30; i++) {
       vx = a * vx - etaM * 0.16 * x;
       vy = a * vy - etaM * 6.4 * y;
       x += vx; y += vy;
@@ -6646,31 +6951,48 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </section>
 <section id="regularizáció-és-hálózat-metszés" class="level2">
 <h2 data-anchor-id="regularizáció-és-hálózat-metszés">Regularizáció és hálózat metszés</h2>
-<div class="callout callout-style-default callout-note callout-titled" title="A Tyihonov-elv: büntetjük a túl bonyolult modellt">
+<div class="callout callout-style-default callout-note callout-titled" title="Miért van rá szükség? (Túlillesztés megfékezése)">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>A Tyihonov-elv: büntetjük a túl bonyolult modellt
+<span class="screen-reader-only">Note</span>Miért van rá szükség? (Túlillesztés megfékezése)
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A túlillesztés ellen kétféleképpen méretezhetjük a hálózatot: <strong>növeléssel</strong> (kicsiből indulunk és bővítjük) vagy <strong>metszéssel</strong> (<em>pruning</em>: nagy hálóból indulunk és elhagyjuk a felesleges súlyokat/neuronokat).</p>
-<p>A <strong>regularizáció</strong> (Tyihonov) a veszteségfüggvényhez hozzáad egy <span class="math inline">\(\lambda \ge 0\)</span> súllyal szorzott <strong>büntetőtagot</strong>, amely a bonyolult hálózatot (nagy súlyokat) bünteti: <span class="math display">\[R(w) = E_s(w) + \lambda\,E_c(w)\]</span> ahol <span class="math inline">\(E_s(w)\)</span> a szokásos adatillesztési hiba (pl. MSE), <span class="math inline">\(E_c(w)\)</span> pedig a büntetőfüggvény.</p>
+<p>Most, hogy már látjuk, hogyan találja meg a hálózat a minimumot, marad egy komoly veszély: egy nagy hálózat könnyen <strong>túlilleszt</strong> (<em>túl pontosan bemagolja a tanító pontokat a zajjal együtt</em>, és ezért új adatokon már rosszul teljesít).</p>
+<p>A <strong>túl nagy / túl bonyolult hálózat</strong> ellen kétféleképpen méretezhetünk:</p>
 <ul>
-<li><strong>Súly pusztítása (<em>weight decay</em>, L2-regularizáció):</strong> <span class="math inline">\(E_c(w) = \|w\|^2 = \sum_i w_i^2\)</span>. A kis hatású súlyokat <span class="math inline">\(0\)</span> közelébe nyomja (az <strong>L1-regularizáció</strong> pedig akár pontosan <span class="math inline">\(0\)</span>-ra is húzhatja őket).</li>
-<li><strong>Súly eliminálása (<em>weight elimination</em>):</strong> <span class="math inline">\(E_c(w) = \sum_i \frac{(w_i/w_0)^2}{1 + (w_i/w_0)^2}\)</span>. Míg az L2 minden nagy súlyt erősen büntet, ez a <span class="math inline">\(0\)</span> és <span class="math inline">\(1\)</span> között <strong>telítődik</strong> — így a kis zaj-súlyokat leszedi, de <em>néhány igazán fontos nagy súlyt meghagy</em>.</li>
-<li><strong>Közelítő simítás (<em>approximate smoother</em>):</strong> 1 rejtett rétegű hálónál <span class="math inline">\(E_c(w) = \sum_j w_{0j}^2 \|w_j\|^p\)</span> formában a simább függvényeket részesíti előnyben.</li>
+<li><strong>Növelés:</strong> kicsi hálóból indulunk, és csak akkor teszünk hozzá új neuronokat, ha még nem elég jó.</li>
+<li><strong>Metszés (<em>pruning</em>):</strong> nagy hálóból indulunk, és utólag kidobjuk a felesleges súlyokat/neuronokat.</li>
+</ul>
+<p>A <strong>regularizáció</strong> (<em>Tyihonov-elv</em>) ezt automatikusan segíti: a szokásos hibához hozzáad egy <strong>büntetést</strong>, ha a hálózat túl nagy súlyokat próbál használni: <span class="math display">\[R(w) = E_s(w) + \lambda\,E_c(w)\]</span></p>
+<ul>
+<li><strong><span class="math inline">\(E_s(w)\)</span></strong>: a szokásos adatillesztési hiba (pl. MSE).</li>
+<li><strong><span class="math inline">\(E_c(w)\)</span></strong>: a büntetőfüggvény — <em>a nagy súlyokat, azaz a túl bonyolult modellt bünteti</em>.</li>
+<li><strong><span class="math inline">\(\lambda \ge 0\)</span></strong>: milyen szigorú a büntetés (<span class="math inline">\(\lambda = 0\)</span>: nincs regularizáció; nagy <span class="math inline">\(\lambda\)</span>: nagyon sima modellt erőltet).</li>
+</ul>
+<p><strong>Három elterjedt büntetőfüggvény:</strong></p>
+<ul>
+<li><strong>Súly pusztítása (<em>weight decay</em>, L2-regularizáció):</strong> <span class="math inline">\(E_c(w) = \sum_i w_i^2\)</span>. Minden nagy súlyt erősen büntet, a feleslegeseket pedig <span class="math inline">\(0\)</span> közelébe nyomja. <em>(Az <strong>L1-regularizáció</strong> pedig akár pontosan <span class="math inline">\(0\)</span>-ra is húzhatja őket.)</em></li>
+<li><strong>Súly eliminálása (<em>weight elimination</em>):</strong> <span class="math inline">\(E_c(w) = \sum_i \frac{(w_i/w_0)^2}{1 + (w_i/w_0)^2}\)</span>. A lenti ábrán látszik, hogy a büntetés <strong><span class="math inline">\(0\)</span> és <span class="math inline">\(1\)</span> között ellaposodik</strong> — így a kis zaj-súlyokat leszedi, de <em>néhány igazán fontos nagy súlyt békén hagy</em>.</li>
+<li><strong>Közelítő simítás (<em>approximate smoother</em>):</strong> 1 rejtett rétegű hálónál (<span class="math inline">\(E_c(w) = \sum_j w_{0j}^2 \|w_j\|^p\)</span>) kifejezetten a simább görbét részesíti előnyben.</li>
 </ul>
 </div>
 </div>
-<div class="nh-card" style="max-width:540px;">
+<div class="nh-card" style="max-width:740px;">
   <div class="nh-top">
-    <div class="nh-title">Weight elimination büntetőfüggvénye</div>
-    <div class="nh-badge">f(x) = x² / (1 + x²)</div>
+    <div class="nh-title">Regularizációs büntetőfüggvények &amp; közelítő simítás</div>
+    <div class="nh-badge">Összehasonlítás</div>
   </div>
-  <svg id="nh_we_svg" class="nh-svg" viewbox="0 0 480 150"></svg>
+  <svg id="nh_we_svg" class="nh-svg" viewbox="0 0 680 185"></svg>
+  <div class="nh-legend">
+    <span><span class="nh-dot" style="background:#ef4444;"></span>L2 (w²) — nagy súlyt erősen büntet</span>
+    <span><span class="nh-dot" style="background:#f59e0b;"></span>L1 (|w|)</span>
+    <span><span class="nh-dot" style="background:#58a6ff;"></span>Weight elimination — ellaposodik</span>
+    <span><span class="nh-dot" style="background:#22c55e;"></span>Simított görbe</span>
+  </div>
 </div>
 <script>
 (function () {
@@ -6684,24 +7006,75 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
   function render() {
     svg.innerHTML = "";
     const dark = document.documentElement.classList.contains("dark-theme");
+    const boxBg = dark ? "#19202a" : "#ffffff";
+    const bd = dark ? "#262e3a" : "#e2d7c9";
     const axis = dark ? "rgba(203,213,225,0.4)" : "rgba(90,72,62,0.4)";
-    const acc = dark ? "#58a6ff" : "#8e5a23";
-    const txt = dark ? "#94a3b8" : "#6b5a50";
-    const sx = x => 44 + ((x + 3) / 6) * 400;
-    const sy = y => 122 - y * 92;
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const l2Col = dark ? "#f87171" : "#dc2626";
+    const l1Col = dark ? "#fbbf24" : "#d97706";
+    const weCol = dark ? "#58a6ff" : "#2563eb";
+    const okCol = dark ? "#4ade80" : "#16a34a";
 
-    el("line", { x1: sx(-3), y1: sy(0), x2: sx(3), y2: sy(0), stroke: axis, "stroke-width": 1.2 });
-    el("line", { x1: sx(0), y1: sy(0), x2: sx(0), y2: sy(1.12), stroke: axis, "stroke-width": 1.2 });
-    el("line", { x1: sx(-3), y1: sy(1), x2: sx(3), y2: sy(1), stroke: axis, "stroke-width": 1, "stroke-dasharray": "4,4" });
-    let d = "";
-    for (let i = 0; i <= 120; i++) {
-      const x = -3 + (6 * i) / 120;
-      const y = (x * x) / (1 + x * x);
-      d += (i === 0 ? "M " : " L ") + sx(x).toFixed(1) + " " + sy(y).toFixed(1);
+    // --- BAL PANEL: L2 vs L1 vs Weight elimination ---
+    el("rect", { x: 14, y: 12, width: 320, height: 162, rx: 10, fill: boxBg, stroke: bd });
+    const t1 = el("text", { x: 174, y: 31, "text-anchor": "middle", "font-size": 11.2, "font-weight": 700, fill: txt });
+    t1.textContent = "Büntetés a súly nagyságának függvényében";
+    const sx = x => 40 + ((x + 2.5) / 5) * 268;
+    const sy = y => 148 - (y / 3.4) * 102;
+
+    el("line", { x1: sx(-2.5), y1: sy(0), x2: sx(2.5), y2: sy(0), stroke: axis, "stroke-width": 1.1 });
+    el("line", { x1: sx(0), y1: sy(0), x2: sx(0), y2: sy(3.35), stroke: axis, "stroke-width": 1.1 });
+    el("line", { x1: sx(-2.5), y1: sy(1), x2: sx(2.5), y2: sy(1), stroke: weCol, "stroke-width": 1, "stroke-dasharray": "4,4", opacity: 0.45 });
+    const l1y = el("text", { x: sx(0) - 6, y: sy(1) + 3.5, "text-anchor": "end", "font-size": 9, fill: sub }); l1y.textContent = "1";
+    const lx0 = el("text", { x: sx(0), y: 163, "text-anchor": "middle", "font-size": 9.5, fill: sub }); lx0.textContent = "0 (súly wᵢ)";
+
+    const plotFn = (fn, col, lw) => {
+      let d = "";
+      for (let i = 0; i <= 140; i++) {
+        const x = -2.5 + (5 * i) / 140;
+        const y = fn(x);
+        if (y > 3.35) continue;
+        d += (d === "" ? "M " : " L ") + sx(x).toFixed(1) + " " + sy(y).toFixed(1);
+      }
+      el("path", { d, fill: "none", stroke: col, "stroke-width": lw, "stroke-linecap": "round" });
+    };
+    plotFn(x => x * x, l2Col, 2.2);
+    plotFn(x => Math.abs(x), l1Col, 2.1);
+    plotFn(x => (x * x) / (1 + x * x), weCol, 2.6);
+
+    // --- JOBB PANEL: Közelítő simítás (approximate smoother) ---
+    el("rect", { x: 348, y: 12, width: 318, height: 162, rx: 10, fill: boxBg, stroke: bd });
+    const t2 = el("text", { x: 507, y: 31, "text-anchor": "middle", "font-size": 11.2, "font-weight": 700, fill: txt });
+    t2.textContent = "Közelítő simítás (approximate smoother)";
+    const pts = [[0.08,0.72],[0.24,0.48],[0.42,0.34],[0.58,0.36],[0.76,0.56],[0.92,0.70]];
+    const px = x => 372 + x * 270;
+    const py = y => 46 + y * 100;
+
+    // Hullámos (büntetés nélkül)
+    const cy = x => {
+      let i = 0;
+      while (i < pts.length - 2 && x > pts[i + 1][0]) i++;
+      const p0 = pts[Math.max(0, i - 1)][1], p1 = pts[i][1];
+      const p2 = pts[i + 1][1], p3 = pts[Math.min(pts.length - 1, i + 2)][1];
+      const t = (x - pts[i][0]) / (pts[i + 1][0] - pts[i][0]);
+      const t2 = t * t, t3 = t2 * t;
+      return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+    };
+    let dWig = "", dSm = "";
+    for (let i = 0; i <= 140; i++) {
+      const x = 0.06 + (0.88 * i) / 140;
+      const base = cy(x);
+      const wig = Math.max(44, Math.min(148, py(base + 0.19 * Math.sin(Math.PI * (x - 0.08) / 0.168))));
+      dWig += (i === 0 ? "M " : " L ") + px(x).toFixed(1) + " " + wig.toFixed(1);
+      const sm = py(0.75 - 0.42 * Math.exp(-Math.pow((x - 0.48) / 0.30, 2)));
+      dSm += (i === 0 ? "M " : " L ") + px(x).toFixed(1) + " " + sm.toFixed(1);
     }
-    el("path", { d, fill: "none", stroke: acc, "stroke-width": 2.5 });
-    const l1 = el("text", { x: sx(0) - 8, y: sy(1) + 4, "text-anchor": "end", "font-size": 10, fill: txt }); l1.textContent = "1";
-    const l0 = el("text", { x: sx(0), y: sy(0) + 15, "text-anchor": "middle", "font-size": 10, fill: txt }); l0.textContent = "0 (wᵢ / w₀)";
+    el("path", { d: dWig, fill: "none", stroke: l2Col, "stroke-width": 1.8, "stroke-dasharray": "5,3", opacity: 0.85 });
+    el("path", { d: dSm, fill: "none", stroke: okCol, "stroke-width": 2.6, "stroke-linecap": "round" });
+    pts.forEach(([x, y]) => el("circle", { cx: px(x), cy: py(y), r: 4, fill: weCol, stroke: boxBg, "stroke-width": 1.3 }));
+    const smSub = el("text", { x: 507, y: 163, "text-anchor": "middle", "font-size": 9.3, fill: sub });
+    smSub.textContent = "Szaggatott: túl nagy súlyok · Zöld: kis súlyok, simább görbe";
   }
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   render();
@@ -6719,10 +7092,11 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>Mély hálóknál a súlyok büntetése mellett egy még egyszerűbb trükköt is használnak a túlillesztés ellen: <strong>tanítás közben ideiglenesen kikapcsolják a neuronok egy részét</strong>.</p>
 <ul>
-<li><strong>Tanításkor:</strong> minden mini-batch előtt minden neuron <strong><span class="math inline">\(p\%\)</span> valószínűséggel véletlenül kikapcsol</strong> (mintha ideiglenesen kivennénk a hálóból). Így egyetlen neuron sem tud túlságosan támaszkodni a társaira — <em>csapatmunkára kényszerülnek</em>.</li>
-<li><strong>Teszteléskor:</strong> nincs kikapcsolás, minden neuron aktív, de a súlyokat megszorozzuk <strong><span class="math inline">\((1 - p)\)</span>-vel</strong>, hogy az átlagos kimeneti nagyság ugyanakkora maradjon.</li>
-<li><strong>Intuitív ok:</strong> a dropout gyakorlatilag rengeteg (<span class="math inline">\(2^M\)</span>) különböző részhálózat együttes (<strong>ensemble</strong>) átlagolását közelíti meg egyetlen hálózaton belül.</li>
+<li><strong>Tanításkor:</strong> minden mini-batch előtt minden neuron <strong><span class="math inline">\(p\%\)</span> eséllyel véletlenül kikapcsol</strong>. Így egyetlen neuron sem tud túlságosan a többiekre hagyatkozni — mindegyiknek önállóan is hasznos jellemzőt kell tanulnia.</li>
+<li><strong>Teszteléskor:</strong> minden neuron be van kapcsolva, de a súlyokat megszorozzuk <strong><span class="math inline">\((1 - p)\)</span>-vel</strong>, hogy az átlagos kimenet nagysága ugyanakkora maradjon.</li>
+<li><strong>Miért működik?</strong> Mert olyan, mintha egyetlen hálózaton belül rengeteg (<span class="math inline">\(2^M\)</span>) különböző részhálózat eredményét átlagolnánk (<em>ensemble</em> hatás).</li>
 </ul>
 </div>
 </div>
@@ -6740,26 +7114,74 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Emlékezzünk a rejtett rétegek lokális gradiensére: <span class="math display">\[\delta_j(n) = \varphi_j&#39;\bigl(v_j(n)\bigr)\sum_{k} \delta_k(n)\,w_{kj}(n)\]</span></p>
-<p>Ha sok rétegünk van, visszafelé haladva <strong>minden rétegen újabb <span class="math inline">\(\varphi&#39;(v)\)</span> deriválttal szorzunk</strong>. - A <strong>logisztikus szigmoid</strong> deriváltja <span class="math inline">\(a = 1\)</span> esetén legfeljebb <strong><span class="math inline">\(0.25\)</span></strong>, az origótól távol (<em>telítődési tartományban</em>) pedig szinte <strong><span class="math inline">\(0\)</span></strong>! - Ha pl. 5 rétegen át <span class="math inline">\(0.25\)</span>-tel szorzunk: <span class="math inline">\(0.25^5 \approx \mathbf{0.00098}\)</span> — a bemenethez közeli rétegek alig kapnak gradienst, ezért <strong>nagyon lassan (vagy egyáltalán nem) tanulnak</strong>, miközben a hátsó rétegek már gyorsan változnak.</p>
+<p>Amikor a backpropagation visszafelé halad a kimenettől a bemenet felé, <strong>minden egyes rétegen megszorozza</strong> a hibajelet az aktivációs függvény meredekségével (<span class="math inline">\(\varphi&#39;(v)\)</span>): <span class="math display">\[\delta_j = \varphi_j&#39;(v_j)\sum_{k} \delta_k\,w_{kj}\]</span></p>
+<p>A baj az, hogy a <strong>szigmoid</strong> meredeksége még a legjobb esetben is legfeljebb <strong><span class="math inline">\(0.25\)</span></strong> (a széleken pedig szinte <strong><span class="math inline">\(0\)</span></strong>). Ez olyan, mint egy „üzenet-továbbadás”, ahol minden réteg a kapott jel <strong>legfeljebb negyedét</strong> adja tovább.</p>
+<p><strong>Konkrét példa (6 rétegű háló, <code>δ = 1.0</code>-ról indulva a kimeneten):</strong></p>
+<ul>
+<li><strong>6. réteg (kimenet):</strong> <span class="math inline">\(\delta = \mathbf{1.000}\)</span> <em>(teljes hibajel)</em></li>
+<li><strong>5. réteg:</strong> <span class="math inline">\(1.000 \times 0.25 = \mathbf{0.250}\)</span></li>
+<li><strong>4. réteg:</strong> <span class="math inline">\(0.250 \times 0.25 = \mathbf{0.063}\)</span></li>
+<li><strong>3. réteg:</strong> <span class="math inline">\(0.063 \times 0.25 = \mathbf{0.016}\)</span></li>
+<li><strong>2. réteg:</strong> <span class="math inline">\(0.016 \times 0.25 = \mathbf{0.004}\)</span></li>
+<li><strong>1. réteg (eleje):</strong> <span class="math inline">\(0.004 \times 0.25 \approx \mathbf{0.001}\)</span> <em>(ezredrészére olvadt!)</em></li>
+</ul>
+<p>Mivel a súlymódosítás (<span class="math inline">\(\Delta w = \eta\,\delta\,y\)</span>) ettől a számtól függ, a <strong>bemenethez közeli rétegek szinte egyáltalán nem változnak</strong> (gyakorlatilag nem tanulnak), miközben a hátsó rétegek már gyorsan alkalmazkodnak.</p>
 </div>
 </div>
-<div class="nh-card" style="max-width:680px;">
+<section id="a-két-fő-megoldás" class="level3">
+<h3 data-anchor-id="a-két-fő-megoldás">A két fő megoldás</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="1. ReLU a rejtett rétegekben">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>ReLU a rejtett rétegekben
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>ReLU</strong> (<span class="math inline">\(\varphi(x) = \max(0, x)\)</span>) meredeksége minden pozitív bemenetre pontosan <strong><span class="math inline">\(1\)</span></strong>. Ezért visszafelé haladva <strong>nem zsugorítja össze</strong> a hibajelet — a hálózat elején lévő rétegek is ugyanolyan hatékonyan tudnak tanulni. <em>(Ezért váltotta fel a szigmoidot a mély hálók rejtett rétegeiben.)</em></p>
+</div>
+</div>
+<div class="nh-card" style="max-width:740px;">
   <div class="nh-top">
-    <div class="nh-title">Gradiens nagysága visszafelé: Sigmoid vs. ReLU</div>
-    <div class="nh-badge">6 réteg</div>
+    <div class="nh-title">Gradiens visszaáramlása (L6 → L1): Sigmoid vs. ReLU</div>
+    <div id="vg_badge" class="nh-badge">L6 (kimenet)</div>
   </div>
-  <svg id="nh_vg_svg" class="nh-svg" viewbox="0 0 640 165"></svg>
+  <svg id="nh_vg_svg" class="nh-svg" viewbox="0 0 680 185"></svg>
+  <div class="nh-step-bar" style="justify-content:space-between; padding:6px 12px; margin-top:6px;">
+    <strong id="vg_lbl" style="font-size:12px;">Indulás a kimenettől (δ = 1.00)</strong>
+    <span id="vg_eq" class="nh-mono" style="font-size:11px;"></span>
+  </div>
+  <div class="nh-controls">
+    <button id="vg_play" class="nh-btn" type="button">Szünet</button>
+    <button id="vg_prev" class="nh-btn-sec" type="button">◀</button>
+    <button id="vg_next" class="nh-btn-sec" type="button">▶</button>
+    <button id="vg_reset" class="nh-btn-sec" type="button">Újra</button>
+    <input id="vg_slider" type="range" min="0" max="5" value="0">
+    <span id="vg_step" class="nh-mono">1 / 6</span>
+  </div>
 </div>
 <script>
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.getElementById("nh_vg_svg");
+  const badge = document.getElementById("vg_badge");
+  const lbl = document.getElementById("vg_lbl");
+  const eq = document.getElementById("vg_eq");
+  const playBtn = document.getElementById("vg_play");
+  const slider = document.getElementById("vg_slider");
+  const stepLbl = document.getElementById("vg_step");
+
+  const layers = ["L1 (eleje)", "L2", "L3", "L4", "L5", "L6 (kimenet)"];
+  let cur = 0, playing = true, timer = null; // cur = 0 -> L6, cur = 5 -> L1
+
   const el = (tag, attrs) => {
     const n = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
     svg.appendChild(n); return n;
   };
+
   function render() {
     svg.innerHTML = "";
     const dark = document.documentElement.classList.contains("dark-theme");
@@ -6767,82 +7189,822 @@ Egy film lehet egyszerre <strong>akció</strong>, <strong>vígjáték</strong> �
     const sub = dark ? "#94a3b8" : "#6b5a50";
     const sigCol = dark ? "#f87171" : "#dc2626";
     const reluCol = dark ? "#2dd4bf" : "#0d9488";
-    const base = 132, maxH = 92;
-
-    const layers = ["L1 (eleje)", "L2", "L3", "L4", "L5", "L6 (kimenet)"];
-    // Visszafelé szorzódva: Sigmoid max 0.25-tel (vizuálisan 0.55^k-val szemléltetve? nem, pontos 0.25^k is látszik egy picivel!)
-    layers.forEach((lbl, i) => {
-      const stepsBack = layers.length - 1 - i;
-      const sigVal = Math.pow(0.45, stepsBack); // Szemléletes telítetlen/közepes csökkenés
-      const sigReal = Math.pow(0.25, stepsBack);
-      const reluVal = 1.0;
-      const gx = 52 + i * 95;
-
-      const hs = Math.max(2.5, sigReal * maxH);
-      el("rect", { x: gx, y: base - hs, width: 24, height: hs, rx: 3, fill: sigCol });
-      const hr = reluVal * maxH;
-      el("rect", { x: gx + 28, y: base - hr, width: 24, height: hr, rx: 3, fill: reluCol });
-
-      const tl = el("text", { x: gx + 26, y: 150, "text-anchor": "middle", "font-size": 9.8, fill: sub });
-      tl.textContent = lbl;
-      const sv = el("text", { x: gx + 12, y: base - hs - 5, "text-anchor": "middle", "font-size": 8.6, fill: sigCol });
-      sv.textContent = sigReal >= 0.01 ? sigReal.toFixed(2) : sigReal.toExponential(0);
-    });
+    const idleBg = dark ? "rgba(148,163,184,0.12)" : "rgba(120,100,85,0.10)";
+    const base = 148, maxH = 100;
+    const activeLayer = 5 - cur; // 5..0
 
     // Jelmagyarázat fent
-    el("rect", { x: 52, y: 10, width: 11, height: 11, rx: 2, fill: sigCol });
-    const l1 = el("text", { x: 68, y: 19, "font-size": 10.5, fill: txt }); l1.textContent = "Sigmoid (φ′ ≤ 0.25 → eltűnik!)";
-    el("rect", { x: 265, y: 10, width: 11, height: 11, rx: 2, fill: reluCol });
-    const l2 = el("text", { x: 281, y: 19, "font-size": 10.5, fill: txt }); l2.textContent = "ReLU (φ′ = 1 → megmarad)";
+    el("rect", { x: 46, y: 10, width: 11, height: 11, rx: 2, fill: sigCol });
+    const l1 = el("text", { x: 62, y: 19, "font-size": 10.5, fill: txt }); l1.textContent = "Sigmoid (minden lépés × 0.25)";
+    el("rect", { x: 268, y: 10, width: 11, height: 11, rx: 2, fill: reluCol });
+    const l2 = el("text", { x: 284, y: 19, "font-size": 10.5, fill: txt }); l2.textContent = "ReLU (minden lépés × 1.0)";
+
+    layers.forEach((name, i) => {
+      const stepsBack = 5 - i;
+      const reached = (i >= activeLayer);
+      const isNow = (i === activeLayer);
+      const gx = 46 + i * 102;
+      const sigReal = Math.pow(0.25, stepsBack);
+
+      // Háttér oszlophelyek
+      el("rect", { x: gx, y: base - maxH, width: 28, height: maxH, rx: 3, fill: idleBg });
+      el("rect", { x: gx + 32, y: base - maxH, width: 28, height: maxH, rx: 3, fill: idleBg });
+
+      if (reached) {
+        const hs = Math.max(2.5, sigReal * maxH);
+        el("rect", { x: gx, y: base - hs, width: 28, height: hs, rx: 3, fill: sigCol, opacity: isNow ? 1 : 0.78 });
+        el("rect", { x: gx + 32, y: base - maxH, width: 28, height: maxH, rx: 3, fill: reluCol, opacity: isNow ? 1 : 0.78 });
+
+        const sv = el("text", { x: gx + 14, y: base - hs - 6, "text-anchor": "middle", "font-size": 8.9, "font-weight": 700, fill: sigCol });
+        sv.textContent = sigReal >= 0.01 ? sigReal.toFixed(2) : sigReal.toExponential(0);
+        const rv = el("text", { x: gx + 46, y: base - maxH - 6, "text-anchor": "middle", "font-size": 8.9, "font-weight": 700, fill: reluCol });
+        rv.textContent = "1.00";
+      }
+
+      if (isNow) {
+        el("rect", { x: gx - 4, y: base - maxH - 20, width: 68, height: maxH + 46, rx: 6, fill: "none", stroke: dark ? "#58a6ff" : "#8e5a23", "stroke-width": 1.6, "stroke-dasharray": "4,3" });
+      }
+
+      const tl = el("text", { x: gx + 30, y: 168, "text-anchor": "middle", "font-size": 10, "font-weight": isNow ? 700 : 400, fill: isNow ? txt : sub });
+      tl.textContent = name;
+    });
+
+    const curSig = Math.pow(0.25, cur);
+    const sigTxt = curSig >= 0.005 ? curSig.toFixed(3) : curSig.toExponential(1);
+    badge.textContent = `L${activeLayer + 1} (${cur === 0 ? "kimenet" : cur === 5 ? "eleje" : "vissza"})`;
+    lbl.textContent = cur === 0 ? "Indulás a kimenettől (L6)" : `Visszalépés a(z) L${activeLayer + 1} rétegre (${cur}. szorzás)`;
+    eq.textContent = `Sigmoid δ = ${sigTxt}   |   ReLU δ = 1.000`;
+    slider.value = cur;
+    stepLbl.textContent = `${cur + 1} / 6`;
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing) return;
+    timer = setTimeout(() => {
+      if (!playing) return;
+      cur = (cur + 1) % 6;
+      render();
+      schedule();
+    }, cur === 5 ? 2400 : 1250);
+  }
+
+  playBtn.addEventListener("click", () => {
+    playing = !playing;
+    playBtn.textContent = playing ? "Szünet" : "Lejátszás";
+    if (playing) schedule(); else clearTimeout(timer);
+  });
+  document.getElementById("vg_prev").addEventListener("click", () => {
+    playing = false; playBtn.textContent = "Lejátszás"; clearTimeout(timer);
+    cur = Math.max(0, cur - 1); render();
+  });
+  document.getElementById("vg_next").addEventListener("click", () => {
+    playing = false; playBtn.textContent = "Lejátszás"; clearTimeout(timer);
+    cur = Math.min(5, cur + 1); render();
+  });
+  document.getElementById("vg_reset").addEventListener("click", () => {
+    cur = 0; render(); if (playing) schedule();
+  });
+  slider.addEventListener("input", () => {
+    playing = false; playBtn.textContent = "Lejátszás"; clearTimeout(timer);
+    cur = +slider.value; render();
+  });
+
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+  schedule();
+})();
+</script>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Szempont</th>
+<th><strong>Sigmoid</strong></th>
+<th><strong>ReLU</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Képlet</td>
+<td><span class="math inline">\(\frac{1}{1 + e^{-x}}\)</span></td>
+<td><span class="math inline">\(\max(0, x)\)</span></td>
+</tr>
+<tr class="even">
+<td>Kimeneti tartomány</td>
+<td><span class="math inline">\((0, 1)\)</span></td>
+<td><span class="math inline">\([0, \infty)\)</span></td>
+</tr>
+<tr class="odd">
+<td>Derivált (meredekség)</td>
+<td>legfeljebb <strong><span class="math inline">\(0.25\)</span></strong>, a széleken <span class="math inline">\(\approx 0\)</span></td>
+<td>pozitívra <strong><span class="math inline">\(1\)</span></strong>, negatívra <strong><span class="math inline">\(0\)</span></strong></td>
+</tr>
+<tr class="even">
+<td>Eltűnő gradiens</td>
+<td><strong>Nagyon erős</strong> (minden rétegen zsugorodik)</td>
+<td><strong>Nincs</strong> a pozitív tartományban</td>
+</tr>
+<tr class="odd">
+<td>Számítási sebesség</td>
+<td>Lassabb (exponenciális függvény)</td>
+<td>Nagyon gyors (csak egy összehasonlítás)</td>
+</tr>
+<tr class="even">
+<td>Hátrány</td>
+<td>Mély hálókban leállnak a korai rétegek</td>
+<td>„Halott ReLU”: ha egy neuron mindig negatívat kap, <span class="math inline">\(0\)</span>-n ragadhat</td>
+</tr>
+<tr class="odd">
+<td>Hol használjuk ma?</td>
+<td>Bináris / multi-label <strong>kimeneti rétegben</strong></td>
+<td>Mély hálók <strong>rejtett rétegeiben</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="nh-card" style="max-width:740px;">
+  <div class="nh-top">
+    <div class="nh-title">Sigmoid vs. ReLU — a függvény és a deriváltja</div>
+    <div class="nh-badge">φ(x) &amp; φ′(x)</div>
+  </div>
+  <svg id="nh_sr_fn_svg" class="nh-svg" viewbox="0 0 680 232"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_sr_fn_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function drawPanel(x0, y0, w, h, title, titleCol, xmin, xmax, ymin, ymax, yticks, fn, col, customDraw) {
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const boxBg = dark ? "#19202a" : "#ffffff";
+    const bd = dark ? "#262e3a" : "#e2d7c9";
+    const axis = dark ? "rgba(203,213,225,0.38)" : "rgba(90,72,62,0.38)";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+
+    el("rect", { x: x0, y: y0, width: w, height: h, rx: 9, fill: boxBg, stroke: bd });
+    const t = el("text", { x: x0 + w / 2, y: y0 + 18, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: titleCol });
+    t.textContent = title;
+
+    const pl = x0 + 34, pr = x0 + w - 14, pt = y0 + 28, pb = y0 + h - 18;
+    const sx = x => pl + ((x - xmin) / (xmax - xmin)) * (pr - pl);
+    const sy = y => pb - ((y - ymin) / (ymax - ymin)) * (pb - pt);
+
+    // Tengelyek
+    if (ymin <= 0 && ymax >= 0) el("line", { x1: pl, y1: sy(0), x2: pr, y2: sy(0), stroke: axis, "stroke-width": 1 });
+    if (xmin <= 0 && xmax >= 0) el("line", { x1: sx(0), y1: pt, x2: sx(0), y2: pb, stroke: axis, "stroke-width": 1 });
+    yticks.forEach(yv => {
+      const ty = el("text", { x: pl - 5, y: sy(yv) + 3.5, "text-anchor": "end", "font-size": 8.6, fill: sub });
+      ty.textContent = yv;
+    });
+
+    if (customDraw) {
+      customDraw(sx, sy, col, dark);
+    } else {
+      let d = "";
+      for (let i = 0; i <= 140; i++) {
+        const x = xmin + ((xmax - xmin) * i) / 140;
+        d += (i === 0 ? "M " : " L ") + sx(x).toFixed(1) + " " + sy(fn(x)).toFixed(1);
+      }
+      el("path", { d, fill: "none", stroke: col, "stroke-width": 2.4, "stroke-linecap": "round" });
+    }
+  }
+
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const sigCol = dark ? "#f87171" : "#dc2626";
+    const reluCol = dark ? "#2dd4bf" : "#0d9488";
+    const sig = x => 1 / (1 + Math.exp(-x));
+    const sigP = x => { const s = sig(x); return s * (1 - s); };
+
+    // Bal oszlop: Sigmoid és deriváltja
+    drawPanel(14, 10, 320, 100, "Sigmoid: φ(x) = 1 / (1 + e⁻ˣ)", sigCol, -5, 5, -0.08, 1.08, [0, 1], sig, sigCol);
+    drawPanel(14, 122, 320, 100, "Sigmoid deriváltja: φ′(x)  —  max 0.25!", sigCol, -5, 5, -0.05, 1.08, [0, 0.25, 1], sigP, sigCol);
+
+    // Jobb oszlop: ReLU és deriváltja
+    drawPanel(346, 10, 320, 100, "ReLU: φ(x) = max(0, x)", reluCol, -5, 5, -0.4, 5.2, [0, 5], x => Math.max(0, x), reluCol);
+    drawPanel(346, 122, 320, 100, "ReLU deriváltja: φ′(x)  —  pozitívra 1!", reluCol, -5, 5, -0.05, 1.08, [0, 1], null, reluCol,
+      (sx, sy, col, dk) => {
+        el("line", { x1: sx(-5), y1: sy(0), x2: sx(0), y2: sy(0), stroke: col, "stroke-width": 2.4 });
+        el("line", { x1: sx(0), y1: sy(1), x2: sx(5), y2: sy(1), stroke: col, "stroke-width": 2.4 });
+        el("circle", { cx: sx(0), cy: sy(0), r: 3.4, fill: dk ? "#19202a" : "#fff", stroke: col, "stroke-width": 1.8 });
+        el("circle", { cx: sx(0), cy: sy(1), r: 3.4, fill: dk ? "#19202a" : "#fff", stroke: col, "stroke-width": 1.8 });
+      });
   }
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   render();
 })();
 </script>
-<section id="a-két-fő-megoldás" class="level3">
-<h3 data-anchor-id="a-két-fő-megoldás">A két fő megoldás</h3>
-<div class="callout callout-style-default callout-note callout-titled" title="1. ReLU aktivációs függvény">
+<div class="callout callout-style-default callout-note callout-titled" title="2. Cross-Entropy a kimeneti rétegben">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>ReLU aktivációs függvény
+<span class="screen-reader-only">Note</span>Cross-Entropy a kimeneti rétegben
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A <strong>ReLU</strong> (<span class="math inline">\(\varphi(x) = \max(0, x)\)</span>) deriváltja a teljes pozitív féltengelyen pontosan <strong><span class="math inline">\(1\)</span></strong>. Ezért a rekurziós szorzatláncban <strong>nem zsugorítja össze</strong> a gradienst — a mély hálózatok korai rétegei is hatékonyan tudnak tanulni. <em>(Részben ezért váltotta fel a ReLU a szigmoidot a rejtett rétegekben.)</em></p>
+<p>Nézzük meg, mi a különbség, amikor egy <strong>szigmoid kimenetű</strong> neuron nagyot téved: például a helyes válasz <strong><span class="math inline">\(d = 1\)</span></strong>, de a hálózat magabiztosan <strong><span class="math inline">\(y = 0.01\)</span></strong>-et tippelt.</p>
+<ul>
+<li><p><strong>Simán (MSE + szigmoid):</strong> a gradiensben benne marad a szigmoid lapos deriváltja (<span class="math inline">\(y(1-y)\)</span>): <span class="math display">\[\frac{\partial E}{\partial w_i} = -(d - y)\cdot \underbrace{y(1 - y)}_{\approx\,0.01}\cdot y_i\]</span> Pont akkor, amikor a legnagyobb szükség lenne a javításra, a szigmoid lapossága <strong>lefojtja a hibajelet</strong> (<span class="math inline">\(0.99 \times 0.01 \approx \mathbf{0.0099}\)</span>), így a modell nagyon lassan veszi észre a hibáját.</p></li>
+<li><p><strong>Cross-Entropy-val (amikor kiesik a derivált):</strong> a <span class="math inline">\(y(1-y)\)</span> tényező <strong>eltűnik</strong>, és csak a tiszta hiba marad: <span class="math display">\[\frac{\partial E}{\partial w_i} = -(d - y)\cdot y_i\]</span> Ugyanazon a hibás tippen a javító jel <strong><span class="math inline">\(0.99\)</span></strong> — <strong>közel 100× erősebb!</strong></p></li>
+</ul>
+<p><strong>Miért jó ez a gyakorlatban?</strong></p>
+<ul>
+<li><strong>Minél nagyobbat tévedett</strong> a modell, annál erősebben korrigál (nem lassul le akkor, amikor épp teljesen rossz irányban áll).</li>
+<li><strong>Ahogy közelít a jó válaszhoz</strong> (<span class="math inline">\(y \to d\)</span>), a <span class="math inline">\((d - y)\)</span> különbség magától <span class="math inline">\(0\)</span>-hoz tart — tehát a végén finoman lelassít és megáll.</li>
+<li>A kimeneti rétegben gyakorlatilag <strong>megszűnik az eltűnő gradiens problémája</strong>.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eset (<code>d = 1</code>, <code>y = 0.01</code>, azaz óriási tévedés)</th>
+<th>Gradiens szorzója</th>
+<th>Mi történik?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MSE + szigmoid</strong></td>
+<td><span class="math inline">\((d-y)\cdot y(1-y) \approx \mathbf{0.0099}\)</span></td>
+<td>Lefojtja a javítást, alig tanul</td>
+</tr>
+<tr class="even">
+<td><strong>Cross-Entropy + szigmoid</strong> <em>(kiesik a <span class="math inline">\(\varphi&#39;\)</span>)</em></td>
+<td><span class="math inline">\((d-y) = \mathbf{0.99}\)</span></td>
+<td>Erősen javít — közel <strong>100× gyorsabb</strong> reakció</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="2. Cross-Entropy veszteségfüggvény (logisztikus / softmax kimenettel)">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-caution callout-titled" title="Ismétlés: Mi a Cross-Entropy, és mire jó?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Cross-Entropy veszteségfüggvény (logisztikus / softmax kimenettel)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Bináris osztályozásnál a kimeneti rétegben logisztikus aktiváció (<span class="math inline">\(y = \varphi(v)\)</span>) és <strong>bináris cross-entropy</strong> veszteségfüggvény: <span class="math display">\[E = -\bigl[d \ln y + (1 - d)\ln(1 - y)\bigr]\]</span></p>
-<p>Deriváljuk <span class="math inline">\(w_i\)</span> szerint (használva, hogy <span class="math inline">\(\varphi&#39;(v) = \varphi(v)(1 - \varphi(v))\)</span>): <span class="math display">\[\frac{\partial E}{\partial w_i} = -\left(\frac{d}{\varphi(v)} - \frac{1 - d}{1 - \varphi(v)}\right)\underbrace{\varphi(v)\bigl(1 - \varphi(v)\bigr)}_{\text{kiesik!}}\,y_i = -\bigl(d - y\bigr)\,y_i\]</span></p>
-<p><strong>Az eredmény kulcsfontosságú:</strong> a szigmoid deriváltja <strong>teljesen kiesik</strong> a kimeneti réteg gradienséből! Ugyanilyen szép, tiszta <span class="math inline">\(- (d - y) y_i\)</span> kifejezést kapunk, mint <strong>lineáris aktiváció + négyzetes hiba</strong> esetén — így a kimeneti rétegben <strong>nincs eltűnő gradiens probléma</strong>.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-caution callout-titled" title="Miért jó általánosan a cross-entropy? (Minimum-tétel)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span>Miért jó általánosan a cross-entropy? (Minimum-tétel)
+<span class="screen-reader-only">Caution</span>Ismétlés: Mi a Cross-Entropy, és mire jó?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-39" class="callout-39-contents callout-collapse collapse">
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Két diszkrét valószínűségi eloszlásra (<span class="math inline">\(q_1, \dots, q_n\)</span> és <span class="math inline">\(p_1, \dots, p_n\)</span>) a <span class="math inline">\(-\sum_{i=1}^n q_i \log p_i\)</span> kereszt entrópia <strong>pontosan akkor minimális</strong>, ha <span class="math inline">\(p_i = q_i\)</span> minden <span class="math inline">\(i\)</span>-re.</p>
-<p><strong>Bizonyítás ötlete:</strong> a <span class="math inline">\(\log x \le x - 1\)</span> egyenlőtlenségből (egyenlőség csak <span class="math inline">\(x = 1\)</span>-nél): <span class="math display">\[\sum_i q_i \log\frac{p_i}{q_i} \le \sum_i q_i\!\left(\frac{p_i}{q_i} - 1\right) = \sum_i p_i - \sum_i q_i = 1 - 1 = 0\]</span> Átrendezve: <span class="math inline">\(-\sum_i q_i \log q_i \le -\sum_i q_i \log p_i\)</span>, egyenlőség csak ha <span class="math inline">\(p_i = q_i\)</span> minden <span class="math inline">\(i\)</span>-re.</p>
+<ul>
+<li><strong>Mi ez?</strong> Egy veszteségfüggvény, amely megméri, <strong>mennyire tér el a hálózat által jósolt valószínűség a helyes választól</strong>: <span class="math display">\[L = -\log p_{\text{helyes}}\]</span> (Ha a helyes osztályra <span class="math inline">\(100\%\)</span>-ot tippel, a hiba <span class="math inline">\(0\)</span>; ha nagyon magabiztosan rossz választ ad, óriási büntetést kap.)</li>
+<li><strong>Mi az a bináris változat?</strong> Ha <strong>csak 2 kategória</strong> van (<span class="math inline">\(d \in \{0, 1\}\)</span>, pl. <em>spam / nem spam</em>), akkor egyetlen <span class="math inline">\(y \in (0, 1)\)</span> kimenettel ezt írjuk fel: <span class="math display">\[E = -\bigl[\,\underbrace{d\ln y}_{\text{ha } d=1}\;+\;\underbrace{(1-d)\ln(1-y)}_{\text{ha } d=0}\,\bigr]\]</span>
+<ul>
+<li>Ha a helyes válasz <strong><span class="math inline">\(d = 1\)</span></strong>, a második tag <span class="math inline">\(0\)</span> lesz → csak <span class="math inline">\(-\ln y\)</span> marad.</li>
+<li>Ha a helyes válasz <strong><span class="math inline">\(d = 0\)</span></strong>, az első tag <span class="math inline">\(0\)</span> lesz → csak <span class="math inline">\(-\ln(1 - y)\)</span> marad.</li>
+<li>Tehát a két tagból <strong>mindig csak az épp érvényes marad meg</strong>.</li>
+</ul></li>
+<li><strong>Honnan jön a különbség az MSE-hez képest?</strong>
+<ul>
+<li><strong>MSE + szigmoid</strong> <em>(nincs benne <code>ln</code>, csak <span class="math inline">\(\frac{1}{2}(d-y)^2\)</span>)</em>: deriváláskor a láncszabályból <strong>megmarad</strong> a szigmoid lapos deriváltja → <span class="math inline">\(\frac{\partial E}{\partial w_i} = -(d - y)\cdot \mathbf{y(1 - y)}\cdot y_i\)</span>.</li>
+<li><strong>Cross-Entropy + szigmoid</strong> <em>(benne van a <code>ln</code>)</em>: a <span class="math inline">\((\ln y)&#39; = \frac{1}{y}\)</span> és <span class="math inline">\((\ln(1-y))&#39; = \frac{-1}{1-y}\)</span> <strong>nevezői pont kiejtik</strong> a <span class="math inline">\(y(1-y)\)</span>-t: <span class="math display">\[\left(\frac{d}{y} - \frac{1-d}{1-y}\right) \cdot y(1-y) = d(1-y) - (1-d)y = d - y\]</span> Így eltűnik a <span class="math inline">\(y(1-y)\)</span>, és csak a tiszta <span class="math inline">\(\frac{\partial E}{\partial w_i} = -(d - y)\cdot y_i\)</span> marad!</li>
+</ul></li>
+<li><strong>Mire jó?</strong> Osztályozáskor sokkal jobb hibamérték, mint az MSE: pontosan akkor <span class="math inline">\(0\)</span>, ha a jóslat egybeesik a valódi válasszal, és akkor is gyorsan javít, amikor nagyot tévedett.</li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+</section>
+<section id="a-transzformer-ai-slop" class="level1">
+<h1>A transzformer (ai slop)</h1>
+<section id="miért-váltotta-le-a-transzformer-a-korábbi-modelleket" class="level2">
+<h2 data-anchor-id="miért-váltotta-le-a-transzformer-a-korábbi-modelleket">Miért váltotta le a transzformer a korábbi modelleket?</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Az „Attention is All You Need” (2017) áttörése">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Az „Attention is All You Need” (2017) áttörése
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>transzformert</strong> 2017-ben mutatta be a Google kutatócsoportja (<em>Vaswani et al.</em>). Az volt a nagy újítása, hogy <strong>teljesen elhagyta az RNN/LSTM és CNN rétegeket</strong>, és kizárólag a <strong>figyelmi mechanizmusra (<em>attention</em>)</strong> épített.</p>
+<p><strong>Miért ennyire népszerű? (5 fő előny):</strong> 1. <strong>Univerzális:</strong> ugyanaz a szerkezet használható szövegre, képre és hangra is. 2. <strong>Transfer learning:</strong> egy hatalmas adathalmazon előtanított modellt könnyű ráhangolni (<em>fine-tuning</em>) konkrét feladatokra. 3. <strong>Önfelügyelt tanítás (<em>self-supervised</em>):</strong> nem kell kézzel címkézni az adatokat — elég hatalmas szövegkorpusz. 4. <strong>Skálázható:</strong> ha ugyanazt az architektúrát nagyobbra építjük, folyamatosan pontosabb lesz. 5. <strong>Párhuzamosítható:</strong> az RNN-nel ellentétben GPU-n <strong>egyszerre</strong> feldolgozza a teljes mondatot.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Szempont (<span class="math inline">\(n\)</span> = szekvenciahossz, <span class="math inline">\(d\)</span> = dimenzió)</th>
+<th><strong>RNN / LSTM</strong></th>
+<th><strong>Self-Attention (Transzformer)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Számítási költség rétegenként</td>
+<td><span class="math inline">\(O(n \cdot d^2)\)</span></td>
+<td><span class="math inline">\(O(n^2 \cdot d)\)</span> <em>(gyakran gyorsabb, mert <span class="math inline">\(n &lt; d\)</span>)</em></td>
+</tr>
+<tr class="even">
+<td>Szekvenciális lépések száma</td>
+<td><span class="math inline">\(O(n)\)</span> <em>(egymás után vár)</em></td>
+<td><strong><span class="math inline">\(O(1)\)</span></strong> <em>(teljesen párhuzamos!)</em></td>
+</tr>
+<tr class="odd">
+<td>Max. távolság két szó között</td>
+<td><span class="math inline">\(O(n)\)</span> <em>(gyengül a jel)</em></td>
+<td><strong><span class="math inline">\(O(1)\)</span></strong> <em>(közvetlen kapcsolat)</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Példa: Mit csinál valójában a transzformer? (a „halunk” példa)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Példa: Mit csinál valójában a transzformer? (a „halunk” példa)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Képzeljük el ezt a két mondatot: - <em>„Addig élünk, míg meg nem <strong>halunk</strong>.”</em> - <em>„A legszebb <strong>halunk</strong> a középső akváriumban úszkált.”</em></p>
+<p>Egy egyszerű szótár-vektorizálásban a <strong>„halunk”</strong> szó mindkét mondatban <strong>ugyanazt a vektort</strong> kapja. A transzformer feladata, hogy a környező szavak alapján <strong>átalakítsa</strong> a vektorát: az elsőben az <em>„élünk”</em> miatt az elmúlás felé, a másodikban az <em>„úszkált”</em> és <em>„akvárium”</em> miatt az állat felé tolja el.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="a-figyelmi-mechanizmus-self-attention" class="level2">
+<h2 data-anchor-id="a-figyelmi-mechanizmus-self-attention">A figyelmi mechanizmus (Self-Attention)</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="A naív ötlet — és miért kell a Query, Key, Value">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A naív ötlet — és miért kell a Query, Key, Value
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Jelölje <span class="math inline">\(X\)</span> (<span class="math inline">\(N \times D\)</span> méretű) az input mátrixot, amelynek sorai a szavakat kódoló vektorok (<span class="math inline">\(x_n^\top\)</span>). Minden <span class="math inline">\(x_n\)</span> szót egy <strong>környezetével súlyozott új vektorral</strong> akarunk lecserélni: <span class="math display">\[y_n = \sum_{m=1}^{N} a_{nm}\,x_m \qquad\Longleftrightarrow\qquad Y = AX\]</span> ahol a súlyokra <span class="math inline">\(a_{nm} \ge 0\)</span> és <span class="math inline">\(\sum_m a_{nm} = 1\)</span> (mint egy valószínűségi eloszlás).</p>
+<p><strong>Naív megoldás:</strong> sima belső szorzattal és softmax-szal: <span class="math inline">\(Y = \operatorname{Softmax}(XX^\top)X\)</span>.<br>
+<em>Baj vele:</em> <strong>szimmetrikus</strong> (pedig a nyelvben a szavak kapcsolata nem szimmetrikus), és <strong>nincsenek benne tanulható súlyok</strong>.</p>
+<p><strong>A megoldás: Query (Q), Key (K), Value (V)</strong> — gondolj egy <strong>filmkölcsönzőre</strong>:</p>
+<ul>
+<li><strong>Value (<span class="math inline">\(V\)</span>):</strong> maga a <strong>film</strong> (az információ, amit átadunk).</li>
+<li><strong>Key (<span class="math inline">\(K\)</span>):</strong> a filmről tárolt <strong>jellemzők / címkék</strong> (műfaj, szereplők).</li>
+<li><strong>Query (<span class="math inline">\(Q\)</span>):</strong> a néző <strong>kérése</strong> (<em>mit keres éppen</em>).</li>
+</ul>
+<p>A rendszer összehasonlítja a <code>Query</code>-t minden <code>Key</code>-vel, majd a legjobban illő <code>Value</code>-k súlyozott összegét adja vissza! Ehhez három <strong>tanulható súlymátrixot</strong> vezetünk be: <span class="math display">\[Q = XW^{(q)}, \qquad K = XW^{(k)}, \qquad V = XW^{(v)}\]</span></p>
+<p><strong>Skálázott önfigyelem (<em>Scaled Dot-Product Attention</em>):</strong> <span class="math display">\[\operatorname{Attention}(Q, K, V) = \operatorname{Softmax}\!\left(\frac{QK^\top}{\sqrt{D_k}}\right)V\]</span> <em>(A <span class="math inline">\(\sqrt{D_k}\)</span>-val való osztás azért kell, hogy nagy dimenziónál ne szálljanak el a belső szorzatok, és <strong>stabil maradjon a tanítás</strong>.)</em></p>
+</div>
+</div>
+<div class="nh-card" style="max-width:740px;">
+  <div class="nh-top">
+    <div class="nh-title">Interaktív Self-Attention — mire figyel a „halunk” szó?</div>
+    <div class="nh-badge">Kattints a mondatra!</div>
+  </div>
+  <div style="display:flex; gap:8px; margin:2px 0 10px; flex-wrap:wrap;">
+    <button id="at_s1" class="nh-btn" type="button">1. mondat (élünk)</button>
+    <button id="at_s2" class="nh-btn-sec" type="button">2. mondat (akvárium)</button>
+  </div>
+  <svg id="nh_attn_svg" class="nh-svg" viewbox="0 0 680 142"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_attn_svg");
+  const b1 = document.getElementById("at_s1"), b2 = document.getElementById("at_s2");
+  const data = [
+    {
+      words: ["Addig", "élünk,", "míg", "meg", "nem", "halunk."],
+      focus: 5,
+      weights: [0.06, 0.56, 0.08, 0.10, 0.14, 0.06]
+    },
+    {
+      words: ["A", "legszebb", "halunk", "az", "akváriumban", "úszkált."],
+      focus: 2,
+      weights: [0.03, 0.11, 0.06, 0.04, 0.36, 0.40]
+    }
+  ];
+  let cur = 0;
+
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+
+  function draw() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const acc = dark ? "#58a6ff" : "#8e5a23";
+    const hiBg = dark ? "rgba(88,166,255,0.22)" : "rgba(142,90,35,0.16)";
+    const boxBg = dark ? "#19202a" : "#ffffff";
+    const bd = dark ? "#262e3a" : "#e2d7c9";
+    const d = data[cur];
+
+    const n = d.words.length;
+    const xs = d.words.map((_, i) => 58 + (i * 564) / (n - 1));
+    const fx = xs[d.focus];
+
+    // Figyelmi ívek a fókuszszótól a többi szóhoz
+    d.weights.forEach((w, i) => {
+      if (i === d.focus) return;
+      const x2 = xs[i];
+      const arcH = Math.min(76, 22 + Math.abs(x2 - fx) * 0.13);
+      el("path", {
+        d: `M ${fx} 82 Q ${(fx + x2) / 2} ${82 - arcH} ${x2} 82`,
+        fill: "none",
+        stroke: acc,
+        "stroke-width": Math.max(0.9, w * 8.5),
+        opacity: Math.max(0.16, Math.min(0.95, w * 1.9))
+      });
+    });
+
+    // Szó-dobozok és súlyszázalékok
+    d.words.forEach((word, i) => {
+      const isF = (i === d.focus);
+      const bw = Math.max(66, word.length * 7.6 + 16);
+      el("rect", {
+        x: xs[i] - bw / 2, y: 82, width: bw, height: 32, rx: 7,
+        fill: isF ? hiBg : boxBg,
+        stroke: isF ? acc : bd,
+        "stroke-width": isF ? 2.3 : 1.2
+      });
+      const wt = el("text", { x: xs[i], y: 102, "text-anchor": "middle", "font-size": 11, "font-weight": isF ? 700 : 500, fill: isF ? acc : txt });
+      wt.textContent = word;
+      if (!isF) {
+        const pt = el("text", { x: xs[i], y: 130, "text-anchor": "middle", "font-size": 9.8, "font-weight": d.weights[i] > 0.25 ? 700 : 400, fill: d.weights[i] > 0.25 ? acc : sub });
+        pt.textContent = `${Math.round(d.weights[i] * 100)}%`;
+      } else {
+        const pt = el("text", { x: xs[i], y: 130, "text-anchor": "middle", "font-size": 9.6, "font-weight": 700, fill: acc });
+        pt.textContent = "Query";
+      }
+    });
+
+    b1.className = cur === 0 ? "nh-btn" : "nh-btn-sec";
+    b2.className = cur === 1 ? "nh-btn" : "nh-btn-sec";
+  }
+
+  b1.addEventListener("click", () => { cur = 0; draw(); });
+  b2.addEventListener("click", () => { cur = 1; draw(); });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  draw();
+})();
+</script>
+<section id="multi-head-attention-többfejű-figyelem" class="level3">
+<h3 data-anchor-id="multi-head-attention-többfejű-figyelem">Multi-Head Attention (többfejű figyelem)</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Miért nem elég egyetlen figyelmi fej?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Miért nem elég egyetlen figyelmi fej?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Egyetlen figyelmi fej egyszerre csak <strong>egyféle</strong> kapcsolatra tud fókuszálni. A <strong>Multi-Head Attention</strong> ezért <strong><span class="math inline">\(H\)</span> darab</strong> párhuzamos fejet futtat <strong>eltérő</strong> <span class="math inline">\(W_h^{(q)}, W_h^{(k)}, W_h^{(v)}\)</span> súlymátrixokkal: <span class="math display">\[Y_h = \operatorname{Attention}(Q_h, K_h, V_h), \qquad Y(X) = \operatorname{Concat}(Y_1, \dots, Y_H)\,W^{(o)}\]</span> <em>Példa:</em> miközben az <strong>1. fej</strong> a nyelvtani kapcsolatokra (alany–állítmány) figyel, a <strong>2. fej</strong> azt követi, melyik névmás melyik szóra utal vissza!</p>
+</div>
+</div>
+</section>
+</section>
+<section id="a-transzformer-blokk-felépítése" class="level2">
+<h2 data-anchor-id="a-transzformer-blokk-felépítése">A transzformer blokk felépítése</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Egy teljes Encoder-blokk 4 építőköve">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Egy teljes Encoder-blokk 4 építőköve
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A bemenetből indulva minden blokk ugyanezen a 4 lépésen halad át:</p>
+<ol type="1">
+<li><strong>Pozíciós kódolás (<em>Positional Encoding</em>):</strong> mivel nincs benne ismétlődés (RNN) vagy konvolúció, a modell magától <strong>nem tudná a szavak sorrendjét</strong>. Ezért minden <span class="math inline">\(x_n\)</span> szóvektorhoz hozzáadunk egy helyet kódoló <span class="math inline">\(r_n\)</span> vektort: <span class="math display">\[\tilde{x}_n = x_n + r_n\]</span> <em>(A Vaswani-cikkben szinusz- és koszinuszfüggvényekkel adják meg: páros indexen <span class="math inline">\(\sin\!\bigl(n / L^{i/D}\bigr)\)</span>, páratlanon <span class="math inline">\(\cos\!\bigl(n / L^{(i-1)/D}\bigr)\)</span>, <span class="math inline">\(L = 10000\)</span>.)</em></li>
+<li><strong>Multi-Head Self-Attention:</strong> összegyűjti a környező szavak releváns információit.</li>
+<li><strong>Add &amp; Norm (reziduális kapcsolat + LayerNorm):</strong> hogy ne vesszen el az eredeti bemenet és stabil legyen a tanítás, hozzáadjuk az eredeti bemenetet és normalizáljuk: <span class="math display">\[Z = \operatorname{LayerNorm}\bigl(Y(X) + X\bigr)\]</span></li>
+<li><strong>Feed-Forward háló (MLP) + Add &amp; Norm:</strong> az attention főleg lineáris összegzés, ezért utána minden szóra külön-külön egy kétrétegű MLP-t futtatunk (ReLU aktivációval) a nemlinearitásért: <span class="math display">\[\operatorname{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2, \qquad \tilde{X} = \operatorname{LayerNorm}\bigl(\operatorname{MLP}(Z) + Z\bigr)\]</span></li>
+</ol>
+</div>
+</div>
+<div class="nh-card" style="max-width:740px;">
+  <div class="nh-top">
+    <div class="nh-title">Encoder-blokk lépései (animált folyamat)</div>
+    <div id="tr_badge" class="nh-badge">1. Bemenet</div>
+  </div>
+  <svg id="nh_tr_svg" class="nh-svg" viewbox="0 0 680 120"></svg>
+  <div class="nh-step-bar" style="justify-content:center; padding:6px 12px; margin-top:6px;">
+    <span id="tr_lbl" class="nh-mono" style="font-size:11px;"></span>
+  </div>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_tr_svg");
+  const badge = document.getElementById("tr_badge");
+  const lbl = document.getElementById("tr_lbl");
+  const steps = [
+    { name: "Input +\nPozíció", note: "x̃ₙ = xₙ + rₙ  (szóvektor + sorrend)" },
+    { name: "Multi-Head\nAttention", note: "H párhuzamos figyelmi fej (Q, K, V)" },
+    { name: "Add &\nNorm", note: "Z = LayerNorm(Y(X) + X)" },
+    { name: "Feed-Forward\n(MLP)", note: "FFN(x) = max(0, xW₁ + b₁)W₂ + b₂" },
+    { name: "Add &\nNorm", note: "X̃ = LayerNorm(MLP(Z) + Z)" }
+  ];
+  let cur = 0;
+
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+
+  function draw() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const acc = dark ? "#58a6ff" : "#8e5a23";
+    const hiBg = dark ? "rgba(88,166,255,0.20)" : "rgba(142,90,35,0.14)";
+    const boxBg = dark ? "#19202a" : "#ffffff";
+    const bd = dark ? "#262e3a" : "#e2d7c9";
+
+    const defs = el("defs");
+    const m = document.createElementNS(NS, "marker");
+    m.setAttribute("id", "trArr"); m.setAttribute("viewBox", "0 0 10 10");
+    m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
+    m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
+    m.setAttribute("orient", "auto");
+    const mp = document.createElementNS(NS, "path");
+    mp.setAttribute("d", "M0 1 L10 5 L0 9 z"); mp.setAttribute("fill", acc);
+    m.appendChild(mp); defs.appendChild(m);
+
+    steps.forEach((st, i) => {
+      const bx = 14 + i * 133, isC = (i === cur);
+      el("rect", { x: bx, y: 26, width: 112, height: 64, rx: 10, fill: isC ? hiBg : boxBg, stroke: isC ? acc : bd, "stroke-width": isC ? 2.4 : 1.3 });
+      const lines = st.name.split("\n");
+      lines.forEach((ln, li) => {
+        const t = el("text", { x: bx + 56, y: 54 + li * 16, "text-anchor": "middle", "font-size": 10.6, "font-weight": isC ? 700 : 600, fill: isC ? acc : txt });
+        t.textContent = ln;
+      });
+      if (i < steps.length - 1) {
+        el("line", { x1: bx + 114, y1: 58, x2: bx + 130, y2: 58, stroke: acc, "stroke-width": 1.8, "marker-end": "url(#trArr)" });
+      }
+    });
+
+    // Reziduális ugrás ív (felül, halványan)
+    el("path", { d: "M 203 26 Q 270 4 336 26", fill: "none", stroke: sub, "stroke-width": 1.2, "stroke-dasharray": "4,3", opacity: 0.7 });
+    el("path", { d: "M 469 26 Q 536 4 602 26", fill: "none", stroke: sub, "stroke-width": 1.2, "stroke-dasharray": "4,3", opacity: 0.7 });
+
+    badge.textContent = `${cur + 1} / 5`;
+    lbl.textContent = steps[cur].note;
+  }
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  draw();
+  setInterval(() => { cur = (cur + 1) % steps.length; draw(); }, 1800);
+})();
+</script>
+<div class="callout callout-style-default callout-note callout-titled" title="Az eredeti Encoder–Decoder transzformer (Vaswani, 2017)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Az eredeti Encoder–Decoder transzformer (Vaswani, 2017)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Az eredeti gépi fordító modellben <strong>6 darab Encoder</strong> és <strong>6 darab Decoder</strong> blokk áll egymás mögött: - <strong>Encoder:</strong> feldolgozza a teljes bemeneti mondatot (pl. angol mondat). - <strong>Decoder:</strong> szó-ról szóra állítja elő a kimeneti mondatot (pl. német fordítás). Két plusz dologgal egészül ki: 1. <strong>Maszkolt Self-Attention:</strong> a dekóder nem leshet előre a még meg nem született <em>jövőbeli</em> szavakra. 2. <strong>Encoder–Decoder (Cross) Attention:</strong> itt kapcsolódik rá az encoder kimenetére, hogy fordítás közben mindig a forrásmondat megfelelő részére figyeljen.</p>
+</div>
+</div>
+<div class="nh-card" style="max-width:740px;">
+  <div class="nh-top">
+    <div class="nh-title">Az eredeti Encoder–Decoder szerkezet (6× Encoder + 6× Decoder)</div>
+    <div class="nh-badge">Vaswani 2017</div>
+  </div>
+  <svg id="nh_encdec_svg" class="nh-svg" viewbox="0 0 680 315"></svg>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_encdec_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function drawBox(x, y, w, h, text, fill, stroke, txtCol, fs = 10.2) {
+    el("rect", { x, y, width: w, height: h, rx: 7, fill, stroke, "stroke-width": 1.6 });
+    const lines = text.split("\n");
+    const sy = y + h / 2 - ((lines.length - 1) * 6.5) + 3.5;
+    lines.forEach((ln, i) => {
+      const t = el("text", { x: x + w / 2, y: sy + i * 13, "text-anchor": "middle", "font-size": fs, "font-weight": 600, fill: txtCol });
+      t.textContent = ln;
+    });
+  }
+  function render() {
+    svg.innerHTML = "";
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const bd = dark ? "#334155" : "#cfc2b2";
+    const panelBg = dark ? "#141b24" : "#f7f1e6";
+    const boxBg = dark ? "#19202a" : "#ffffff";
+    const attCol = dark ? "#58a6ff" : "#2563eb";
+    const crossCol = dark ? "#a78bfa" : "#7c3aed";
+    const ffnCol = dark ? "#2dd4bf" : "#0d9488";
+    const outCol = dark ? "#4ade80" : "#16a34a";
+
+    const defs = el("defs");
+    [["edArr", sub], ["edCross", crossCol]].forEach(([id, col]) => {
+      const m = document.createElementNS(NS, "marker");
+      m.setAttribute("id", id); m.setAttribute("viewBox", "0 0 10 10");
+      m.setAttribute("refX", "8"); m.setAttribute("refY", "5");
+      m.setAttribute("markerWidth", "5.5"); m.setAttribute("markerHeight", "5.5");
+      m.setAttribute("orient", "auto");
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", "M0 1 L10 5 L0 9 z"); p.setAttribute("fill", col);
+      m.appendChild(p); defs.appendChild(m);
+    });
+
+    // Encoder blokk keret
+    el("rect", { x: 46, y: 84, width: 230, height: 162, rx: 12, fill: panelBg, stroke: bd, "stroke-width": 1.6 });
+    const eLbl = el("text", { x: 30, y: 170, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: sub, transform: "rotate(-90 30 170)" });
+    eLbl.textContent = "ENCODER  (6×)";
+
+    drawBox(72, 198, 178, 34, "Multi-Head Self-Attention", boxBg, attCol, attCol);
+    drawBox(72, 162, 178, 24, "Add & Norm", boxBg, bd, sub, 9.6);
+    drawBox(72, 124, 178, 28, "Feed-Forward (MLP)", boxBg, ffnCol, ffnCol);
+    drawBox(72, 94,  178, 22, "Add & Norm", boxBg, bd, sub, 9.6);
+
+    // Encoder alja: Input Embedding + Pos
+    drawBox(72, 260, 178, 34, "Input Embedding + Pozíció", boxBg, bd, txt, 9.8);
+    el("line", { x1: 161, y1: 260, x2: 161, y2: 234, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#edArr)" });
+
+    // Decoder blokk keret
+    el("rect", { x: 374, y: 48, width: 244, height: 198, rx: 12, fill: panelBg, stroke: bd, "stroke-width": 1.6 });
+    const dLbl = el("text", { x: 636, y: 152, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: sub, transform: "rotate(90 636 152)" });
+    dLbl.textContent = "DECODER  (6×)";
+
+    drawBox(398, 206, 196, 30, "Masked Self-Attention", boxBg, attCol, attCol, 9.8);
+    drawBox(398, 176, 196, 22, "Add & Norm", boxBg, bd, sub, 9.4);
+    drawBox(398, 140, 196, 28, "Cross-Attention (K, V ← Enc)", boxBg, crossCol, crossCol, 9.6);
+    drawBox(398, 110, 196, 22, "Add & Norm", boxBg, bd, sub, 9.4);
+    drawBox(398, 78,  196, 25, "Feed-Forward (MLP)", boxBg, ffnCol, ffnCol, 9.6);
+    drawBox(398, 54,  196, 20, "Add & Norm", boxBg, bd, sub, 9.2);
+
+    // Decoder alja + teteje
+    drawBox(398, 260, 196, 34, "Output Embedding + Pozíció", boxBg, bd, txt, 9.8);
+    el("line", { x1: 496, y1: 260, x2: 496, y2: 238, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#edArr)" });
+
+    drawBox(398, 10, 196, 26, "Linear + Softmax → Kimenet", boxBg, outCol, outCol, 9.8);
+    el("line", { x1: 496, y1: 54, x2: 496, y2: 38, stroke: sub, "stroke-width": 1.6, "marker-end": "url(#edArr)" });
+
+    // Cross-attention összekötés (Encoder tetejéből Decoder Cross-Attention-be)
+    el("path", { d: "M 161 94 L 161 72 L 330 72 L 330 154 L 395 154", fill: "none", stroke: crossCol, "stroke-width": 2.2, "marker-end": "url(#edCross)" });
+    const ct = el("text", { x: 325, y: 112, "text-anchor": "end", "font-size": 9.3, "font-weight": 700, fill: crossCol });
+    ct.textContent = "K, V";
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+</section>
+<section id="encoder-only-bert-és-decoder-only-gpt-transzformer" class="level2">
+<h2 data-anchor-id="encoder-only-bert-és-decoder-only-gpt-transzformer">Encoder-only (BERT) és Decoder-only (GPT) transzformer</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Szempont</th>
+<th><strong>Encoder-only (pl. BERT)</strong></th>
+<th><strong>Decoder-only (pl. GPT, Llama)</strong></th>
+<th><strong>Encoder–Decoder (eredeti Vaswani)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Figyelem iránya</td>
+<td><strong>Kétirányú</strong> — minden szó látja a balra és jobbra lévőket is</td>
+<td><strong>Egyirányú (maszkolt)</strong> — csak az eddigi (balra lévő) szavakat látja</td>
+<td>Encoder kétirányú, Decoder maszkolt + cross-attention</td>
+</tr>
+<tr class="even">
+<td>Hogyan tanítják?</td>
+<td><strong>MLM</strong> (<em>Masked Language Modeling</em>): kitakart szavak visszatippelése</td>
+<td>Következő szó megjósolása (<em>autoregresszív generálás</em>)</td>
+<td>Forrásból célnyelvre fordítás</td>
+</tr>
+<tr class="odd">
+<td>Mire a legjobb?</td>
+<td>Szöveg <strong>megértés</strong>: osztályozás, keresés, kérdés–válasz</td>
+<td>Szöveg <strong>generálás</strong>: chat, kódírás, összefoglalás</td>
+<td>Szekvencia → szekvencia (pl. fordítás)</td>
+</tr>
+</tbody>
+</table>
+<div class="nh-card" style="max-width:680px;">
+  <div class="nh-top">
+    <div class="nh-title">Figyelmi maszk: BERT vs. GPT („A hallgató vizsgázott”)</div>
+    <div class="nh-badge">Melyik szó kit lát?</div>
+  </div>
+  <svg id="nh_mask_svg" class="nh-svg" viewbox="0 0 640 165"></svg>
+  <div class="nh-legend">
+    <span><span class="nh-dot" style="background:#58a6ff;"></span>Látja (figyelhet rá)</span>
+    <span><span class="nh-dot" style="background:rgba(148,163,184,0.35);"></span>Maszkolva (nem látja a jövőt)</span>
+  </div>
+</div>
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("nh_mask_svg");
+  const el = (tag, attrs) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+    svg.appendChild(n); return n;
+  };
+  function drawGrid(x0, title, isCausal) {
+    const dark = document.documentElement.classList.contains("dark-theme");
+    const txt = dark ? "#dfe6ee" : "#342721";
+    const sub = dark ? "#94a3b8" : "#6b5a50";
+    const onCol = dark ? "#58a6ff" : "#8e5a23";
+    const offCol = dark ? "rgba(148,163,184,0.14)" : "rgba(120,100,85,0.12)";
+    const words = ["A", "hallgató", "vizsgázott"];
+    const sz = 32, gap = 4, gx = x0 + 78, gy = 48;
+
+    const tt = el("text", { x: x0 + 132, y: 22, "text-anchor": "middle", "font-size": 11.2, "font-weight": 700, fill: txt });
+    tt.textContent = title;
+
+    words.forEach((w, r) => {
+      const rl = el("text", { x: gx - 8, y: gy + r * (sz + gap) + 20, "text-anchor": "end", "font-size": 9.8, fill: sub });
+      rl.textContent = w;
+      words.forEach((cw, c) => {
+        if (r === 0) {
+          const cl = el("text", { x: gx + c * (sz + gap) + sz / 2, y: gy - 7, "text-anchor": "middle", "font-size": 8.6, fill: sub });
+          cl.textContent = cw.slice(0, 5);
+        }
+        const allowed = !isCausal || c <= r;
+        el("rect", { x: gx + c * (sz + gap), y: gy + r * (sz + gap), width: sz, height: sz, rx: 5, fill: allowed ? onCol : offCol, opacity: allowed ? 0.85 : 1 });
+        const sym = el("text", { x: gx + c * (sz + gap) + sz / 2, y: gy + r * (sz + gap) + 20, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: allowed ? "#fff" : sub });
+        sym.textContent = allowed ? "✓" : "✕";
+      });
+    });
+  }
+  function render() {
+    svg.innerHTML = "";
+    drawGrid(20, "Encoder-only (BERT) — kétirányú", false);
+    drawGrid(330, "Decoder-only (GPT) — maszkolt", true);
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  render();
+})();
+</script>
+<section id="a-bert-tanítása-kiegészítés" class="level3">
+<h3 data-anchor-id="a-bert-tanítása-kiegészítés">A BERT tanítása (kiegészítés)</h3>
+<div class="callout callout-style-default callout-caution callout-titled" title="Kiegészítés: Masked Language Modeling (MLM) — a vizsgán a szerkezet a fő fókusz">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Kiegészítés: Masked Language Modeling (MLM) — a vizsgán a szerkezet a fő fókusz
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-49" class="callout-49-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A <strong>BERT</strong> (Google, 2018) egy <strong>encoder-only</strong> transzformer, amely kétirányúan értelmezi a szöveget. A tanítása teljesen önfelügyelt: 1. A mondatból véletlenszerűen kitakarunk szavakat a <strong><code>[MASK]</code></strong> tokennel:<br>
+<em>„A hallgató sikeresen vizsgázott.”</em> <span class="math inline">\(\;\longrightarrow\;\)</span> <em>„A hallgató <strong><code>[MASK]</code></strong> vizsgázott.”</em> 2. A transzformer mind a 4 szóra kontextusfüggő vektort állít elő (a <code>[MASK]</code> helyére is). 3. A <strong><code>[MASK]</code></strong> vektorra egy <strong>MLM fejet</strong> teszünk (<em>Linear → GELU → LayerNorm → Decoder</em>), amely kiszámolja a szókincs minden szavának valószínűségét. <em>(Gyakran <strong>Weight Tying</strong>-ot használnak: a végső réteg megosztja súlyait a bemeneti embedding réteggel.)</em> 4. A <strong>cross-entropy veszteséggel</strong> és <strong>AdamW</strong> optimalizálóval tanítjuk.</p>
+<p><strong>Finomhangolás (<em>fine-tuning</em>):</strong> amikor a kész BERT-et konkrét feladatra (pl. szövegosztályozás) használjuk, az MLM fejet egyszerűen <strong>lecseréljük</strong> egy kis osztályozó rétegre.</p>
 </div>
 </div>
 </div>
